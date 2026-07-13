@@ -19,7 +19,8 @@ static size_t q_head = 0;
 static size_t q_tail = 0;
 
 
-static volatile int running = 1;
+static volatile sig_atomic_t running = 1;
+static uint64_t dropped_events = 0;
 static FILE *csv;
 static pthread_mutex_t csv_mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t csv_cond = PTHREAD_COND_INITIALIZER;
@@ -40,6 +41,8 @@ static int handle_rb_event(void *ctx,void *data, size_t data_size){
 		queue[q_head] = *e;
 		q_head = next_head;
 		pthread_cond_signal(&csv_cond);
+	}else{
+		dropped_events++;
 	}
 
 	
@@ -131,7 +134,8 @@ int main(){
 	ring_buffer__free(rb);
 	procwatch_bpf__destroy(skel);
 	fclose(csv);
-
+	
+	fprintf(stdout,"\nNo of context switches dropped: %lu\n",dropped_events);
 
 	return 0;
 
