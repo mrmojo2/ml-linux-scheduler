@@ -17,11 +17,11 @@ trap 'echo "[*] stress-ng interrupted"' INT
 
 if [ $# -eq 0 ]; then
     # No args given: default to stressing all CPUs until interrupted
-    #stress-ng --cpu "$(nproc)" || true
-    echo "not running stres-ng"
-    sleep 15
+    stress-ng --cpu "$(nproc)" --cpu-load 80 || true
+    #echo "not running stres-ng"
+    #sleep 15
 else
-    stress-ng "$@" --cpu-load 70 || true
+    stress-ng "$@" --cpu-load 80 || true
 fi
 
 echo "[*] stress-ng finished/stopped. Snapshotting /proc/stat -> $AFTER"

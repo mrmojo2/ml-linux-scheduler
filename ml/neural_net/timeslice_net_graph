@@ -1,0 +1,148 @@
+digraph {
+	graph [size="12.15,12.15"]
+	node [align=left fontname=monospace fontsize=10 height=0.2 ranksep=0.1 shape=box style=filled]
+	139618383806800 [label="
+ (1, 1)" fillcolor=darkolivegreen1]
+	139618384559840 -> 139618371793232 [dir=none]
+	139618371793232 [label="mat1
+ (1, 32)" fillcolor=orange]
+	139618384559840 -> 139618371793616 [dir=none]
+	139618371793616 [label="mat2
+ (32, 1)" fillcolor=orange]
+	139618384559840 [label="AddmmBackward0
+--------------------------------
+alpha           :              1
+beta            :              1
+mat1            : [saved tensor]
+mat1_sym_sizes  :        (1, 32)
+mat1_sym_strides:        (32, 1)
+mat2            : [saved tensor]
+mat2_sym_sizes  :        (32, 1)
+mat2_sym_strides:        (1, 32)"]
+	139621794824592 -> 139618384559840
+	139618373199792 [label="net.6.bias
+ (1)" fillcolor=lightblue]
+	139618373199792 -> 139621794824592
+	139621794824592 [label=AccumulateGrad]
+	139618381921776 -> 139618384559840
+	139618381921776 -> 139618383472976 [dir=none]
+	139618383472976 [label="result
+ (1, 32)" fillcolor=orange]
+	139618381921776 [label="ReluBackward0
+----------------------
+result: [saved tensor]"]
+	139618380191376 -> 139618381921776
+	139618380191376 -> 139618371793360 [dir=none]
+	139618371793360 [label="mat1
+ (1, 32)" fillcolor=orange]
+	139618380191376 -> 139618371795024 [dir=none]
+	139618371795024 [label="mat2
+ (32, 32)" fillcolor=orange]
+	139618380191376 [label="AddmmBackward0
+--------------------------------
+alpha           :              1
+beta            :              1
+mat1            : [saved tensor]
+mat1_sym_sizes  :        (1, 32)
+mat1_sym_strides:        (32, 1)
+mat2            : [saved tensor]
+mat2_sym_sizes  :       (32, 32)
+mat2_sym_strides:        (1, 32)"]
+	139618376882864 -> 139618380191376
+	139618373718160 [label="net.4.bias
+ (32)" fillcolor=lightblue]
+	139618373718160 -> 139618376882864
+	139618376882864 [label=AccumulateGrad]
+	139618374063088 -> 139618380191376
+	139618374063088 -> 139618371784656 [dir=none]
+	139618371784656 [label="result
+ (1, 32)" fillcolor=orange]
+	139618374063088 [label="ReluBackward0
+----------------------
+result: [saved tensor]"]
+	139618373154128 -> 139618374063088
+	139618373154128 -> 139618383475280 [dir=none]
+	139618383475280 [label="mat1
+ (1, 32)" fillcolor=orange]
+	139618373154128 -> 139618371816144 [dir=none]
+	139618371816144 [label="mat2
+ (32, 32)" fillcolor=orange]
+	139618373154128 [label="AddmmBackward0
+--------------------------------
+alpha           :              1
+beta            :              1
+mat1            : [saved tensor]
+mat1_sym_sizes  :        (1, 32)
+mat1_sym_strides:        (32, 1)
+mat2            : [saved tensor]
+mat2_sym_sizes  :       (32, 32)
+mat2_sym_strides:        (1, 32)"]
+	139618383712112 -> 139618373154128
+	139618373180384 [label="net.2.bias
+ (32)" fillcolor=lightblue]
+	139618373180384 -> 139618383712112
+	139618383712112 [label=AccumulateGrad]
+	139618383720224 -> 139618373154128
+	139618383720224 -> 139618371816272 [dir=none]
+	139618371816272 [label="result
+ (1, 32)" fillcolor=orange]
+	139618383720224 [label="ReluBackward0
+----------------------
+result: [saved tensor]"]
+	139618373745104 -> 139618383720224
+	139618373745104 -> 139618373559520 [dir=none]
+	139618373559520 [label="mat1
+ (1, 2)" fillcolor=orange]
+	139618373745104 -> 139618371815760 [dir=none]
+	139618371815760 [label="mat2
+ (2, 32)" fillcolor=orange]
+	139618373745104 [label="AddmmBackward0
+--------------------------------
+alpha           :              1
+beta            :              1
+mat1            : [saved tensor]
+mat1_sym_sizes  :         (1, 2)
+mat1_sym_strides:         (2, 1)
+mat2            : [saved tensor]
+mat2_sym_sizes  :        (2, 32)
+mat2_sym_strides:         (1, 2)"]
+	139618373745392 -> 139618373745104
+	139618372853040 [label="net.0.bias
+ (32)" fillcolor=lightblue]
+	139618372853040 -> 139618373745392
+	139618373745392 [label=AccumulateGrad]
+	139618373745440 -> 139618373745104
+	139618373559520 [label="
+ (1, 2)" fillcolor=lightblue]
+	139618373559520 -> 139618373745440
+	139618373745440 [label=AccumulateGrad]
+	139618373745344 -> 139618373745104
+	139618373745344 [label=TBackward0]
+	139618373543696 -> 139618373745344
+	139618372852688 [label="net.0.weight
+ (32, 2)" fillcolor=lightblue]
+	139618372852688 -> 139618373543696
+	139618373543696 [label=AccumulateGrad]
+	139618383563120 -> 139618373154128
+	139618383563120 [label=TBackward0]
+	139618372871568 -> 139618383563120
+	139618373180048 [label="net.2.weight
+ (32, 32)" fillcolor=lightblue]
+	139618373180048 -> 139618372871568
+	139618372871568 [label=AccumulateGrad]
+	139618396448816 -> 139618380191376
+	139618396448816 [label=TBackward0]
+	139618373744912 -> 139618396448816
+	139618373717840 [label="net.4.weight
+ (32, 32)" fillcolor=lightblue]
+	139618373717840 -> 139618373744912
+	139618373744912 [label=AccumulateGrad]
+	139618381918128 -> 139618384559840
+	139618381918128 [label=TBackward0]
+	139618373744960 -> 139618381918128
+	139618371797376 [label="net.6.weight
+ (1, 32)" fillcolor=lightblue]
+	139618371797376 -> 139618373744960
+	139618373744960 [label=AccumulateGrad]
+	139618384559840 -> 139618383806800
+}
