@@ -5,7 +5,7 @@
 
 char LICENSE[] SEC("license") = "GPL";
 
-#define SHARED_DSQ 0	//this our FIFO dispatch queue(DSQ)
+#define FALLBACK_DSQ 256	//fallback queue for when cannot put a task to its previous ()set high so it doesnt conflict with cpu dsq)
 
 UEI_DEFINE(uei);	//UEI (User Exit Info) is a scx mechanism for passing an exit message from the bpf side to the loader when the scheduler is unload or errors out
 
@@ -15,19 +15,33 @@ UEI_DEFINE(uei);	//UEI (User Exit Info) is a scx mechanism for passing an exit m
 //the BPF_STRUCT_OPS macro makes sure that our funciton will statisfy what the kernel is expecting and the ebpf verifier
 
 void BPF_STRUCT_OPS(fifo_dispatch,s32 cpu, struct task_struct *prev){
-	scx_bpf_dsq_move_to_local(SHARED_DSQ);
-}
+	if(!scx_bpf_dsq_move_to_local(cpu)) //check its own dsqs first 
+        scx_bpf_dsq_move_to_local(FALLBACK_DSQ);
+}   
 
 
 //defining a fifo_enque fn that is called by kernel whenever a task is runnable (it puts it in the global fifo queue)
 void BPF_STRUCT_OPS(fifo_enqueue,struct task_struct *p,u64 flags){
 	//SCX_SLICE_DFL is the default time slice each process gets so in a way its more like a round robin than a fifo..true fifo would starve other processes
-	scx_bpf_dsq_insert(p,SHARED_DSQ,SCX_SLICE_DFL,flags);		}
+	s32 cpu = scx_bpf_task_cpu(p);                              //get the cpu it last ran on to minimize cache misses
+    if(bpf_cpumask_test_cpu(cpu,p->cpus_ptr))
+        scx_bpf_dsq_insert(p,cpu,SCX_SLICE_DFL,flags);
+    else
+        scx_bpf_dsq_insert(p,FALLBACK_DSQ,SCX_SLICE_DFL,flags);
+}
 
 
-//defining what to do when scheduler is being loaded (for FIFO just create a DSQ)
+//defining what to do when scheduler is being loaded (for FIFO just create a DSQ for each cpu)
 s32 BPF_STRUCT_OPS_SLEEPABLE(fifo_init){
-	return scx_bpf_create_dsq(SHARED_DSQ,-1);
+    scx_bpf_create_dsq(FALLBACK_DSQ,-1);
+    s32 cpu,err;
+    bpf_for(cpu,0,scx_bpf_nr_cpu_ids()){
+        err = scx_bpf_create_dsq(cpu,-1);   //dsq_id == cpu_id
+        if(err){
+            return err;
+        }
+    }
+	return 0;
 }
 
 //define what to do when scheduler is being unloaded 
@@ -41,5 +55,5 @@ SCX_OPS_DEFINE(fifo_ops,
     .dispatch = (void *)fifo_dispatch,
     .init     = (void *)fifo_init,
     .exit     = (void *)fifo_exit,
-    .name     = "my_fifo_sched"
+    .name     = "my_fifov2_sched"
 );
