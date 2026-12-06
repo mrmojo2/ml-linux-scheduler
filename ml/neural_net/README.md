@@ -233,6 +233,32 @@ the benchmarks.
 - It replays behaviour recorded under EEVDF. Under the new scheduler,
   preemptions, and therefore requeue counts, will be distributed differently.
 
+### Running it
+
+```sh
+python export_table_spec.py data/enqueues.csv --model models/run1   # once per model
+sudo ../../scheds/burst/bin/burst -p table                          # terminal A
+sudo $PWD/../.venv/bin/python agent.py                              # terminal B
+```
+
+The agent opens the scheduler's maps in `/sys/fs/bpf/burst/` and writes the
+global fallback table and the requeue-count offsets. Then, every 16 ms, it
+recomputes the table of every task whose state changed since the last refresh.
+
+**Speed.** The first layer of the network is split into a per-task part and a
+precomputed per-cell part, so a refresh costs about 0.085 ms per changed task
+(30 tasks: 2.6 ms) with the venv's OpenBLAS numpy. The system numpy, which uses
+reference BLAS, is about 4× slower.
+
+**Checks against the simulation.** On 5,000 test enqueues, task states were
+rebuilt from the exact features and the cell was picked with the BPF integer
+arithmetic. The agent's model inputs then matched `sim_table.py`'s, apart from
+EWMAs stored as whole nanoseconds, and predictions differed by at most 0.001
+log2.
+
+On Ctrl-C the agent clears the tables, so the scheduler falls back to its
+default slice.
+
 ## Files
 
 | File | Purpose |
@@ -244,6 +270,8 @@ the benchmarks.
 | `ml_benchmark.py` | PyTorch inference latency (an upper reference, not the in-kernel cost) |
 | `visualize.py` | torchviz graph of a trained model |
 | `sim_table.py` | offline simulation of the prediction-table deployment (option B) |
+| `export_table_spec.py` | writes `models/<run>/table_spec.json`: the cell values of design E for the agent |
+| `agent.py` | the userspace BurstNet agent for `burst -p table` (numpy only) |
 
 `comm.json`, `norm.json`, `timeslice.pt`, `timeslice_net_graph` and
 `timeslice_net_graph.png` belong to the old two-input model and can be

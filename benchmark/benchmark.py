@@ -31,7 +31,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import functools
 import os
 import re
 import shutil
@@ -70,6 +69,11 @@ PERF_EVENTS: list[str] = [
 #: CSV/metric field names derived from ``PERF_EVENTS`` (hyphens -> underscores).
 PERF_METRICS: list[str] = [event.replace("-", "_") for event in PERF_EVENTS]
 
+#: Throughput of the stress-ng runs: total bogo operations per second of wall
+#: time (from ``--metrics-brief``). Counters alone cannot show whether a
+#: scheduler gained latency by starving CPU-bound work; this can.
+STRESS_METRICS: list[str] = PERF_METRICS + ["bogo_ops_per_s"]
+
 #: Metric field names produced by the schbench parser, in a stable order.
 SCHBENCH_METRICS: list[str] = [
     "wakeup_p50",
@@ -102,6 +106,7 @@ DISPLAY_NAMES: dict[str, str] = {
     "request_p99": "Request latency p99 (usec)",
     "request_p999": "Request latency p99.9 (usec)",
     "average_rps": "Average RPS",
+    "bogo_ops_per_s": "Throughput (stress-ng bogo ops/s)",
 }
 
 
@@ -247,9 +252,12 @@ def run_cpu(registry: ProcessRegistry) -> str:
     cmd = [
         "perf", "stat", "-e", ",".join(PERF_EVENTS),
         "stress-ng", "--cpu", "16", "--cpu-load", "60", "--timeout", "30s",
+        "--metrics-brief",
     ]
-    # perf writes its counter summary to stderr.
-    return run_checked(cmd).stderr
+    # perf writes its counter summary to stderr; stress-ng writes its
+    # --metrics-brief table to stdout when that is not a terminal.
+    done = run_checked(cmd)
+    return done.stderr + "\n" + done.stdout
 
 
 def run_matrix(registry: ProcessRegistry) -> str:
@@ -257,8 +265,10 @@ def run_matrix(registry: ProcessRegistry) -> str:
     cmd = [
         "perf", "stat", "-e", ",".join(PERF_EVENTS),
         "stress-ng", "--matrix", "8", "--timeout", "30s",
+        "--metrics-brief",
     ]
-    return run_checked(cmd).stderr
+    done = run_checked(cmd)
+    return done.stderr + "\n" + done.stdout
 
 
 def run_schbench(registry: ProcessRegistry) -> str:
@@ -352,6 +362,27 @@ def parse_perf(output: str, events: list[str]) -> dict[str, float]:
     for event in events:
         key = event.replace("-", "_")
         metrics[key] = _extract_perf_counter(output, event)
+    return metrics
+
+
+_STRESS_METRIC_ROW = re.compile(
+    # stress-ng: metrc: [pid] cpu   2842   2.00   2.41   0.00   1420.92   1179.57
+    r"^stress-ng: metrc: \[\d+\]\s+(\S+)\s+(\d+)\s+[\d.]+\s+[\d.]+\s+[\d.]+"
+    r"\s+([\d.]+)\s+[\d.]+\s*$",
+    re.MULTILINE,
+)
+
+
+def parse_perf_stress(output: str) -> dict[str, float]:
+    """perf counters plus stress-ng throughput (summed over stressor types)."""
+    metrics = parse_perf(output, PERF_EVENTS)
+    rows = _STRESS_METRIC_ROW.findall(output)
+    if not rows:
+        raise BenchmarkParseError(
+            "Could not find stress-ng --metrics-brief rows in the output.\n"
+            f"--- output ---\n{output.strip()}"
+        )
+    metrics["bogo_ops_per_s"] = sum(float(r[2]) for r in rows)
     return metrics
 
 
@@ -526,22 +557,21 @@ class BenchmarkResult:
 
 def build_benchmarks() -> list[Benchmark]:
     """Construct the ordered list of benchmarks to execute."""
-    # Both perf-based benchmarks share the same event set and therefore the
-    # same parser, bound via functools.partial.
-    perf_parser = functools.partial(parse_perf, events=PERF_EVENTS)
+    # Both perf + stress-ng benchmarks share the same parser.
+    perf_parser = parse_perf_stress
 
     return [
         Benchmark(
             name="CPU Oversubscription Benchmark",
             csv_filename="cpu.csv",
-            metrics=PERF_METRICS,
+            metrics=STRESS_METRICS,
             runner=run_cpu,
             parser=perf_parser,
         ),
         Benchmark(
             name="Matrix Benchmark",
             csv_filename="matrix.csv",
-            metrics=PERF_METRICS,
+            metrics=STRESS_METRICS,
             runner=run_matrix,
             parser=perf_parser,
         ),
