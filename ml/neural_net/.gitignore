@@ -1,3 +1,6 @@
 comm.json
 norm.json
 *.pt
+/data/
+/models/
+__pycache__/

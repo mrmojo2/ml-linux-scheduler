@@ -1,15 +1,34 @@
-all: ./bin/procwatch
+CC       := clang
+BPFTOOL  := bpftool
+ARCH     := $(shell uname -m | sed -e 's/x86_64/x86/' -e 's/aarch64/arm64/')
 
-./bin/procwatch: procwatch.c procwatch.skel.h
-	clang procwatch.c -o ./bin/procwatch -lbpf
+CFLAGS     := -g -O2 -Wall -Wextra
+BPF_CFLAGS := -g -O2 -Wall -Wno-missing-declarations -target bpf -D__TARGET_ARCH_$(ARCH)
 
-procwatch.skel.h: ./bin/procwatch.bpf.o
-	bpftool gen skeleton ./bin/procwatch.bpf.o > procwatch.skel.h
+BIN  := bin
+APP  := $(BIN)/procwatch
+BOBJ := $(BIN)/procwatch.bpf.o
+SKEL := procwatch.skel.h
 
-./bin/procwatch.bpf.o: procwatch.bpf.c
-	clang -O2 -g -target bpf -c procwatch.bpf.c -o ./bin/procwatch.bpf.o
+.PHONY: all clean
+
+all: $(APP)
+
+$(BIN):
+	mkdir -p $@
+
+$(APP): procwatch.c events.h $(SKEL) | $(BIN)
+	$(CC) $(CFLAGS) procwatch.c -o $@ -lbpf
+
+$(SKEL): $(BOBJ)
+	$(BPFTOOL) gen skeleton $< > $@
+
+$(BOBJ): procwatch.bpf.c events.h vmlinux.h | $(BIN)
+	$(CC) $(BPF_CFLAGS) -c procwatch.bpf.c -o $@
+
+# Only generated when missing; delete it to regenerate for a new kernel.
+vmlinux.h:
+	$(BPFTOOL) btf dump file /sys/kernel/btf/vmlinux format c > $@
 
 clean:
-	rm -f ./bin/procwatch
-	rm -f ./bin/procwatch.bpf.o
-	rm -f procwatch.skel.h
+	rm -rf $(BIN) $(SKEL)

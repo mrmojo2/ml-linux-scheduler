@@ -1,89 +1,77 @@
 #!/usr/bin/env python3
-"""
-Benchmark inference latency of TimeSliceNet properly:
-- warm-up runs excluded from measurement (JIT/allocator/cache warm-up)
-- many repetitions to get a real distribution, not one noisy sample
-- reports mean, median, std, and p95/p99 tail latency
+"""Measure inference latency of a trained BurstNet (TorchScript, from Python).
 
 Usage:
-    python3 benchmark.py [path/to/timeslice.pt] [--iters 10000] [--warmup 200]
-"""
+    python ml_benchmark.py MODEL_DIR [--iters 10000] [--warmup 200] [--batch 1]
 
+- warm-up runs are excluded (JIT, allocator and cache warm-up)
+- reports mean, median, std and p95/p99 tail latency
+
+This measures PyTorch called from Python. It is NOT the cost the scheduler will
+pay: a sched_ext scheduler cannot call PyTorch. The real options are a
+userspace agent that writes predictions into a BPF map (its cost is off the
+scheduling path, but the predictions arrive late), or a fixed-point port of the
+network running inside BPF (measure that with kernel.bpf_stats_enabled). Use
+this number only as an upper reference and to compare model sizes.
+"""
 import argparse
 import json
 import statistics
 import time
+from pathlib import Path
+
 import torch
 
 
-def load_model(path: str, device: torch.device):
-    model = torch.jit.load(path, map_location=device)
-    model.eval()
-    return model
-
-
-def benchmark(model, device, iters: int, warmup: int):
-    # Fixed dummy input — we're measuring inference cost, not data-dependent branching
-    # (a tiny MLP like this has none anyway, so any valid input works)
-    x = torch.tensor([[0.5, 0.5]], dtype=torch.float32, device=device)
-
-    # --- warm-up (discarded) ---
+def benchmark(model, x, device, iters: int, warmup: int) -> list[int]:
+    sync = torch.cuda.synchronize if device.type == "cuda" else (lambda: None)
     with torch.no_grad():
         for _ in range(warmup):
-            _ = model(x)
-            if device.type == "cuda":
-                torch.cuda.synchronize()
-
-    # --- measured runs ---
-    timings_ns = []
-    with torch.no_grad():
+            model(x)
+            sync()
+        timings = []
         for _ in range(iters):
             start = time.perf_counter_ns()
-            _ = model(x)
-            if device.type == "cuda":
-                torch.cuda.synchronize()
-            end = time.perf_counter_ns()
-            timings_ns.append(end - start)
-
-    return timings_ns
+            model(x)
+            sync()
+            timings.append(time.perf_counter_ns() - start)
+    return timings
 
 
-def report(timings_ns):
-    timings_us = sorted(t / 1000 for t in timings_ns)
-    n = len(timings_us)
-
-    mean = statistics.mean(timings_us)
-    median = statistics.median(timings_us)
-    stdev = statistics.stdev(timings_us) if n > 1 else 0.0
-    p95 = timings_us[int(n * 0.95)]
-    p99 = timings_us[int(n * 0.99)]
-    minimum = timings_us[0]
-    maximum = timings_us[-1]
-
-    print(f"\nSamples          : {n}")
-    print(f"Mean             : {mean:.3f} us")
-    print(f"Median (p50)     : {median:.3f} us")
-    print(f"Std dev          : {stdev:.3f} us")
-    print(f"Min / Max        : {minimum:.3f} us / {maximum:.3f} us")
-    print(f"p95              : {p95:.3f} us")
-    print(f"p99              : {p99:.3f} us")
+def report(timings_ns: list[int], batch: int) -> None:
+    us = sorted(t / 1000 for t in timings_ns)
+    n = len(us)
+    print(f"\nSamples          : {n}  (batch {batch})")
+    print(f"Mean             : {statistics.mean(us):.3f} us")
+    print(f"Median (p50)     : {statistics.median(us):.3f} us")
+    print(f"Std dev          : {statistics.stdev(us) if n > 1 else 0.0:.3f} us")
+    print(f"Min / Max        : {us[0]:.3f} us / {us[-1]:.3f} us")
+    print(f"p95              : {us[int(n * 0.95)]:.3f} us")
+    print(f"p99              : {us[int(n * 0.99)]:.3f} us")
+    print(f"Per prediction   : {statistics.median(us) / batch:.3f} us (median / batch)")
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("model_path", nargs="?", default="timeslice.pt")
-    parser.add_argument("--iters", type=int, default=10_000)
-    parser.add_argument("--warmup", type=int, default=200)
-    args = parser.parse_args()
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("model_dir", type=Path)
+    ap.add_argument("--iters", type=int, default=10_000)
+    ap.add_argument("--warmup", type=int, default=200)
+    ap.add_argument("--batch", type=int, default=1,
+                    help="predictions per call (a userspace agent would batch)")
+    ap.add_argument("--device", default="cpu")
+    args = ap.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Device: {device}")
+    device = torch.device(args.device)
+    meta = json.loads((args.model_dir / "meta.json").read_text())
+    model = torch.jit.load(str(args.model_dir / "model.ts"), map_location=device).eval()
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"Model {args.model_dir}: {len(meta['features'])} inputs, hidden {meta['hidden']}, "
+          f"{n_params:,} parameters, device {device}")
 
-    model = load_model(args.model_path, device)
-    print(f"Loaded {args.model_path}, running {args.warmup} warm-up + {args.iters} measured iterations...")
-
-    timings_ns = benchmark(model, device, args.iters, args.warmup)
-    report(timings_ns)
+    # Input values don't matter: an MLP has no data-dependent control flow.
+    x = torch.zeros(args.batch, len(meta["features"]), device=device)
+    report(benchmark(model, x, device, args.iters, args.warmup), args.batch)
 
 
 if __name__ == "__main__":

@@ -1,94 +1,74 @@
 #!/usr/bin/env python3
+"""Inspect a trained model's predictions on a dataset.
 
-import json
-import time
+Usage:
+    python predict.py MODEL_DIR DATASET.csv [--proc NAME] [-n 15]
+
+Prints, per process, the actual vs predicted median remaining burst and how
+often the prediction was within a factor of 2. With --proc it also lists that
+process's individual enqueues (wakeups and requeues), so you can see how the
+prediction follows the task's history and the time it has already run.
+"""
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
 import torch
 
-print("Loading model...")
-
-# ----------------------------
-# One-time initialization
-# ----------------------------
-
-# Load encoder
-with open("comm.json") as f:
-    COMM_NAMES = json.load(f)
-
-# Load normalization parameters
-with open("norm.json") as f:
-    norm = json.load(f)
-
-X_min = norm["X_min"]
-X_max = norm["X_max"]
-y_max = norm["y_max"]
-
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-# Load TorchScript model only once
-model = torch.jit.load("timeslice.pt").to(device)
-model.eval()
-
-print(f"Model loaded on {device}.")
-print("Enter task names (Ctrl+C to quit).\n")
+from common import load_model
 
 
-def get_task_id(name: str):
-    try:
-        return COMM_NAMES.index(name)
-    except ValueError:
-        return -1
+def fmt_ns(ns: float) -> str:
+    for unit, div in (("s", 1e9), ("ms", 1e6), ("us", 1e3)):
+        if ns >= div:
+            return f"{ns / div:.1f}{unit}"
+    return f"{ns:.0f}ns"
 
 
-while True:
-    try:
-        task_name = input("Task name : ").strip()
-        weight = float(input("Weight    : "))
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("model_dir", type=Path)
+    ap.add_argument("dataset", type=Path)
+    ap.add_argument("--proc", help="show individual bursts of this process name")
+    ap.add_argument("-n", type=int, default=15, help="rows to show")
+    args = ap.parse_args()
 
-        task_id = get_task_id(task_name)
-        if task_id == -1:
-            print("Unknown task.\n")
-            continue
+    model, meta = load_model(args.model_dir)
+    df = pd.read_csv(args.dataset)
+    with torch.no_grad():
+        pred = model(torch.as_tensor(df[meta["features"]].to_numpy(np.float32))).numpy()
+    cap = meta.get("cap_ns", float("inf"))
+    df["actual_ns"] = df.remaining_ns.clip(upper=cap)
+    df["pred_ns"] = np.exp2(pred)
+    df["err"] = pred - df[meta["target"]]
 
-        # Normalize inputs
-        task_range = X_max[0] - X_min[0] or 1.0
-        weight_range = X_max[1] - X_min[1] or 1.0
+    print(f"model {args.model_dir}  on {args.dataset}: {len(df):,} enqueues, "
+          f"MAE log2 {df.err.abs().mean():.3f}, within 2x {(df.err.abs() <= 1).mean():.1%}\n")
 
-        task_norm = (task_id - X_min[0]) / task_range
-        weight_norm = (weight - X_min[1]) / weight_range
+    g = df.groupby("proc").agg(enqueues=("err", "size"),
+                               actual=("actual_ns", "median"),
+                               predicted=("pred_ns", "median"),
+                               within_2x=("err", lambda e: (e.abs() <= 1).mean()))
+    g = g.sort_values("enqueues", ascending=False).head(args.n)
+    print("median remaining burst (capped at the model's cap)")
+    print(f"{'process':<18} {'enqueues':>9} {'actual':>9} {'predicted':>10} {'within 2x':>10}")
+    for proc, r in g.iterrows():
+        print(f"{str(proc)[:18]:<18} {int(r.enqueues):9,} {fmt_ns(r.actual):>9} "
+              f"{fmt_ns(r.predicted):>10} {r.within_2x:10.1%}")
 
-        input_tensor = torch.tensor(
-            [[task_norm, weight_norm]],
-            dtype=torch.float32,
-            device=device,
-        )
+    if args.proc:
+        sub = df[df.proc == args.proc].tail(args.n)
+        print(f"\nlast {len(sub)} enqueues of {args.proc}:")
+        print(f"{'pid':>8} {'kind':>7} {'elapsed':>9} {'ewma 1/8':>9} {'sleep':>9} "
+              f"{'remaining':>10} {'predicted':>10}")
+        for _, r in sub.iterrows():
+            kind = "requeue" if r.is_requeue else "wakeup"
+            print(f"{r.pid:8} {kind:>7} {fmt_ns(r.elapsed_ns):>9} "
+                  f"{fmt_ns(2 ** r.log2_ewma_slow - 1):>9} {fmt_ns(2 ** r.log2_sleep - 1):>9} "
+                  f"{fmt_ns(r.actual_ns):>10} {fmt_ns(r.pred_ns):>10}")
 
-        # ----------------------------
-        # Measure ONLY inference time
-        # ----------------------------
 
-        start = time.perf_counter_ns()
-
-        with torch.no_grad():
-            output = model(input_tensor)
-
-        # Needed only if using CUDA
-        if device.type == "cuda":
-            torch.cuda.synchronize()
-
-        end = time.perf_counter_ns()
-
-        inference_ns = end - start
-
-        pred_slice = abs(output.item()) * y_max
-
-        print()
-        print(f"comm={task_name}")
-        print(f"task_id={task_id}")
-        print(f"weight={weight}")
-        print(f"predicted_timeslice={pred_slice:.3f}")
-        print(f"inference_time={inference_ns} ns ({inference_ns/1000:.2f} us)")
-        print()
-
-    except KeyboardInterrupt:
-        print("\nExiting.")
-        break
+if __name__ == "__main__":
+    main()
