@@ -23,6 +23,7 @@ on the diagonal.
 ```sh
 # 1. export plot data from the dataset and the trained model (Python)
 ml/.venv/bin/python graphs/export_data.py          # writes graphs/data/*.csv
+cd ml/neural_net && ../.venv/bin/python sim_table.py data/enqueues.csv && cd ../..   # figure 8 data
 
 # 2. draw the figures (Octave, run from the graphs/ directory)
 cd graphs && octave --no-gui make_all.m             # writes graphs/figures/*.pdf and *.png
@@ -59,6 +60,7 @@ working renderer for printing.
 | 5 | `fig4_error_cdf` | Results: the accuracy distribution |
 | 6 | `fig6_error_by_workload` | Discussion: where it helps and where it doesn't |
 | 7 | `fig7_example_timeline` | Discussion: intuition on a single thread |
+| 8 | `fig8_table_staleness` | Design: how much accuracy the userspace-agent tables keep |
 
 If you only have room for three figures, use 3, 5 and 6.
 
@@ -201,6 +203,35 @@ set, a schbench worker in the `mixed` capture.
 * Some of BurstNet's guesses still miss, at the spikes that go the wrong way.
   This is an illustration, not proof; figures 3–6 carry the evidence.
 
+## Figure 8: prediction tables vs refresh period (option B)
+
+**What it shows:** an offline simulation of the planned deployment (see
+`ml/neural_net/README.md`, "Deployment design").
+* A userspace agent runs BurstNet every T ms and writes a prediction table per
+  task. BPF looks up one entry per enqueue.
+* The x-axis is the refresh period T. "fresh" means a snapshot taken just
+  before every enqueue, so only the table approximation applies and there is
+  no staleness.
+* The lines are table designs, from A (indexed by sleep and elapsed time only)
+  to D (also by requeue count and runqueue length).
+* The reference lines are BurstNet with exact features and the MLFQ-style
+  heuristic.
+
+Produced by `ml/neural_net/sim_table.py`, which writes `data/optionb_sim.csv`.
+
+**What to say:**
+* With only sleep and elapsed time as indices (A), the table throws away what
+  matters for long bursts. On those it is no better than the MLFQ heuristic,
+  and on all enqueues it degrades quickly with T.
+* Indexing by requeue count and runqueue length, which BPF knows exactly at
+  the enqueue, recovers almost all of the exact model's accuracy on long
+  bursts (1.01 vs 1.00).
+* Over all enqueues, accuracy decays slowly with T, because history goes
+  stale for tasks with many short bursts. At T = 16 ms the MAE is 1.12,
+  between exact BurstNet (0.91) and MLFQ (1.50).
+* Conclusion: the userspace-agent design is viable with a refresh period of
+  16–64 ms.
+
 ---
 
 ## Limitations to mention next to the figures
@@ -219,6 +250,7 @@ set, a schbench worker in the `mixed` capture.
 | File | Purpose |
 |------|---------|
 | `export_data.py` | runs the model on the test split and writes `data/*.csv` |
+| `../ml/neural_net/sim_table.py` | writes `data/optionb_sim.csv` for figure 8 |
 | `make_all.m` | draws every figure |
 | `fig*.m` | one script per figure; the header comment explains the figure |
 | `pw_style.m` | colours, fonts, figure size and log-time tick labels shared by all figures |

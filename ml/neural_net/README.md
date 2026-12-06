@@ -145,6 +145,94 @@ times more in the loss.
 **The network is only worth deploying if it beats the baselines, especially on
 long remaining bursts.** If it doesn't, that is a valid result to report.
 
+## Deployment design: prediction tables (option B)
+
+The model runs in a **userspace agent**. BPF cannot wait for userspace at
+every enqueue: a round trip costs about 10–50 µs, while most bursts are
+5–20 µs. Instead, every T ms the agent computes a **prediction table** per
+task and writes it into a BPF map. At each enqueue, BPF only computes an index
+and reads one entry.
+
+`sim_table.py` replays the test set offline the way this design would see it.
+It measures how much accuracy the tables keep compared with exact per-enqueue
+prediction.
+
+### What a table looks like (design E, recommended)
+
+Some features are only decided at the enqueue itself, so the agent can't know
+them in advance. BPF does know them exactly at that moment, so they **index**
+the table. Every index is an integer log2 (`fls`) and a clamp, which is exact
+and cheap in BPF.
+
+| Entry kind | Indexed by | Cells |
+|---|---|---|
+| wakeup | sleep bucket: `clamp((fls(1 + sleep_ns) − 1 − 8) / 2, 0, 12)`, or "no previous sleep" × runqueue bin: `clamp(fls(1 + nr_running) − 1, 0, 4)` | 14 × 5 = 70 |
+| requeue | elapsed bucket: same formula on elapsed ns × requeue-count offset: `clamp(fls(1 + n_requeue) − 1 − base[elapsed bucket], −2, 2)` × runqueue bin | 13 × 5 × 5 = 325 |
+
+- That's 395 entries per task. At 4 bytes each (a slice in ns), a table is
+  about 1.6 KB per task.
+- `base[]` is a 13-entry global array: the typical requeue count for each
+  elapsed bucket, taken from the training data. It turns the requeue count
+  into a small offset, so the cell count doesn't explode.
+- For each cell, the agent fills in the indexed features with the median
+  training value inside that cell.
+- The other inputs come from the agent's **snapshot** of the task at refresh
+  time:
+  - the history of completed bursts, weight and policy;
+  - the wakeup context of the current burst.
+- Tasks the agent hasn't seen yet use a global fallback table.
+
+### Results (test set)
+
+`python sim_table.py data/enqueues.csv --model models/run1` writes
+`graphs/data/optionb_sim.csv`; `graphs/fig8_table_staleness.m` plots it.
+
+| Predictor | MAE all | within 2× | MAE ≥ 1 ms | too short ≥ 1 ms |
+|---|---|---|---|---|
+| BurstNet, exact features | 0.914 | 72.5% | 0.996 | 22.1% |
+| table E, T = 16 ms | 1.125 | 67.1% | 1.028 | 22.3% |
+| table E, T = 64 ms | 1.166 | 65.5% | 1.037 | 22.5% |
+| MLFQ-style heuristic | 1.496 | 56.5% | 0.997 | 22.5% |
+| EWMA 1/8 | 1.730 | 53.6% | 2.315 | 39.5% |
+
+**What we learned while designing the table:**
+
+- **Bucketing sleep and elapsed time costs almost nothing.** With exact
+  features otherwise, MAE goes from 0.914 to 0.918.
+- **Estimating the requeue count is expensive.** Long requeues go from 0.67
+  to 1.03, and 86% of long enqueues are requeues. That is why design A
+  (indexed by sleep and elapsed time only) is no better than MLFQ on long
+  bursts.
+- **A stale runqueue length hurts wakeups.** Hence the runqueue dimension.
+- **Staleness mainly affects short, frequent bursts.** History changes between
+  refreshes, so overall MAE grows with T. Long bursts are barely affected up
+  to T = 256 ms.
+- **Design D** (W = 1, 785 entries) is only about 0.01 better than E and
+  twice the size.
+
+### Agent cost
+
+The agent only has to recompute tables of tasks that started a new burst
+since the last refresh. Per 16 ms window (95th percentile in the captures):
+
+- most workloads: 10–30 tasks;
+- `messaging`: about 270 tasks.
+
+With design E, single-threaded PyTorch takes about 0.09 ms per task. That's
+1–3 ms per refresh normally (6–20% of one core at T = 16 ms), and about 24 ms
+for `messaging`. Under heavy load the agent should therefore let T stretch:
+accuracy changes little between 16 and 64 ms.
+
+The agent's own CPU use competes with the workload, so it has to be part of
+the benchmarks.
+
+### Limitations of the simulation
+
+- It ignores the agent's compute latency; T should be read as "refresh period
+  + latency".
+- It replays behaviour recorded under EEVDF. Under the new scheduler,
+  preemptions, and therefore requeue counts, will be distributed differently.
+
 ## Files
 
 | File | Purpose |
@@ -155,6 +243,7 @@ long remaining bursts.** If it doesn't, that is a valid result to report.
 | `predict.py` | per-process predicted vs actual remaining bursts |
 | `ml_benchmark.py` | PyTorch inference latency (an upper reference, not the in-kernel cost) |
 | `visualize.py` | torchviz graph of a trained model |
+| `sim_table.py` | offline simulation of the prediction-table deployment (option B) |
 
 `comm.json`, `norm.json`, `timeslice.pt`, `timeslice_net_graph` and
 `timeslice_net_graph.png` belong to the old two-input model and can be

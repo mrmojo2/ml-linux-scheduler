@@ -229,6 +229,9 @@ def burst_features(b: pd.DataFrame) -> pd.DataFrame:
     f["prev_block_io"] = before(io.astype(float)).fillna(0).astype(int)
     # float32 is plenty for model inputs and halves the memory of the
     # per-enqueue table these columns are copied into.
+    # Raw columns that share a feature's name (is_new from the wakeup merge)
+    # are replaced by the feature, so the output has no duplicate columns.
+    b = b.drop(columns=[c for c in f.columns if c in b.columns])
     return pd.concat([b, f.astype("float32")], axis=1)
 
 
