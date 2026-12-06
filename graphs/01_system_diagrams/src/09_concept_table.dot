@@ -1,0 +1,30 @@
+// Concept: the per-task prediction table (design E) and how the kernel uses it.
+digraph table {
+  graph [rankdir=LR, fontname="Liberation Sans", pad=0.3, nodesep=0.5, ranksep=0.6, bgcolor="white",
+         label="A prediction table: the agent fills in the answers in advance, the kernel only looks one up",
+         labelloc=t, fontsize=16];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled",
+         fillcolor="#E3EEFB", color="#2B6CB0", penwidth=1.2, margin="0.16,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+
+  agent [label="BurstNet agent\n(every 16 ms, per task)\n\nknows the task's HISTORY\n(past bursts, averages, ...)\n\ndoes NOT know the details\nof the next enqueue\n→ computes an answer for\nevery possible case"];
+
+  tbl [shape=plaintext, style="", label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#A0AEC0">
+      <TR><TD COLSPAN="6" BGCOLOR="#2B6CB0"><FONT COLOR="white"><B>table of ONE task (illustrative values)</B></FONT></TD></TR>
+      <TR><TD COLSPAN="6" BGCOLOR="#EDF2F7"><B>wakeup part</B>: rows = how long it slept, columns = runnable tasks on the CPU</TD></TR>
+      <TR><TD BGCOLOR="#F7FAFC"><I>slept</I></TD><TD BGCOLOR="#F7FAFC">0</TD><TD BGCOLOR="#F7FAFC">1–2</TD><TD BGCOLOR="#F7FAFC">3–6</TD><TD BGCOLOR="#F7FAFC">7–14</TD><TD BGCOLOR="#F7FAFC">15+</TD></TR>
+      <TR><TD BGCOLOR="#F7FAFC">never</TD><TD>2 ms</TD><TD>2 ms</TD><TD>1.8 ms</TD><TD>1.7 ms</TD><TD>1.5 ms</TD></TR>
+      <TR><TD BGCOLOR="#F7FAFC">~10 µs</TD><TD>15 µs</TD><TD>14 µs</TD><TD>14 µs</TD><TD>13 µs</TD><TD>12 µs</TD></TR>
+      <TR><TD BGCOLOR="#F7FAFC">~1 ms</TD><TD BGCOLOR="#FEF3C7"><B>40 µs</B></TD><TD>38 µs</TD><TD>35 µs</TD><TD>30 µs</TD><TD>30 µs</TD></TR>
+      <TR><TD BGCOLOR="#F7FAFC">...</TD><TD COLSPAN="5">14 sleep rows × 5 columns = 70 cells</TD></TR>
+      <TR><TD COLSPAN="6" BGCOLOR="#EDF2F7"><B>requeue part</B>: time already run × times preempted × runnable tasks</TD></TR>
+      <TR><TD COLSPAN="6">13 × 5 × 5 = 325 cells</TD></TR>
+      <TR><TD COLSPAN="6" BGCOLOR="#F7FAFC"><B>395 cells × 4 bytes ≈ 1.6 KB per task</B></TD></TR>
+    </TABLE>>];
+
+  kern [label="kernel scheduler, at the enqueue\n(must answer in about a microsecond)\n\nknows the EXACT details now:\nslept 1.1 ms, CPU otherwise empty\n\n→ compute the cell index\n(integer arithmetic only)\n→ read one number: 40 µs\n→ slice = 40 µs, raised to\nthe 250 µs minimum", fillcolor="#FDEBD9", color="#C05621"];
+
+  agent -> tbl  [label=" writes the whole table\n into a shared BPF map"];
+  tbl   -> kern [label=" one cell is read", color="#B7791F", style=bold];
+}

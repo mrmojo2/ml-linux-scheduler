@@ -1,0 +1,10 @@
+id,name,label,family
+1,eevdf,Linux EEVDF,1
+2,burst_fixed,fixed 3 ms,2
+3,burst_mlfq,'ran long' rule,3
+4,burst_mlfq_cap3,'ran long' rule (capped),3
+5,burst_table,BurstNet,4
+6,burst_table_cap3,BurstNet (capped),4
+7,burst_table_dry,agent only (dry run),5
+8,v1_global_queue_burst_fixed,v1: one shared queue,6
+9,v1_global_queue_burst_mlfq,v1: one shared queue (rule),6

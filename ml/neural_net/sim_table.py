@@ -4,7 +4,7 @@
 Usage:
     python sim_table.py data/enqueues.csv --model models/run1
                         [--periods-ms 1 4 16 64 256 1000]
-                        [--out ../../graphs/data/optionb_sim.csv]
+                        [--out ../../graphs/02_prediction_results/data/optionb_sim.csv]
 
 The design being evaluated
 --------------------------
@@ -286,7 +286,7 @@ def main() -> int:
     ap.add_argument("--long-ns", type=float, default=1e6)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", type=Path,
-                    default=Path(__file__).resolve().parents[2] / "graphs/data/optionb_sim.csv")
+                    default=Path(__file__).resolve().parents[2] / "graphs/02_prediction_results/data/optionb_sim.csv")
     args = ap.parse_args()
     rng = np.random.default_rng(args.seed)
 

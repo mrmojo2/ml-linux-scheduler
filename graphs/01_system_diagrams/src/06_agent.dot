@@ -1,0 +1,32 @@
+// agent.py: the user-space BurstNet agent.
+digraph agent {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FDEBD9", color="#C05621", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  node [fillcolor="#E3EEFB", color="#2B6CB0"];
+  label="The BurstNet agent (agent.py): refreshing prediction tables every 16 ms";
+  st   [label="sudo python agent.py\n(while 'burst -p table' runs)", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+  ld   [label="load BurstNet weights (weights.json)\nand the 395 cell values (table_spec.json)"];
+  pre  [label="precompute each cell's share of the first layer\n(so a refresh only does the per-task part)"];
+  op   [label="open the scheduler's shared maps\n/sys/fs/bpf/burst/*"];
+  cfg  [label="write table_cfg: requeue-count offsets\n+ a fallback table for tasks not seen yet"];
+  tick [label="every 16 ms", shape=circle, style=filled, fillcolor="#E6F4EA", color="#2F855A", width=0.8];
+  rd   [label="read ALL task states in one call\n(task_state map)"];
+  ch   [label="which tasks changed since the last refresh?\n(sequence number per task)"];
+  any  [label="any\nchanged?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  feat [label="build their inputs: history + wakeup context\n(same definitions as the training data)"];
+  nn   [label="BurstNet on 395 cells per changed task\n(≈ 0.085 ms per task)"];
+  wr   [label="write the new tables in one call\n(pred_tables map)"];
+  stat [label="report: tasks, refreshes/s, refresh time,\nlate refreshes, CPU use"];
+  stop [label="Ctrl-C?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  clr  [label="clear table_cfg and all tables\n→ scheduler falls back to 3 ms", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+  ts   [label="task_state", shape=cylinder, style=filled, fillcolor="#FEF3C7", color="#B7791F"];
+  pt   [label="pred_tables", shape=cylinder, style=filled, fillcolor="#FEF3C7", color="#B7791F"];
+  st -> ld -> pre -> op -> cfg -> tick -> rd -> ch -> any;
+  any -> feat [label=" yes"]; any -> stat [label=" no"];
+  feat -> nn -> wr -> stat -> stop;
+  stop -> tick [label=" no", style=dashed]; stop -> clr [label=" yes"];
+  ts -> rd [style=dashed]; wr -> pt [style=dashed];
+  {rank=same; rd; ts}
+  {rank=same; wr; pt}
+}

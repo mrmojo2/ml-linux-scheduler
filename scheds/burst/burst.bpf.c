@@ -25,7 +25,8 @@
  *   is clamped); simpler load balancing (stealing when idle only).
  *
  * Slice policy (the part this project replaces with a learned model):
- *   fixed  - every enqueue asks for slice_ns (EEVDF's default on 8 CPUs is 3 ms)
+ *   fixed  - every enqueue asks for slice_ns, 3 ms (close to EEVDF's uniform default
+ *            request: se.slice = 2.8 ms for every task on the test machine)
  *   mlfq   - predict the remaining burst, and ask for that (clamped):
  *              at a wakeup:  EWMA (1/8) of the task's previous bursts
  *              at a requeue: the time already run in this burst ("a task that

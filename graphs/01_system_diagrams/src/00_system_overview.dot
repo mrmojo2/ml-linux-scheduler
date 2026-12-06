@@ -1,0 +1,91 @@
+// Overall system block diagram: the three phases of the project.
+digraph overview {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, nodesep=0.35, ranksep=0.45,
+         pad=0.3, bgcolor="white", compound=true, newrank=true,
+         label="Overall system: learn from recorded scheduling behaviour, use it to choose time slices, measure the result",
+         labelloc=t, fontsize=17];
+  node  [fontname="Liberation Sans", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="#E3EEFB", color="#2B6CB0", penwidth=1.3, margin="0.18,0.08"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+
+  // ---------------------------------------------------------------- phase 1
+  subgraph cluster_learn {
+    label="PHASE 1 · LEARN (offline, done once)"; fontsize=13; fontcolor="#2D3748";
+    style="rounded,filled"; fillcolor="#F7FAFC"; color="#A0AEC0";
+
+    wl     [label="8 test workloads\n(idle, CPU-heavy, matrix, schbench,\nmessaging, pipe, mixed ...)", fillcolor="#E6F4EA", color="#2F855A"];
+    pw     [label="ProcWatch\neBPF recorder inside the kernel\n(every switch / wakeup / exit)", fillcolor="#FDEBD9", color="#C05621"];
+    raw    [label="raw event logs\nswitch.csv · wakeup.csv\nwaking.csv · exit.csv", shape=note, fillcolor="#F2F2F2", color="#718096", style=filled];
+    chk    [label="check_trace.py\n(data validation)"];
+    feat   [label="features.py\nevents → CPU bursts →\none row per enqueue"];
+    ds     [label="enqueues.csv\n4.04 million rows\n24 inputs + target", shape=note, fillcolor="#F2F2F2", color="#718096", style=filled];
+    train  [label="train.py\ntrain BurstNet,\ncompare with 6 simple rules"];
+    model  [label="BurstNet model\n24 → 32 → 32 → 1\n(predicts remaining CPU time)", shape=box3d, fillcolor="#DCE8FA", color="#2B6CB0", style=filled];
+    figs   [label="graphs/ figures 1–7\n(prediction accuracy)", shape=note, fillcolor="#F2F2F2", color="#718096", style=filled];
+    sim    [label="sim_table.py\nsimulate 'tables refreshed\nevery T ms' → choose design E,\nT = 16 ms (figure 8)"];
+    spec   [label="export_table_spec.py\n→ table_spec.json", shape=box];
+
+    wl -> pw [label=" run while\n recording"];
+    pw -> raw; raw -> chk [style=dashed, arrowhead=none]; raw -> feat; feat -> ds;
+    ds -> train [constraint=false, label=" training data"]; train -> model; train -> figs [style=dashed];
+    model -> sim; ds -> sim [constraint=false]; sim -> spec;
+    {rank=same; wl; train}
+    {rank=same; pw; model}
+    {rank=same; raw; figs}
+    {rank=same; feat; sim}
+    {rank=same; ds; spec}
+  }
+
+  // ---------------------------------------------------------------- phase 2
+  subgraph cluster_run {
+    label="PHASE 2 · SCHEDULE (live, on the running machine)"; fontsize=13; fontcolor="#2D3748";
+    style="rounded,filled"; fillcolor="#FFFAF3"; color="#DD9A5B";
+
+    subgraph cluster_user {
+      label="user space (ordinary programs)"; fontsize=10.5; style="dashed,rounded"; color="#A0AEC0"; fillcolor="#FFFFFF";
+      apps  [label="applications\n(the workload being run)", fillcolor="#E6F4EA", color="#2F855A"];
+      agent [label="agent.py  (BurstNet agent)\nevery 16 ms: read task states,\nrun BurstNet, write one\nprediction table per task"];
+    }
+    subgraph cluster_kernel {
+      label="Linux kernel"; fontsize=10.5; style="dashed,rounded"; color="#C05621"; fillcolor="#FFFFFF";
+      maps  [label="shared BPF maps\ntask_state  (kernel → agent)\npred_tables (agent → kernel)\ntable_cfg   (agent → kernel)", shape=cylinder, fillcolor="#FEF3C7", color="#B7791F", style=filled];
+      sched [label="burst scheduler (sched_ext / BPF)\nEEVDF-like ordering, one queue per CPU\nslice rule: fixed 3 ms | 'ran long' rule | BurstNet table", fillcolor="#FDEBD9", color="#C05621"];
+      cpus  [label="8 CPUs", shape=box, style="filled", fillcolor="#EDF2F7", color="#4A5568"];
+    }
+    apps  -> sched [label=" wake up / block /\n get preempted"];
+    sched -> cpus  [label=" picks who runs\n and for how long"];
+    sched -> maps  [label=" task history"];
+    maps  -> agent [label=" read", constraint=false];
+    agent -> maps  [label=" predictions"];
+    maps  -> sched [label=" look up slice\n at each enqueue", style=bold, color="#B7791F"];
+  }
+
+  // ---------------------------------------------------------------- phase 3
+  subgraph cluster_eval {
+    label="PHASE 3 · EVALUATE"; fontsize=13; fontcolor="#2D3748";
+    style="rounded,filled"; fillcolor="#F5F3FF"; color="#9F7AEA";
+    runs  [label="run_scheds.sh\nloads each scheduler configuration\n(EEVDF, fixed, rule, BurstNet, ...)"];
+    bench [label="benchmark.py\n4 benchmarks × 3 runs:\ncpu · matrix · schbench · mixed"];
+    res   [label="results/<configuration>/\nthroughput, latency, migrations", shape=note, fillcolor="#F2F2F2", color="#718096", style=filled];
+    cmp   [label="compare.py\nside-by-side tables"];
+    runs -> bench -> res -> cmp;
+  }
+
+  spec  -> agent [lhead=cluster_user, label=" cell values", color="#2B6CB0"];
+  model -> agent [label=" trained weights", color="#2B6CB0"];
+  runs  -> sched [label=" starts / stops", style=dashed, color="#805AD5"];
+
+  // legend: one compact row
+  legend [shape=plaintext, style="", label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="6" CELLPADDING="5" COLOR="#A0AEC0">
+      <TR>
+        <TD BORDER="0"><FONT POINT-SIZE="10"><B>legend</B></FONT></TD>
+        <TD BGCOLOR="#E3EEFB" COLOR="#2B6CB0" STYLE="rounded"><FONT POINT-SIZE="9">program (user space)</FONT></TD>
+        <TD BGCOLOR="#FDEBD9" COLOR="#C05621" STYLE="rounded"><FONT POINT-SIZE="9">kernel component</FONT></TD>
+        <TD BGCOLOR="#FEF3C7" COLOR="#B7791F"><FONT POINT-SIZE="9">shared memory (BPF map)</FONT></TD>
+        <TD BGCOLOR="#F2F2F2" COLOR="#718096"><FONT POINT-SIZE="9">data / file</FONT></TD>
+        <TD BGCOLOR="#E6F4EA" COLOR="#2F855A" STYLE="rounded"><FONT POINT-SIZE="9">workload</FONT></TD>
+      </TR>
+    </TABLE>>];
+  cmp -> legend [style=invis];
+}

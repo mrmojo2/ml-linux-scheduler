@@ -1,0 +1,20 @@
+// sim_table.py: offline simulation of the prediction-table design.
+digraph tablesim {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#E3EEFB", color="#2B6CB0", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  label="Choosing the deployment design offline (sim_table.py)";
+  prob  [label="problem: the scheduler must pick a slice in ~1 µs at every enqueue,\nbut asking a user-space program takes 10–50 µs (longer than most bursts)", fillcolor="#FDE2E2", color="#C53030"];
+  idea  [label="idea: compute a small TABLE of answers per task in advance, every T ms;\nthe kernel only looks up one cell (sleep or run-time bucket × times preempted × queue length)"];
+  q     [label="how much accuracy does a table keep?\nwhich cells? how often must it be refreshed?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  loop  [label="for every test enqueue (replayed in time order)"];
+  snap  [label="take the task's state as it was at the\nlast refresh before the enqueue (T ms grid)"];
+  cell  [label="pick the cell from the exact values at the enqueue\n(what the kernel would know)"];
+  pred  [label="model input = snapshot history + the cell's typical values\n→ BurstNet → prediction"];
+  cmp   [label="compare with the true remaining burst"];
+  grid  [label="repeat for designs A–E\nand T = fresh, 1, 4, 16, 64, 256, 1000 ms"];
+  res   [label="optionb_sim.csv  →  figure 8", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  pick  [label="choice: design E (395 cells, 1.6 KB per task), T = 16 ms\nmean error 1.13 (exact model 0.91, 'ran long' rule 1.50);\non bursts ≥ 1 ms: 1.03 (exact 1.00)", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+  prob -> idea -> q -> loop -> snap -> cell -> pred -> cmp -> grid -> res -> pick;
+  cmp -> loop [style=dashed, label=" next enqueue"];
+}

@@ -1,0 +1,26 @@
+// run_scheds.sh + benchmark.py: how schedulers were compared.
+digraph bench {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FDEBD9", color="#C05621", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  node [fillcolor="#E3EEFB", color="#2B6CB0"];
+  label="Benchmarking the schedulers (run_scheds.sh + benchmark.py)";
+  st   [label="sudo run_scheds.sh 3 CONFIG ...", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+  cfg  [label="next configuration\n(EEVDF · fixed · rule · rule capped ·\nBurstNet · BurstNet capped · agent dry run)"];
+  def  [label="EEVDF?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  ld   [label="start the burst scheduler with this slice rule;\nwait until the kernel reports it 'enabled'", fillcolor="#FDEBD9", color="#C05621"];
+  ag   [label="uses\nBurstNet?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  sa   [label="start the agent (or its dry run)"];
+  b    [label="benchmark.py: 4 benchmarks × 3 runs, 2 s pause between runs\ncpu: 16 workers at 60 % load, 30 s → work done/s, migrations\nmatrix: 8 matrix workers, 30 s → work done/s\nschbench: 2 senders × 8 workers, 30 s → wakeup & request latency, requests/s\nmixed: schbench (1 × 4) next to busy CPU + I/O workers → same metrics"];
+  ok   [label="scheduler still\nloaded and agent\nstill alive?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  inv  [label="mark results INVALID", fillcolor="#FDE2E2", color="#C53030"];
+  sp   [label="stop agent, stop scheduler\n(kernel returns to EEVDF)"];
+  more [label="more\nconfigs?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  res  [label="results/CONFIG/*.csv + summary.txt", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  cmp  [label="compare.py: mean ± std of every metric,\nconfigurations side by side", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+  st -> cfg -> def; def -> b [label=" yes"]; def -> ld [label=" no"];
+  ld -> ag; ag -> sa [label=" yes"]; ag -> b [label=" no"]; sa -> b;
+  b -> ok; ok -> sp [label=" yes"]; ok -> inv [label=" no"]; inv -> sp;
+  sp -> more; more -> cfg [label=" yes", style=dashed]; more -> res [label=" no"];
+  res -> cmp;
+}

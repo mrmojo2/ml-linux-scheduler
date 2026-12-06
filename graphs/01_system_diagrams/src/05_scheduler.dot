@@ -1,0 +1,50 @@
+// burst.bpf.c: what the scheduler does at each event.
+digraph scheduler {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#FDEBD9", color="#C05621", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  label="The burst scheduler (sched_ext): what happens at each event";
+  subgraph cluster_wake {
+    label="A · a task WAKES UP (or is preempted and must queue again)"; fontsize=11.5; style="rounded"; color="#C05621";
+    w0   [label="task becomes runnable", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+    idle [label="an idle CPU\navailable?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    dir  [label="run it there immediately"];
+    sl   [label="choose a SLICE (the slice rule)\nfixed: 3 ms · 'ran long' rule: elapsed or average ·\ntable: look up this task's BurstNet cell"];
+    dl   [label="virtual DEADLINE = virtual runtime + slice ÷ weight\n(wakeup: sleepers get at most 6 ms of credit)"];
+    kind [label="woken or\npreempted?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    p1   [label="earlier deadline than\nthe task running on\nits previous CPU?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    p2   [label="earlier than the\nlatest-deadline running\ntask anywhere?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    qp   [label="queue on that CPU\nand PREEMPT it"];
+    own  [label="queue on its own CPU"];
+    busy [label="would wait behind\nothers while a\nCPU is idle?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    qi   [label="queue on the idle CPU, wake it"];
+    w0 -> idle; idle -> dir [label=" yes"]; idle -> sl [label=" no"];
+    sl -> dl -> kind;
+    kind -> p1 [label=" woken"]; kind -> busy [label=" preempted\n(stay on own CPU)"];
+    p1 -> qp [label=" yes"]; p1 -> p2 [label=" no"];
+    p2 -> qp [label=" yes\n(that CPU)"]; p2 -> busy [label=" no"];
+    busy -> qi [label=" yes"]; busy -> own [label=" no"];
+  }
+  subgraph cluster_pick {
+    label="B · a CPU needs its next task"; fontsize=11.5; style="rounded"; color="#C05621";
+    c0   [label="CPU is free", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+    oq   [label="own queue\nnon-empty?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    take [label="run the EARLIEST deadline\nfrom its own queue"];
+    steal[label="steal the earliest task\nfrom the LONGEST queue"];
+    c0 -> oq; oq -> take [label=" yes"]; oq -> steal [label=" no"];
+  }
+  subgraph cluster_stop {
+    label="C · a task STOPS running"; fontsize=11.5; style="rounded"; color="#C05621";
+    s0   [label="slice used up, preempted, or blocks", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+    acc  [label="virtual runtime += time used ÷ weight\ntime run in this burst += time used"];
+    run  [label="still\nwants the\nCPU?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    rq   [label="requeue: times preempted + 1\n→ back to A as 'preempted'"];
+    end  [label="BURST ENDS: update the task's history\n(last 3 bursts, averages, preempted share, I/O wait)"];
+    s0 -> acc -> run; run -> rq [label=" yes"]; run -> end [label=" no: sleeps"];
+  }
+  ts  [label="task_state map\n(read by the agent)", shape=cylinder, style=filled, fillcolor="#FEF3C7", color="#B7791F"];
+  pt  [label="pred_tables map\n(written by the agent)", shape=cylinder, style=filled, fillcolor="#FEF3C7", color="#B7791F"];
+  end -> ts [label=" table mode"];
+  pt -> sl [label=" table mode:\n read one cell", color="#B7791F", style=bold];
+  rq -> w0 [style=dashed, constraint=false];
+}

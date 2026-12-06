@@ -1,0 +1,29 @@
+// features.py: from raw events to one training row per enqueue.
+digraph dataset {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#E3EEFB", color="#2B6CB0", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  label="Building the dataset (features.py): raw events → CPU bursts → one row per enqueue";
+  in    [label="one capture: switch.csv, wakeup.csv, waking.csv, exit.csv", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  runs  [label="1 · rebuild RUNS\nsort switches per CPU by time; a run lasts from the\nswitch that brought a task in to the next switch on that CPU"];
+  cls   [label="task\nblocked at\nswitch-out?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  blk   [label="it went to sleep\n(waiting for I/O, a message, a timer)\n→ its burst ENDS here"];
+  pre   [label="it was preempted\n(still wanted the CPU)\n→ its burst CONTINUES"];
+  bursts[label="2 · group runs into BURSTS\nburst = all CPU time from a wakeup until the next block\n(a burst can contain several runs)"];
+  wk    [label="3 · attach the WAKEUP that started each burst\n(wakeup.csv: when, new task?)  and the WAKER (waking.csv)\nsleep time = wakeup − end of previous burst"];
+  hist  [label="4 · per-task HISTORY, using only earlier bursts\nlast 3 bursts · fast & slow averages · variability ·\nhow often preempted · typical sleep · ended in I/O wait?"];
+  enq   [label="5 · one row per ENQUEUE (each run of a burst)\nfirst run = 'wakeup', later runs = 'requeue'\n+ time already run, times preempted, queue length"];
+  tgt   [label="target = remaining burst from this enqueue\nlog2( min(remaining, 100 ms) )"];
+  cut   [label="burst cut off\nby the end of\nthe capture?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  keep  [label="keep the row"];
+  cut2  [label="≥ 100 ms\nalready seen\nafter it?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  dropr [label="drop the row\n(true answer unknown)", fillcolor="#FDE2E2", color="#C53030"];
+  out   [label="enqueues.csv\n4,040,583 rows from 8 captures\n24 input features + target + bookkeeping columns", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  in -> runs -> cls;
+  cls -> blk [label=" yes"]; cls -> pre [label=" no"];
+  blk -> bursts; pre -> bursts;
+  bursts -> wk -> hist -> enq -> tgt -> cut;
+  cut -> keep [label=" no"]; cut -> cut2 [label=" yes"];
+  cut2 -> keep [label=" yes: capped\n target is exact"]; cut2 -> dropr [label=" no"];
+  keep -> out;
+}

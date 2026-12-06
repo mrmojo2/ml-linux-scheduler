@@ -1,0 +1,26 @@
+// train.py: training and evaluating BurstNet.
+digraph training {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#E3EEFB", color="#2B6CB0", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  label="Training and evaluating BurstNet (train.py)";
+  in    [label="enqueues.csv (4.04 M rows)", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  split [label="split EACH capture by time\nfirst 70 % → training · next 15 % → validation · last 15 % → test\n(the test data is always 'the future')"];
+  sub   [label="cap each capture at 300,000 training rows\n(so busy workloads do not dominate)"];
+  net   [label="BurstNet: 24 inputs → standardise → 32 (ReLU) → 32 (ReLU) → 1 output\noutput = predicted log2(remaining burst)", shape=box3d, style=filled, fillcolor="#DCE8FA"];
+  ep    [label="one EPOCH: show all training rows in batches of 1,024\nAdamW, learning rate 0.001, L1 loss (= mean |log2 error|)"];
+  val   [label="measure the error on the validation rows"];
+  best  [label="best\nvalidation error\nso far?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  save  [label="remember these weights"];
+  pat   [label="8 epochs\nwithout\nimprovement?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+  stop  [label="stop; restore the best weights\n(run1: best = epoch 7, stopped at 15)"];
+  test  [label="evaluate on the TEST rows\nBurstNet and 6 simple rules: global median, previous burst,\naverage (fast / slow), 'ran long → runs long' rule, linear regression"];
+  met   [label="metrics: mean |log2 error| · share within 2× ·\nshare more than 2× too short · per workload ·\nall enqueues and those with ≥ 1 ms remaining"];
+  out   [label="models/run1/\nweights.json · state_dict.pt · meta.json", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  figs  [label="graphs/02_prediction_results → Octave → figures 1–7", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  in -> split -> sub -> net -> ep -> val -> best;
+  best -> save [label=" yes"]; best -> pat [label=" no"];
+  save -> ep [label=" next epoch", style=dashed];
+  pat -> ep [label=" no: next epoch", style=dashed]; pat -> stop [label=" yes"];
+  stop -> test -> met -> out -> figs;
+}

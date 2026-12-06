@@ -1,0 +1,38 @@
+// ProcWatch: how scheduling events are recorded.
+digraph procwatch {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.3, ranksep=0.32, pad=0.3, bgcolor="white", labelloc=t, fontsize=16, newrank=true];
+  node  [fontname="Liberation Sans", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#E3EEFB", color="#2B6CB0", penwidth=1.2, margin="0.16,0.07"];
+  edge  [fontname="Liberation Sans", fontsize=9.5, color="#4A5568", arrowsize=0.7, penwidth=1.1];
+  label="ProcWatch: recording what the scheduler does";
+  start [label="sudo procwatch -l LABEL -d 60\n(a workload runs at the same time)", shape=box, style="rounded,filled", fillcolor="#E6F4EA", color="#2F855A"];
+  load  [label="load the eBPF program into the kernel\nand attach it to 5 scheduler tracepoints"];
+  subgraph cluster_k {
+    label="inside the kernel: runs on every event, on every CPU"; fontsize=11; style="dashed,rounded"; color="#C05621";
+    ev    [label="a scheduler event happens\nswitch · waking · wakeup · new task · exit", fillcolor="#FDEBD9", color="#C05621"];
+    rec   [label="fill one fixed-size record\n(time, CPU, task ids, priority, state,\nwho woke whom, runnable tasks on this CPU)", fillcolor="#FDEBD9", color="#C05621"];
+    room  [label="room in the\n64 MiB ring\nbuffer?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    drop  [label="count it as dropped\n(per-CPU counter)", fillcolor="#FDEBD9", color="#C05621"];
+    sub   [label="submit the record", fillcolor="#FDEBD9", color="#C05621"];
+    batch [label="≥ 1 MiB\nwaiting?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    wake  [label="wake the reader", fillcolor="#FDEBD9", color="#C05621"];
+  }
+  subgraph cluster_u {
+    label="user space: the reader"; fontsize=11; style="dashed,rounded"; color="#2B6CB0";
+    poll  [label="wait: woken up, or 100 ms passed"];
+    cons  [label="take all pending records"];
+    csv   [label="append one CSV row per record\n(4 MiB write buffers)"];
+    done  [label="time up\nor Ctrl-C?", shape=diamond, style=filled, fillcolor="#FFF8D6", color="#B7950B", margin="0.04,0.04", fontsize=9.5];
+    meta  [label="write meta.txt\n(label, kernel, CPUs, clock offsets,\nevent and drop counts)"];
+  }
+  out   [label="trace directory\nswitch.csv  wakeup.csv  waking.csv  exit.csv  meta.txt", shape=note, style=filled, fillcolor="#F2F2F2", color="#718096"];
+  chk   [label="check_trace.py\n• dropped events = 0?\n• gaps in each CPU's timeline ≈ 0?\n• rebuilt run times match the kernel's\n  own CPU-time counter within ~1 %?"];
+  start -> load -> ev -> rec -> room;
+  room -> sub [label=" yes"]; room -> drop [label=" no"];
+  sub -> batch; batch -> wake [label=" yes"];
+  batch -> ev [label=" no: next event", style=dashed];
+  drop -> ev [style=dashed];
+  wake -> poll [style=dashed, label=" signal"];
+  poll -> cons -> csv -> done;
+  done -> poll [label=" no"]; done -> meta [label=" yes"];
+  meta -> out -> chk;
+}

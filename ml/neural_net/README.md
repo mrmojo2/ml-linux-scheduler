@@ -185,7 +185,8 @@ and cheap in BPF.
 ### Results (test set)
 
 `python sim_table.py data/enqueues.csv --model models/run1` writes
-`graphs/data/optionb_sim.csv`; `graphs/fig8_table_staleness.m` plots it.
+`graphs/02_prediction_results/data/optionb_sim.csv`;
+`graphs/02_prediction_results/fig8_table_staleness.m` plots it.
 
 | Predictor | MAE all | within 2× | MAE ≥ 1 ms | too short ≥ 1 ms |
 |---|---|---|---|---|
