@@ -9,6 +9,7 @@ changes between experiments:
 | `fixed` | always `-s` (default 3 ms, the kernel's EEVDF base slice on 8 CPUs) |
 | `mlfq` | the predicted remaining burst, clamped to `[-m, -M]`: at a wakeup, the EWMA (α = 1/8) of the task's past bursts; at a requeue, the time it has already run in this burst |
 | `table` | BurstNet's predicted remaining burst, clamped to `[-m, -M]`, looked up in a per-task table written by the userspace agent (see below). Without an agent it falls back to `-s` |
+| `table_dl` | the same prediction, but it sets only the **deadline** (vruntime + prediction): every task runs for the fixed `-s` slice. A wrong prediction only changes the order, never how long a task holds the CPU (the idea of scx_rustland's AI branch) |
 
 ## How it schedules
 

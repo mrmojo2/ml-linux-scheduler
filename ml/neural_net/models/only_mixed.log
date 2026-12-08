@@ -1,0 +1,129 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/mrmojo/ml-linux-scheduler/ml/.venv, got /home/mrmojo/ml-linux-scheduler/ml/neural_net/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/mrmojo/ml-linux-scheduler/ml/.venv, got /home/mrmojo/ml-linux-scheduler/ml/neural_net/../.venv
+train:   300,000 enqueues (75,026 long)  labels: ['mixed']
+val  :    55,870 enqueues (13,450 long)  labels: ['mixed']
+test : 3,668,117 enqueues (768,147 long)  labels: ['cpu-oversub', 'cpu-saturated', 'idle', 'matrix', 'messaging', 'pipe', 'schbench']
+epoch   1  train L1 5.7360  val L1 1.4244
+epoch   2  train L1 1.1283  val L1 1.0993
+epoch   3  train L1 0.9242  val L1 1.0162
+epoch   4  train L1 0.8605  val L1 0.9823
+epoch   5  train L1 0.8318  val L1 0.9629
+epoch   6  train L1 0.8168  val L1 0.9554
+epoch   7  train L1 0.8057  val L1 0.9429
+epoch   8  train L1 0.7968  val L1 0.9352
+epoch   9  train L1 0.7883  val L1 0.9221
+epoch  10  train L1 0.7810  val L1 0.9162
+epoch  11  train L1 0.7763  val L1 0.9058
+epoch  12  train L1 0.7711  val L1 0.8950
+epoch  13  train L1 0.7677  val L1 0.8858
+epoch  14  train L1 0.7629  val L1 0.8808
+epoch  15  train L1 0.7583  val L1 0.8688
+epoch  16  train L1 0.7529  val L1 0.8694
+epoch  17  train L1 0.7483  val L1 0.8555
+epoch  18  train L1 0.7423  val L1 0.8479
+epoch  19  train L1 0.7360  val L1 0.8398
+epoch  20  train L1 0.7311  val L1 0.8330
+epoch  21  train L1 0.7259  val L1 0.8251
+epoch  22  train L1 0.7215  val L1 0.8207
+epoch  23  train L1 0.7178  val L1 0.8109
+epoch  24  train L1 0.7136  val L1 0.8158
+epoch  25  train L1 0.7109  val L1 0.7969
+epoch  26  train L1 0.7076  val L1 0.7943
+epoch  27  train L1 0.7046  val L1 0.7888
+epoch  28  train L1 0.7029  val L1 0.7833
+epoch  29  train L1 0.6994  val L1 0.7824
+epoch  30  train L1 0.6980  val L1 0.7777
+epoch  31  train L1 0.6970  val L1 0.7747
+epoch  32  train L1 0.6946  val L1 0.7727
+epoch  33  train L1 0.6933  val L1 0.7671
+epoch  34  train L1 0.6907  val L1 0.7647
+epoch  35  train L1 0.6901  val L1 0.7616
+epoch  36  train L1 0.6884  val L1 0.7567
+epoch  37  train L1 0.6862  val L1 0.7535
+epoch  38  train L1 0.6848  val L1 0.7538
+epoch  39  train L1 0.6832  val L1 0.7528
+epoch  40  train L1 0.6822  val L1 0.7467
+epoch  41  train L1 0.6807  val L1 0.7401
+epoch  42  train L1 0.6798  val L1 0.7405
+epoch  43  train L1 0.6780  val L1 0.7395
+epoch  44  train L1 0.6777  val L1 0.7350
+epoch  45  train L1 0.6765  val L1 0.7382
+epoch  46  train L1 0.6756  val L1 0.7331
+epoch  47  train L1 0.6760  val L1 0.7385
+epoch  48  train L1 0.6738  val L1 0.7347
+epoch  49  train L1 0.6725  val L1 0.7296
+epoch  50  train L1 0.6728  val L1 0.7299
+epoch  51  train L1 0.6711  val L1 0.7282
+epoch  52  train L1 0.6699  val L1 0.7260
+epoch  53  train L1 0.6696  val L1 0.7267
+epoch  54  train L1 0.6702  val L1 0.7217
+epoch  55  train L1 0.6690  val L1 0.7233
+epoch  56  train L1 0.6673  val L1 0.7194
+epoch  57  train L1 0.6674  val L1 0.7200
+epoch  58  train L1 0.6660  val L1 0.7194
+epoch  59  train L1 0.6656  val L1 0.7176
+epoch  60  train L1 0.6660  val L1 0.7185
+epoch  61  train L1 0.6653  val L1 0.7151
+epoch  62  train L1 0.6644  val L1 0.7167
+epoch  63  train L1 0.6642  val L1 0.7151
+epoch  64  train L1 0.6644  val L1 0.7134
+epoch  65  train L1 0.6622  val L1 0.7138
+epoch  66  train L1 0.6615  val L1 0.7132
+epoch  67  train L1 0.6612  val L1 0.7224
+epoch  68  train L1 0.6614  val L1 0.7109
+epoch  69  train L1 0.6605  val L1 0.7068
+epoch  70  train L1 0.6603  val L1 0.7114
+epoch  71  train L1 0.6598  val L1 0.7076
+epoch  72  train L1 0.6584  val L1 0.7063
+epoch  73  train L1 0.6582  val L1 0.7068
+epoch  74  train L1 0.6580  val L1 0.7081
+epoch  75  train L1 0.6585  val L1 0.7040
+epoch  76  train L1 0.6573  val L1 0.7051
+epoch  77  train L1 0.6569  val L1 0.7045
+epoch  78  train L1 0.6563  val L1 0.7091
+epoch  79  train L1 0.6555  val L1 0.7005
+epoch  80  train L1 0.6553  val L1 0.7043
+epoch  81  train L1 0.6554  val L1 0.7138
+epoch  82  train L1 0.6544  val L1 0.7026
+epoch  83  train L1 0.6542  val L1 0.6989
+epoch  84  train L1 0.6533  val L1 0.7029
+epoch  85  train L1 0.6544  val L1 0.7043
+epoch  86  train L1 0.6533  val L1 0.6969
+epoch  87  train L1 0.6531  val L1 0.6966
+epoch  88  train L1 0.6523  val L1 0.6959
+epoch  89  train L1 0.6524  val L1 0.6950
+epoch  90  train L1 0.6523  val L1 0.6979
+epoch  91  train L1 0.6521  val L1 0.6963
+epoch  92  train L1 0.6529  val L1 0.6970
+epoch  93  train L1 0.6504  val L1 0.6965
+epoch  94  train L1 0.6509  val L1 0.7059
+epoch  95  train L1 0.6497  val L1 0.6929
+epoch  96  train L1 0.6493  val L1 0.6939
+epoch  97  train L1 0.6491  val L1 0.6926
+epoch  98  train L1 0.6490  val L1 0.6934
+epoch  99  train L1 0.6487  val L1 0.6980
+epoch 100  train L1 0.6476  val L1 0.6923
+
+               |       all enqueues       |      remaining >= 1 ms     
+model          | MAE log2 within2x     R2 | MAE log2 within2x too short
+-----------------------------------------------------------------------
+global median  |    3.352    26.2% -0.195 |    9.828     0.0%    100.0%
+prev burst     |    1.708    65.1%  0.508 |    3.780    41.8%     46.2%
+EWMA 1/2       |    1.613    60.8%  0.607 |    2.819    45.4%     43.6%
+EWMA 1/8       |    1.775    53.0%  0.600 |    2.722    43.4%     46.1%
+MLFQ-style     |    1.441    57.9%  0.725 |    0.902    66.9%     19.1%
+linear         |    1.974    39.5%  0.651 |    3.940    13.9%     86.0%
+BurstNet       |    2.211    30.5%  0.589 |    3.170    25.6%     54.0%
+
+MAE log2 per workload
+label                   n global med prev burst   EWMA 1/2   EWMA 1/8 MLFQ-style     linear   BurstNet
+cpu-oversub       209,415    11.464      1.103      0.901      0.906      0.164*     2.058      3.277 
+cpu-saturated     130,722    10.224      7.211      7.167      7.160      0.303*     5.114      4.865 
+idle               19,323     1.917      1.091      1.031      1.067      1.062      1.817      0.994*
+matrix             40,126     6.233      4.090      4.156      4.354      0.776*     3.979      2.114 
+messaging       1,903,000     2.300      1.858      1.887      2.153      2.113      1.985      1.719*
+pipe            1,000,581     1.572      0.192*     0.234      0.330      0.329      0.930      2.572 
+schbench          364,950     6.359      3.227      2.132      2.094*     2.221      3.390      2.296 
+(* = best for that workload)
+
+saved model and metrics to models/only_mixed/

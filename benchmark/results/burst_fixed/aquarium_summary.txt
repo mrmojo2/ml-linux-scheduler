@@ -1,0 +1,7 @@
+[burst_fixed] aquarium run 1/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 67.46  frametime_p50_ms 10.70  frametime_p99_ms 91.17  low1_fps 10.97  stutter_pct 6.48  frames 2023.00
+[burst_fixed] aquarium run 2/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 64.93  frametime_p50_ms 10.60  frametime_p99_ms 100.76  low1_fps 9.92  stutter_pct 7.04  frames 1947.00
+[burst_fixed] aquarium run 3/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 69.56  frametime_p50_ms 10.30  frametime_p99_ms 94.73  low1_fps 10.56  stutter_pct 5.47  frames 2086.00
+[burst_fixed] mean fps 67.3, 1 % low 10.5, stutter 6.33 % -> /home/mrmojo/ml-linux-scheduler/benchmark/results/burst_fixed/aquarium.csv

@@ -1,0 +1,2 @@
+burst scheduler attached: policy=table slice=3000us min=250us max=3000us lag=6000us preempt=on (Ctrl-C to detach)
+EXIT: unregistered from user space

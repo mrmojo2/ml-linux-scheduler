@@ -1,0 +1,32 @@
+burst_trace attached: task_state pinned at /sys/fs/bpf/burst_eevdf/task_state; the kernel's scheduler is unchanged (Ctrl-C to detach)
+bursts/s     4066  wakeups/s     4069  preemptions/s     5841
+bursts/s     4614  wakeups/s     4615  preemptions/s     8747
+bursts/s     4986  wakeups/s     4987  preemptions/s     9118
+bursts/s     4887  wakeups/s     4887  preemptions/s     9186
+bursts/s     4883  wakeups/s     4884  preemptions/s     8938
+bursts/s     5129  wakeups/s     5128  preemptions/s     9192
+bursts/s     4979  wakeups/s     4979  preemptions/s     9171
+bursts/s     5040  wakeups/s     5040  preemptions/s     9025
+bursts/s     4872  wakeups/s     4872  preemptions/s     8767
+bursts/s     3360  wakeups/s     3358  preemptions/s     4892
+bursts/s     3739  wakeups/s     3741  preemptions/s     5347
+bursts/s     4610  wakeups/s     4611  preemptions/s     9131
+bursts/s     5053  wakeups/s     5053  preemptions/s     9860
+bursts/s     4956  wakeups/s     4955  preemptions/s    10238
+bursts/s     5054  wakeups/s     5055  preemptions/s     9352
+bursts/s     4940  wakeups/s     4940  preemptions/s     9507
+bursts/s     5159  wakeups/s     5159  preemptions/s    10233
+bursts/s     5106  wakeups/s     5106  preemptions/s     9942
+bursts/s     4961  wakeups/s     4961  preemptions/s     9572
+bursts/s     3652  wakeups/s     3650  preemptions/s     6027
+bursts/s     3033  wakeups/s     3035  preemptions/s     4133
+bursts/s     4755  wakeups/s     4756  preemptions/s     9009
+bursts/s     5132  wakeups/s     5132  preemptions/s     9590
+bursts/s     4985  wakeups/s     4986  preemptions/s     9262
+bursts/s     4790  wakeups/s     4789  preemptions/s     9262
+bursts/s     4808  wakeups/s     4808  preemptions/s     9064
+bursts/s     4920  wakeups/s     4920  preemptions/s     9155
+bursts/s     4863  wakeups/s     4863  preemptions/s     9293
+bursts/s     5017  wakeups/s     5017  preemptions/s     9352
+bursts/s     4441  wakeups/s     4438  preemptions/s     7778
+burst_trace detached

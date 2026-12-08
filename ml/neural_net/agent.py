@@ -16,6 +16,17 @@ At startup it also writes table_cfg: the requeue-count offsets and a fallback
 table for tasks it has not seen yet. On exit it clears both, so the
 scheduler goes back to its default slice.
 
+--eevdf: no BPF scheduler at all. The kernel's own EEVDF schedules, and
+scheds/burst_eevdf/bin/burst_trace only records the same task states. Every
+PERIOD ms the agent predicts each changed task's burst at its next wakeup (one
+row per task, not a table: EEVDF has one request per task) and, when it moved
+by more than ~1.4x, sets it as the task's EEVDF request with
+sched_setattr(sched_runtime) (Linux >= 6.12). EEVDF then gives the task the
+deadline vruntime + request / weight and lets it run about that long, with its
+own eligibility rule preventing starvation. On exit every changed task is set
+back to the default request. In the stats line, "tables written/s" counts the
+predictions made and "slices set/s" the sched_setattr calls.
+
 Only numpy is needed (no torch): the network is evaluated from weights.json.
 Feature definitions follow features.py; the map layout is
 scheds/burst/burst_table.h.
@@ -35,6 +46,7 @@ import ctypes
 import errno
 import json
 import signal
+import struct
 import sys
 import time
 from pathlib import Path
@@ -114,8 +126,8 @@ def _addr(a: np.ndarray) -> int:
 
 
 class Map:
-    def __init__(self, name: str, value_dtype: np.dtype):
-        path = f"{PIN_DIR}/{name}".encode()
+    def __init__(self, name: str, value_dtype: np.dtype, pin_dir: str = PIN_DIR):
+        path = f"{pin_dir}/{name}".encode()
         self.buf = ctypes.create_string_buffer(path)
         self.fd = _bpf(BPF_OBJ_GET, _ObjGet(pathname=ctypes.addressof(self.buf)))
         self.vt = value_dtype
@@ -309,6 +321,128 @@ class Builder:
         return self.table_rows(self.task_rows(s))
 
 
+# --- EEVDF mode: per-task request via sched_setattr ------------------------------
+
+SYS_SCHED_SETATTR = {"x86_64": 314, "aarch64": 274}[os.uname().machine]
+SYS_SCHED_GETATTR = {"x86_64": 315, "aarch64": 275}[os.uname().machine]
+SCHED_ATTR = "IIQiIQQQII"           # struct sched_attr, version 1 (56 bytes)
+SCHED_FLAG_RESET_ON_FORK = 0x01
+FAIR_POLICIES = (0, SCHED_BATCH, SCHED_IDLE)   # SCHED_NORMAL, BATCH, IDLE
+
+
+def set_request(tid: int, ns: int) -> bool:
+    """Set a fair task's EEVDF request (0: back to the default), keeping its
+    policy and nice value. False if the task is gone or not a fair task."""
+    buf = ctypes.create_string_buffer(56)
+    if _libc.syscall(SYS_SCHED_GETATTR, tid, buf, 56, 0):
+        return False
+    _, pol, flags, nice, prio, *_ = struct.unpack(SCHED_ATTR, buf.raw)
+    if pol not in FAIR_POLICIES:
+        return False
+    attr = struct.pack(SCHED_ATTR, 56, pol, flags & SCHED_FLAG_RESET_ON_FORK,
+                       nice, prio, ns, 0, 0, 0, 0)
+    return _libc.syscall(SYS_SCHED_SETATTR, tid, ctypes.c_char_p(attr), 0) == 0
+
+
+def nr_running_per_cpu() -> float:
+    with open("/proc/stat") as f:
+        for line in f:
+            if line.startswith("procs_running"):
+                return max(1.0, int(line.split()[1]) / os.cpu_count())
+    return 1.0
+
+
+def run_eevdf(args, net: "Net", bld: "Builder") -> int:
+    try:
+        st_map = Map("task_state", TASK_STATE, args.pin_dir)
+    except OSError as e:
+        sys.exit(f"cannot open {args.pin_dir}/task_state ({e.strerror}): "
+                 "is scheds/burst_eevdf/bin/burst_trace running, and are you root?")
+    fi = bld.fi
+    lo, hi = args.min_us * 1000, args.max_us * 1000
+    signal.signal(signal.SIGINT, on_signal)
+    signal.signal(signal.SIGTERM, on_signal)
+    print(f"agent running (EEVDF requests{', dry run' if args.dry_run else ''}): "
+          f"model {args.model.name}, refresh every {args.period_ms:g} ms, "
+          f"request {args.min_us:g}..{args.max_us:g} us (Ctrl-C to stop)", flush=True)
+
+    seen: dict[int, tuple[int, int]] = {}     # tid -> (start_time, seq) last predicted
+    req: dict[int, int] = {}                  # tid -> request we set (ns)
+    period = args.period_ms / 1000
+    next_t = time.monotonic()
+    last_print = next_t
+    acc = {"refresh": 0, "tasks": 0, "set": 0, "busy": 0.0, "max": 0.0, "overrun": 0}
+    hist = np.zeros(4, np.int64)              # requests set: <0.5, <2, <6, >=6 ms
+    cpu0 = time.process_time()
+    try:
+        while not stop:
+            t0 = time.monotonic()
+            keys, s = st_map.dump()
+            if len(keys):
+                st_seq = list(zip(s["start_time"].tolist(), s["seq"].tolist()))
+                changed = np.fromiter((seen.get(k) != v for k, v in zip(keys.tolist(), st_seq)),
+                                      bool, len(keys))
+            else:
+                changed = np.zeros(0, bool)
+            if changed.any():
+                ck, cs = keys[changed], s[changed]
+                X = bld.task_rows(cs)               # a wakeup: a fresh burst
+                X[:, fi["is_requeue"]] = 0
+                X[:, fi["log2_elapsed"]] = 0
+                X[:, fi["log2_n_requeue"]] = 0
+                X[:, fi["is_new"]] = 0
+                X[:, fi["log2_nr_running"]] = np.log2(1 + nr_running_per_cpu())
+                pred = np.clip(net.to_ns(net(X)).astype(np.int64), lo, hi)
+                for k, p, v in zip(ck.tolist(), pred.tolist(), zip(cs["start_time"].tolist(),
+                                                                  cs["seq"].tolist())):
+                    seen[k] = v
+                    old = req.get(k)
+                    if old and abs(np.log2(p / old)) < 0.5:
+                        continue                    # within ~1.4x: leave it
+                    if args.dry_run or set_request(k, p):
+                        req[k] = p
+                        acc["set"] += 1
+                        hist[np.searchsorted([500_000, 2_000_000, 6_000_000], p, "right")] += 1
+            if len(seen) > 2 * max(len(keys), 1024):
+                live = set(keys.tolist())
+                seen = {k: v for k, v in seen.items() if k in live}
+                req = {k: v for k, v in req.items() if k in live}
+
+            busy = time.monotonic() - t0
+            acc["refresh"] += 1
+            acc["tasks"] += int(changed.sum())
+            acc["busy"] += busy
+            acc["max"] = max(acc["max"], busy)
+            next_t += period
+            now = time.monotonic()
+            if next_t < now:
+                acc["overrun"] += 1
+                next_t = now
+            if not args.quiet and now - last_print >= args.interval:
+                el = now - last_print
+                r = max(acc["refresh"], 1)
+                tot = max(hist.sum(), 1)
+                print(f"tasks {len(keys):5d}  refreshes/s {acc['refresh'] / el:5.0f}  "
+                      f"tables written/s {acc['tasks'] / el:6.0f} "
+                      f"({acc['tasks'] / r:5.1f}/refresh)  "
+                      f"refresh time avg {1e3 * acc['busy'] / r:5.2f} ms "
+                      f"max {1e3 * acc['max']:5.2f} ms  overruns {acc['overrun']}  "
+                      f"agent CPU {100 * (time.process_time() - cpu0) / el:4.1f}%  "
+                      f"slices set/s {acc['set'] / el:6.0f}  requests set <0.5/<2/<6/>=6 ms: "
+                      + "/".join(f"{100 * x / tot:.0f}%" for x in hist),
+                      flush=True)
+                cpu0 = time.process_time()
+                acc = dict.fromkeys(acc, 0)
+                acc["busy"] = acc["max"] = 0.0
+                hist[:] = 0
+                last_print = now
+            time.sleep(max(0.0, next_t - time.monotonic()))
+    finally:
+        n = sum(set_request(k, 0) for k in req) if not args.dry_run else 0
+        print(f"agent stopped; {n} tasks set back to the default request", flush=True)
+    return 0
+
+
 # --- main loop ------------------------------------------------------------------
 
 stop = False
@@ -330,7 +464,17 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true",
                     help="do all the work but write nothing to BPF (the scheduler keeps "
                          "its default slice): measures the agent's overhead alone")
+    ap.add_argument("--eevdf", action="store_true",
+                    help="no BPF scheduler: set each task's EEVDF request instead "
+                         "(needs scheds/burst_eevdf/bin/burst_trace running)")
+    ap.add_argument("--pin-dir", default=None,
+                    help=f"where the task_state map is pinned (default {PIN_DIR}, "
+                         "or /sys/fs/bpf/burst_eevdf with --eevdf)")
+    ap.add_argument("--min-us", type=float, default=250, help="--eevdf: smallest request")
+    ap.add_argument("--max-us", type=float, default=12000, help="--eevdf: largest request")
     args = ap.parse_args()
+    if args.pin_dir is None:
+        args.pin_dir = "/sys/fs/bpf/burst_eevdf" if args.eevdf else PIN_DIR
 
     net = Net(args.model)
     spec_path = args.model / "table_spec.json"
@@ -340,6 +484,8 @@ def main() -> int:
     if spec["n_wake"] + spec["n_req"] != N_ENTRIES:
         sys.exit("table_spec.json does not match burst_table.h")
     bld = Builder(net.features, spec)
+    if args.eevdf:
+        return run_eevdf(args, net, bld)
     bld.compile(net)
 
     try:

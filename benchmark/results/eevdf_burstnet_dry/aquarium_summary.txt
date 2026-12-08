@@ -1,0 +1,7 @@
+[eevdf_burstnet_dry] aquarium run 1/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 92.77  frametime_p50_ms 10.70  frametime_p99_ms 22.85  low1_fps 43.76  stutter_pct 0.04  frames 2781.00
+[eevdf_burstnet_dry] aquarium run 2/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 87.77  frametime_p50_ms 11.10  frametime_p99_ms 23.93  low1_fps 41.78  stutter_pct 0.08  frames 2632.00
+[eevdf_burstnet_dry] aquarium run 3/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 90.57  frametime_p50_ms 10.70  frametime_p99_ms 23.67  low1_fps 42.25  stutter_pct 0.04  frames 2716.00
+[eevdf_burstnet_dry] mean fps 90.4, 1 % low 42.6, stutter 0.05 % -> /home/mrmojo/ml-linux-scheduler/benchmark/results/eevdf_burstnet_dry/aquarium.csv

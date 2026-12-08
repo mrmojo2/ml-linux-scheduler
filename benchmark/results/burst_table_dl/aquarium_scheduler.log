@@ -1,0 +1,320 @@
+burst scheduler attached: policy=table_dl slice=3000us min=250us max=12000us lag=6000us preempt=on (Ctrl-C to detach)
+wakeups/s     2438 (idle cpu 79.9%)  requeues/s     242  preempt kicks/s     204  steals/s     51  idle kicks/s      6  avg request: wakeup   1064us requeue   7805us
+    slice source: own table  70.4%  fallback table  11.9%  none (default slice)  17.7%
+wakeups/s     1869 (idle cpu  0.0%)  requeues/s    2600  preempt kicks/s    1013  steals/s    836  idle kicks/s      0  avg request: wakeup    384us requeue  10358us
+    slice source: own table  95.4%  fallback table   4.6%  none (default slice)   0.0%
+wakeups/s     1881 (idle cpu  0.0%)  requeues/s    2469  preempt kicks/s     835  steals/s    862  idle kicks/s      0  avg request: wakeup    398us requeue  10212us
+    slice source: own table  97.3%  fallback table   2.7%  none (default slice)   0.0%
+wakeups/s     6070 (idle cpu  0.0%)  requeues/s    6389  preempt kicks/s    4740  steals/s    502  idle kicks/s      0  avg request: wakeup    400us requeue   7262us
+    slice source: own table  90.2%  fallback table   9.8%  none (default slice)   0.0%
+wakeups/s     5255 (idle cpu  0.0%)  requeues/s    5295  preempt kicks/s    3597  steals/s    562  idle kicks/s      0  avg request: wakeup    379us requeue   6467us
+    slice source: own table  92.0%  fallback table   8.0%  none (default slice)   0.0%
+wakeups/s     2434 (idle cpu  0.0%)  requeues/s    3319  preempt kicks/s    1435  steals/s    381  idle kicks/s      0  avg request: wakeup    350us requeue   8381us
+    slice source: own table  95.5%  fallback table   4.5%  none (default slice)   0.0%
+wakeups/s     2636 (idle cpu  0.0%)  requeues/s    3412  preempt kicks/s    1521  steals/s    467  idle kicks/s      0  avg request: wakeup    340us requeue   7823us
+    slice source: own table  97.3%  fallback table   2.7%  none (default slice)   0.0%
+wakeups/s     3028 (idle cpu  0.0%)  requeues/s    3767  preempt kicks/s    1929  steals/s    431  idle kicks/s      0  avg request: wakeup    347us requeue   7461us
+    slice source: own table  95.8%  fallback table   4.2%  none (default slice)   0.0%
+wakeups/s     2273 (idle cpu  0.0%)  requeues/s    3035  preempt kicks/s    1197  steals/s    179  idle kicks/s      0  avg request: wakeup    441us requeue   8444us
+    slice source: own table  99.6%  fallback table   0.4%  none (default slice)   0.0%
+wakeups/s     3633 (idle cpu  0.0%)  requeues/s    4041  preempt kicks/s    2356  steals/s    384  idle kicks/s      0  avg request: wakeup    464us requeue   7600us
+    slice source: own table  99.2%  fallback table   0.8%  none (default slice)   0.0%
+wakeups/s     2627 (idle cpu  0.0%)  requeues/s    3136  preempt kicks/s    1291  steals/s    271  idle kicks/s      0  avg request: wakeup    395us requeue   8050us
+    slice source: own table  98.8%  fallback table   1.2%  none (default slice)   0.0%
+wakeups/s     1893 (idle cpu  0.0%)  requeues/s    2634  preempt kicks/s     727  steals/s    304  idle kicks/s      0  avg request: wakeup    456us requeue   9434us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     3251 (idle cpu  0.0%)  requeues/s    3796  preempt kicks/s    1744  steals/s     89  idle kicks/s      0  avg request: wakeup    332us requeue   6325us
+    slice source: own table  98.6%  fallback table   1.4%  none (default slice)   0.0%
+wakeups/s     3678 (idle cpu  0.0%)  requeues/s    3831  preempt kicks/s    1954  steals/s    100  idle kicks/s      0  avg request: wakeup    441us requeue   6475us
+    slice source: own table  96.8%  fallback table   3.2%  none (default slice)   0.0%
+wakeups/s     4060 (idle cpu  0.0%)  requeues/s    4421  preempt kicks/s    2672  steals/s    183  idle kicks/s      0  avg request: wakeup    440us requeue   5918us
+    slice source: own table  97.4%  fallback table   2.6%  none (default slice)   0.0%
+wakeups/s     3176 (idle cpu  0.0%)  requeues/s    3269  preempt kicks/s    1542  steals/s    260  idle kicks/s      0  avg request: wakeup    512us requeue   7407us
+    slice source: own table  98.4%  fallback table   1.6%  none (default slice)   0.0%
+wakeups/s     2823 (idle cpu  0.0%)  requeues/s    3104  preempt kicks/s    1331  steals/s    372  idle kicks/s      0  avg request: wakeup    475us requeue   7660us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4295 (idle cpu  0.0%)  requeues/s    4563  preempt kicks/s    2994  steals/s    520  idle kicks/s      0  avg request: wakeup    445us requeue   6106us
+    slice source: own table  99.1%  fallback table   0.9%  none (default slice)   0.0%
+wakeups/s     3343 (idle cpu  0.0%)  requeues/s    3494  preempt kicks/s    1779  steals/s    427  idle kicks/s      0  avg request: wakeup    533us requeue   6980us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3022 (idle cpu  0.0%)  requeues/s    3410  preempt kicks/s    1667  steals/s    406  idle kicks/s      0  avg request: wakeup    446us requeue   7189us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3931 (idle cpu  0.0%)  requeues/s    3849  preempt kicks/s    2189  steals/s    525  idle kicks/s      0  avg request: wakeup    449us requeue   6679us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3622 (idle cpu  0.0%)  requeues/s    3629  preempt kicks/s    1957  steals/s    553  idle kicks/s      0  avg request: wakeup    503us requeue   7022us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     4580 (idle cpu  0.0%)  requeues/s    4847  preempt kicks/s    3290  steals/s    417  idle kicks/s      0  avg request: wakeup    434us requeue   5755us
+    slice source: own table  98.7%  fallback table   1.3%  none (default slice)   0.0%
+wakeups/s     4448 (idle cpu  0.0%)  requeues/s    4772  preempt kicks/s    3210  steals/s    623  idle kicks/s      0  avg request: wakeup    454us requeue   6514us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     2366 (idle cpu  0.0%)  requeues/s    3370  preempt kicks/s    1552  steals/s    552  idle kicks/s      0  avg request: wakeup    437us requeue   8170us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4094 (idle cpu  0.0%)  requeues/s    4437  preempt kicks/s    2855  steals/s    747  idle kicks/s      0  avg request: wakeup    478us requeue   6609us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     2765 (idle cpu  0.0%)  requeues/s    3571  preempt kicks/s    1798  steals/s    561  idle kicks/s      0  avg request: wakeup    436us requeue   7983us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4664 (idle cpu  0.0%)  requeues/s    4994  preempt kicks/s    3435  steals/s    638  idle kicks/s      0  avg request: wakeup    444us requeue   6519us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4372 (idle cpu  0.0%)  requeues/s    4848  preempt kicks/s    3328  steals/s    598  idle kicks/s      0  avg request: wakeup    407us requeue   6439us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3760 (idle cpu  0.0%)  requeues/s    4361  preempt kicks/s    2680  steals/s    692  idle kicks/s      0  avg request: wakeup    441us requeue   7122us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3182 (idle cpu  0.0%)  requeues/s    3480  preempt kicks/s    1768  steals/s    486  idle kicks/s      0  avg request: wakeup    463us requeue   7139us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     4196 (idle cpu  0.0%)  requeues/s    4331  preempt kicks/s    2736  steals/s    552  idle kicks/s      0  avg request: wakeup    448us requeue   6225us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3401 (idle cpu  0.0%)  requeues/s    3460  preempt kicks/s    1737  steals/s    405  idle kicks/s      0  avg request: wakeup    481us requeue   7517us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3555 (idle cpu  0.0%)  requeues/s    3763  preempt kicks/s    2023  steals/s    414  idle kicks/s      0  avg request: wakeup    410us requeue   7011us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3886 (idle cpu  0.0%)  requeues/s    3831  preempt kicks/s    2174  steals/s    425  idle kicks/s      0  avg request: wakeup    494us requeue   6732us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2704 (idle cpu  0.0%)  requeues/s    3053  preempt kicks/s    1269  steals/s    500  idle kicks/s      0  avg request: wakeup    492us requeue   7792us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3831 (idle cpu  0.0%)  requeues/s    4064  preempt kicks/s    2411  steals/s    480  idle kicks/s      0  avg request: wakeup    400us requeue   6220us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3249 (idle cpu  0.0%)  requeues/s    4010  preempt kicks/s    2308  steals/s    676  idle kicks/s      0  avg request: wakeup    445us requeue   7105us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4449 (idle cpu  0.0%)  requeues/s    4794  preempt kicks/s    3236  steals/s    684  idle kicks/s      0  avg request: wakeup    460us requeue   6206us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3646 (idle cpu  0.0%)  requeues/s    4180  preempt kicks/s    2518  steals/s    656  idle kicks/s      0  avg request: wakeup    482us requeue   7003us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3803 (idle cpu  0.0%)  requeues/s    4487  preempt kicks/s    2834  steals/s    578  idle kicks/s      0  avg request: wakeup    431us requeue   6542us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3620 (idle cpu  0.0%)  requeues/s    4081  preempt kicks/s    2412  steals/s    685  idle kicks/s      0  avg request: wakeup    443us requeue   6725us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4409 (idle cpu  0.0%)  requeues/s    4909  preempt kicks/s    3276  steals/s    705  idle kicks/s      0  avg request: wakeup    435us requeue   6803us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4763 (idle cpu  0.0%)  requeues/s    5358  preempt kicks/s    3926  steals/s    613  idle kicks/s      0  avg request: wakeup    457us requeue   7138us
+    slice source: own table  99.2%  fallback table   0.8%  none (default slice)   0.0%
+wakeups/s     5683 (idle cpu  0.0%)  requeues/s    6246  preempt kicks/s    5034  steals/s    567  idle kicks/s      0  avg request: wakeup    471us requeue   7645us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     5070 (idle cpu  0.0%)  requeues/s    5570  preempt kicks/s    4262  steals/s    638  idle kicks/s      0  avg request: wakeup    435us requeue   7490us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     5798 (idle cpu  0.0%)  requeues/s    6378  preempt kicks/s    5162  steals/s    692  idle kicks/s      0  avg request: wakeup    456us requeue   7772us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     5404 (idle cpu  0.0%)  requeues/s    6007  preempt kicks/s    4816  steals/s    577  idle kicks/s      0  avg request: wakeup    422us requeue   8282us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     5508 (idle cpu  0.0%)  requeues/s    6096  preempt kicks/s    4908  steals/s    604  idle kicks/s      0  avg request: wakeup    422us requeue   7567us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     5475 (idle cpu  0.0%)  requeues/s    5963  preempt kicks/s    4654  steals/s    573  idle kicks/s      0  avg request: wakeup    435us requeue   7593us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4413 (idle cpu  9.5%)  requeues/s    4180  preempt kicks/s    3232  steals/s    563  idle kicks/s      5  avg request: wakeup    478us requeue   7221us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     1570 (idle cpu 95.2%)  requeues/s      36  preempt kicks/s      38  steals/s     10  idle kicks/s      0  avg request: wakeup    548us requeue   6369us
+    slice source: own table  98.6%  fallback table   1.4%  none (default slice)   0.0%
+wakeups/s     1547 (idle cpu 97.2%)  requeues/s      11  preempt kicks/s      11  steals/s      7  idle kicks/s      1  avg request: wakeup    512us requeue   4177us
+    slice source: own table  81.2%  fallback table  18.8%  none (default slice)   0.0%
+wakeups/s     1228 (idle cpu 96.9%)  requeues/s       6  preempt kicks/s       6  steals/s      3  idle kicks/s      1  avg request: wakeup    562us requeue   1381us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     1617 (idle cpu 33.1%)  requeues/s    1487  preempt kicks/s     758  steals/s    638  idle kicks/s      0  avg request: wakeup    505us requeue   9971us
+    slice source: own table  93.7%  fallback table   6.3%  none (default slice)   0.0%
+wakeups/s     2256 (idle cpu  0.0%)  requeues/s    2937  preempt kicks/s    1581  steals/s   1027  idle kicks/s      0  avg request: wakeup    364us requeue   7934us
+    slice source: own table  93.9%  fallback table   6.1%  none (default slice)   0.0%
+wakeups/s     4295 (idle cpu  0.0%)  requeues/s    4934  preempt kicks/s    3230  steals/s    593  idle kicks/s      0  avg request: wakeup    344us requeue   7152us
+    slice source: own table  94.8%  fallback table   5.2%  none (default slice)   0.0%
+wakeups/s     3678 (idle cpu  0.0%)  requeues/s    4405  preempt kicks/s    2636  steals/s    663  idle kicks/s      0  avg request: wakeup    379us requeue   7594us
+    slice source: own table  88.7%  fallback table  11.3%  none (default slice)   0.0%
+wakeups/s     2250 (idle cpu  0.0%)  requeues/s    3084  preempt kicks/s    1298  steals/s    758  idle kicks/s      0  avg request: wakeup    418us requeue   8118us
+    slice source: own table  94.7%  fallback table   5.3%  none (default slice)   0.0%
+wakeups/s     2947 (idle cpu  0.0%)  requeues/s    3586  preempt kicks/s    1792  steals/s    784  idle kicks/s      0  avg request: wakeup    384us requeue   7154us
+    slice source: own table  96.0%  fallback table   4.0%  none (default slice)   0.0%
+wakeups/s     1904 (idle cpu  0.0%)  requeues/s    2725  preempt kicks/s     853  steals/s    586  idle kicks/s      0  avg request: wakeup    413us requeue   8543us
+    slice source: own table  96.9%  fallback table   3.1%  none (default slice)   0.0%
+wakeups/s     3760 (idle cpu  0.0%)  requeues/s    4091  preempt kicks/s    2492  steals/s    559  idle kicks/s      0  avg request: wakeup    416us requeue   6606us
+    slice source: own table  99.2%  fallback table   0.8%  none (default slice)   0.0%
+wakeups/s     3794 (idle cpu  0.0%)  requeues/s    3782  preempt kicks/s    2075  steals/s    400  idle kicks/s      0  avg request: wakeup    481us requeue   6554us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3192 (idle cpu  0.0%)  requeues/s    3490  preempt kicks/s    1758  steals/s    553  idle kicks/s      0  avg request: wakeup    455us requeue   6726us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2747 (idle cpu  0.0%)  requeues/s    3663  preempt kicks/s    1909  steals/s    496  idle kicks/s      0  avg request: wakeup    384us requeue   6718us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     4774 (idle cpu  0.0%)  requeues/s    5247  preempt kicks/s    3708  steals/s    717  idle kicks/s      0  avg request: wakeup    427us requeue   6027us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3244 (idle cpu  0.0%)  requeues/s    4000  preempt kicks/s    2324  steals/s    595  idle kicks/s      0  avg request: wakeup    488us requeue   6932us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3322 (idle cpu  0.0%)  requeues/s    4119  preempt kicks/s    2443  steals/s    705  idle kicks/s      0  avg request: wakeup    498us requeue   6433us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3159 (idle cpu  0.0%)  requeues/s    3882  preempt kicks/s    2149  steals/s    660  idle kicks/s      0  avg request: wakeup    421us requeue   6637us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     2240 (idle cpu  0.0%)  requeues/s    3226  preempt kicks/s    1387  steals/s    591  idle kicks/s      0  avg request: wakeup    466us requeue   7817us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2982 (idle cpu  0.0%)  requeues/s    3723  preempt kicks/s    1965  steals/s    704  idle kicks/s      0  avg request: wakeup    477us requeue   7202us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3537 (idle cpu  0.0%)  requeues/s    4117  preempt kicks/s    2429  steals/s    621  idle kicks/s      0  avg request: wakeup    437us requeue   6569us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3947 (idle cpu  0.0%)  requeues/s    4553  preempt kicks/s    2913  steals/s    675  idle kicks/s      0  avg request: wakeup    436us requeue   6544us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     4230 (idle cpu  0.0%)  requeues/s    4783  preempt kicks/s    3178  steals/s    686  idle kicks/s      0  avg request: wakeup    458us requeue   5923us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3880 (idle cpu  0.0%)  requeues/s    4329  preempt kicks/s    2677  steals/s    632  idle kicks/s      0  avg request: wakeup    459us requeue   6310us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3754 (idle cpu  0.0%)  requeues/s    4265  preempt kicks/s    2624  steals/s    703  idle kicks/s      0  avg request: wakeup    496us requeue   6760us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3307 (idle cpu  0.0%)  requeues/s    3966  preempt kicks/s    2259  steals/s    573  idle kicks/s      0  avg request: wakeup    410us requeue   6757us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3680 (idle cpu  0.0%)  requeues/s    4300  preempt kicks/s    2619  steals/s    650  idle kicks/s      0  avg request: wakeup    475us requeue   6642us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3355 (idle cpu  0.0%)  requeues/s    4093  preempt kicks/s    2399  steals/s    716  idle kicks/s      0  avg request: wakeup    441us requeue   6685us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4754 (idle cpu  0.0%)  requeues/s    5131  preempt kicks/s    3583  steals/s    616  idle kicks/s      0  avg request: wakeup    458us requeue   6017us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4065 (idle cpu  0.0%)  requeues/s    4636  preempt kicks/s    3016  steals/s    592  idle kicks/s      0  avg request: wakeup    393us requeue   6363us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4555 (idle cpu  0.0%)  requeues/s    5022  preempt kicks/s    3514  steals/s    717  idle kicks/s      0  avg request: wakeup    454us requeue   6040us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3041 (idle cpu  0.0%)  requeues/s    3783  preempt kicks/s    2038  steals/s    614  idle kicks/s      0  avg request: wakeup    442us requeue   7173us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     4459 (idle cpu  0.0%)  requeues/s    4803  preempt kicks/s    3231  steals/s    552  idle kicks/s      0  avg request: wakeup    400us requeue   6215us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4090 (idle cpu  0.0%)  requeues/s    4417  preempt kicks/s    2795  steals/s    679  idle kicks/s      0  avg request: wakeup    397us requeue   6023us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4734 (idle cpu  0.0%)  requeues/s    5234  preempt kicks/s    3725  steals/s    767  idle kicks/s      0  avg request: wakeup    457us requeue   6224us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     5679 (idle cpu  0.0%)  requeues/s    6067  preempt kicks/s    4516  steals/s    588  idle kicks/s      0  avg request: wakeup    379us requeue   5255us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3615 (idle cpu  0.0%)  requeues/s    4168  preempt kicks/s    2532  steals/s    613  idle kicks/s      0  avg request: wakeup    458us requeue   6348us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2831 (idle cpu  0.0%)  requeues/s    3693  preempt kicks/s    1957  steals/s    623  idle kicks/s      0  avg request: wakeup    415us requeue   7457us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3448 (idle cpu  0.0%)  requeues/s    4127  preempt kicks/s    2445  steals/s    531  idle kicks/s      0  avg request: wakeup    467us requeue   6515us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3156 (idle cpu  0.0%)  requeues/s    3384  preempt kicks/s    1619  steals/s    385  idle kicks/s      0  avg request: wakeup    555us requeue   6614us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     3998 (idle cpu  0.0%)  requeues/s    4030  preempt kicks/s    2416  steals/s    457  idle kicks/s      0  avg request: wakeup    511us requeue   6429us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     2768 (idle cpu  0.0%)  requeues/s    3072  preempt kicks/s    1301  steals/s    430  idle kicks/s      0  avg request: wakeup    513us requeue   7549us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2391 (idle cpu  0.0%)  requeues/s    2936  preempt kicks/s    1103  steals/s    420  idle kicks/s      0  avg request: wakeup    478us requeue   7919us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2160 (idle cpu  0.0%)  requeues/s    2743  preempt kicks/s     874  steals/s    416  idle kicks/s      0  avg request: wakeup    468us requeue   8008us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     2493 (idle cpu  0.0%)  requeues/s    2820  preempt kicks/s    1021  steals/s    430  idle kicks/s      0  avg request: wakeup    550us requeue   7715us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3330 (idle cpu  0.0%)  requeues/s    3419  preempt kicks/s    1678  steals/s    467  idle kicks/s      0  avg request: wakeup    476us requeue   6693us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     2694 (idle cpu  0.0%)  requeues/s    3238  preempt kicks/s    1438  steals/s    361  idle kicks/s      0  avg request: wakeup    461us requeue   6940us
+    slice source: own table  99.5%  fallback table   0.5%  none (default slice)   0.0%
+wakeups/s     2499 (idle cpu  0.0%)  requeues/s    2979  preempt kicks/s    1149  steals/s    377  idle kicks/s      0  avg request: wakeup    598us requeue   7451us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     2640 (idle cpu  0.0%)  requeues/s    3035  preempt kicks/s    1274  steals/s    444  idle kicks/s      0  avg request: wakeup    500us requeue   7510us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     2991 (idle cpu  0.0%)  requeues/s    3289  preempt kicks/s    1528  steals/s    442  idle kicks/s      0  avg request: wakeup    502us requeue   7161us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2804 (idle cpu  0.0%)  requeues/s    3024  preempt kicks/s    1260  steals/s    460  idle kicks/s      0  avg request: wakeup    494us requeue   7440us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3535 (idle cpu  0.0%)  requeues/s    3685  preempt kicks/s    2012  steals/s    543  idle kicks/s      0  avg request: wakeup    552us requeue   6417us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     2386 (idle cpu 34.2%)  requeues/s    1663  preempt kicks/s     688  steals/s    186  idle kicks/s      3  avg request: wakeup    497us requeue   7903us
+    slice source: own table  98.7%  fallback table   1.3%  none (default slice)   0.0%
+wakeups/s     1505 (idle cpu 96.1%)  requeues/s      29  preempt kicks/s      33  steals/s     12  idle kicks/s      1  avg request: wakeup    662us requeue   4541us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     1168 (idle cpu 96.7%)  requeues/s      14  preempt kicks/s      14  steals/s      0  idle kicks/s      0  avg request: wakeup    523us requeue   1100us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     1350 (idle cpu 95.3%)  requeues/s      25  preempt kicks/s      25  steals/s      0  idle kicks/s      0  avg request: wakeup    484us requeue   5385us
+    slice source: own table  99.0%  fallback table   1.0%  none (default slice)   0.0%
+wakeups/s     1612 (idle cpu 18.7%)  requeues/s    1810  preempt kicks/s     932  steals/s    811  idle kicks/s      0  avg request: wakeup    466us requeue  11263us
+    slice source: own table  94.0%  fallback table   6.0%  none (default slice)   0.0%
+wakeups/s     4698 (idle cpu  0.0%)  requeues/s    5335  preempt kicks/s    3792  steals/s    761  idle kicks/s      0  avg request: wakeup    383us requeue   8315us
+    slice source: own table  94.1%  fallback table   5.9%  none (default slice)   0.0%
+wakeups/s     4230 (idle cpu  0.0%)  requeues/s    4814  preempt kicks/s    3090  steals/s    649  idle kicks/s      0  avg request: wakeup    397us requeue   7107us
+    slice source: own table  93.6%  fallback table   6.4%  none (default slice)   0.0%
+wakeups/s     3658 (idle cpu  0.0%)  requeues/s    4091  preempt kicks/s    2367  steals/s    932  idle kicks/s      0  avg request: wakeup    396us requeue   6986us
+    slice source: own table  94.8%  fallback table   5.2%  none (default slice)   0.0%
+wakeups/s     2559 (idle cpu  0.0%)  requeues/s    3485  preempt kicks/s    1649  steals/s    614  idle kicks/s      0  avg request: wakeup    375us requeue   7973us
+    slice source: own table  96.4%  fallback table   3.6%  none (default slice)   0.0%
+wakeups/s     2411 (idle cpu  0.0%)  requeues/s    3111  preempt kicks/s    1297  steals/s    581  idle kicks/s      0  avg request: wakeup    504us requeue   8722us
+    slice source: own table  92.6%  fallback table   7.4%  none (default slice)   0.0%
+wakeups/s     3708 (idle cpu  0.0%)  requeues/s    3784  preempt kicks/s    2108  steals/s    521  idle kicks/s      0  avg request: wakeup    526us requeue   7413us
+    slice source: own table  99.7%  fallback table   0.3%  none (default slice)   0.0%
+wakeups/s     2385 (idle cpu  0.0%)  requeues/s    2825  preempt kicks/s     963  steals/s    331  idle kicks/s      0  avg request: wakeup    516us requeue   8655us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3536 (idle cpu  0.0%)  requeues/s    4075  preempt kicks/s    2392  steals/s    427  idle kicks/s      0  avg request: wakeup    405us requeue   6161us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3288 (idle cpu  0.0%)  requeues/s    3984  preempt kicks/s    2280  steals/s    589  idle kicks/s      0  avg request: wakeup    436us requeue   7147us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3205 (idle cpu  0.0%)  requeues/s    3936  preempt kicks/s    2229  steals/s    701  idle kicks/s      0  avg request: wakeup    396us requeue   7241us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3294 (idle cpu  0.0%)  requeues/s    4037  preempt kicks/s    2357  steals/s    715  idle kicks/s      0  avg request: wakeup    458us requeue   7509us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3166 (idle cpu  0.0%)  requeues/s    3856  preempt kicks/s    2123  steals/s    574  idle kicks/s      0  avg request: wakeup    449us requeue   7164us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3597 (idle cpu  0.0%)  requeues/s    4172  preempt kicks/s    2509  steals/s    572  idle kicks/s      0  avg request: wakeup    422us requeue   6803us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4583 (idle cpu  0.0%)  requeues/s    5027  preempt kicks/s    3467  steals/s    673  idle kicks/s      0  avg request: wakeup    417us requeue   6443us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4247 (idle cpu  0.0%)  requeues/s    4772  preempt kicks/s    3162  steals/s    611  idle kicks/s      0  avg request: wakeup    448us requeue   6800us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3948 (idle cpu  0.0%)  requeues/s    4507  preempt kicks/s    2919  steals/s    666  idle kicks/s      0  avg request: wakeup    462us requeue   6958us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3368 (idle cpu  0.0%)  requeues/s    3930  preempt kicks/s    2227  steals/s    562  idle kicks/s      0  avg request: wakeup    414us requeue   7201us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     5233 (idle cpu  0.0%)  requeues/s    5667  preempt kicks/s    4243  steals/s    700  idle kicks/s      0  avg request: wakeup    420us requeue   6340us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4773 (idle cpu  0.0%)  requeues/s    5014  preempt kicks/s    3492  steals/s    611  idle kicks/s      0  avg request: wakeup    410us requeue   6180us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     4676 (idle cpu  0.0%)  requeues/s    4987  preempt kicks/s    3463  steals/s    658  idle kicks/s      0  avg request: wakeup    446us requeue   6346us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     4497 (idle cpu  0.0%)  requeues/s    4981  preempt kicks/s    3437  steals/s    691  idle kicks/s      0  avg request: wakeup    449us requeue   6882us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3392 (idle cpu  0.0%)  requeues/s    4145  preempt kicks/s    2458  steals/s    615  idle kicks/s      0  avg request: wakeup    425us requeue   7166us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3611 (idle cpu  0.0%)  requeues/s    4275  preempt kicks/s    2593  steals/s    635  idle kicks/s      0  avg request: wakeup    376us requeue   7185us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4209 (idle cpu  0.0%)  requeues/s    4868  preempt kicks/s    3244  steals/s    619  idle kicks/s      0  avg request: wakeup    408us requeue   6577us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3901 (idle cpu  0.0%)  requeues/s    4499  preempt kicks/s    2847  steals/s    615  idle kicks/s      0  avg request: wakeup    400us requeue   7073us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3356 (idle cpu  0.0%)  requeues/s    4010  preempt kicks/s    2307  steals/s    579  idle kicks/s      0  avg request: wakeup    469us requeue   7021us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4254 (idle cpu  0.0%)  requeues/s    4677  preempt kicks/s    3066  steals/s    649  idle kicks/s      0  avg request: wakeup    399us requeue   6375us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3921 (idle cpu  0.0%)  requeues/s    4521  preempt kicks/s    2890  steals/s    691  idle kicks/s      0  avg request: wakeup    460us requeue   6914us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4865 (idle cpu  0.0%)  requeues/s    5317  preempt kicks/s    3795  steals/s    679  idle kicks/s      0  avg request: wakeup    424us requeue   5903us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3885 (idle cpu  0.0%)  requeues/s    4497  preempt kicks/s    2853  steals/s    639  idle kicks/s      0  avg request: wakeup    442us requeue   6436us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4297 (idle cpu  0.0%)  requeues/s    4759  preempt kicks/s    3178  steals/s    703  idle kicks/s      0  avg request: wakeup    455us requeue   6292us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4410 (idle cpu  0.0%)  requeues/s    4705  preempt kicks/s    3095  steals/s    591  idle kicks/s      0  avg request: wakeup    435us requeue   6051us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4611 (idle cpu  0.0%)  requeues/s    5003  preempt kicks/s    3431  steals/s    601  idle kicks/s      0  avg request: wakeup    413us requeue   6551us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3665 (idle cpu  0.0%)  requeues/s    4258  preempt kicks/s    2591  steals/s    607  idle kicks/s      0  avg request: wakeup    461us requeue   6744us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3369 (idle cpu  0.0%)  requeues/s    4018  preempt kicks/s    2288  steals/s    563  idle kicks/s      0  avg request: wakeup    464us requeue   6792us
+    slice source: own table  99.4%  fallback table   0.6%  none (default slice)   0.0%
+wakeups/s     3195 (idle cpu  0.0%)  requeues/s    3930  preempt kicks/s    2180  steals/s    671  idle kicks/s      0  avg request: wakeup    411us requeue   7597us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3626 (idle cpu  0.0%)  requeues/s    4266  preempt kicks/s    2618  steals/s    695  idle kicks/s      0  avg request: wakeup    428us requeue   6743us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3313 (idle cpu  0.0%)  requeues/s    3937  preempt kicks/s    2211  steals/s    557  idle kicks/s      0  avg request: wakeup    482us requeue   7235us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     4145 (idle cpu  0.0%)  requeues/s    4646  preempt kicks/s    3056  steals/s    731  idle kicks/s      0  avg request: wakeup    458us requeue   6390us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     4596 (idle cpu  0.0%)  requeues/s    5033  preempt kicks/s    3535  steals/s    733  idle kicks/s      0  avg request: wakeup    477us requeue   6184us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3144 (idle cpu  0.0%)  requeues/s    3889  preempt kicks/s    2168  steals/s    610  idle kicks/s      0  avg request: wakeup    451us requeue   7309us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3243 (idle cpu  0.0%)  requeues/s    3886  preempt kicks/s    2150  steals/s    636  idle kicks/s      0  avg request: wakeup    433us requeue   7218us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3298 (idle cpu  0.0%)  requeues/s    3884  preempt kicks/s    2192  steals/s    609  idle kicks/s      0  avg request: wakeup    500us requeue   7469us
+    slice source: own table  99.8%  fallback table   0.2%  none (default slice)   0.0%
+wakeups/s     3331 (idle cpu  0.0%)  requeues/s    3557  preempt kicks/s    1881  steals/s    408  idle kicks/s      0  avg request: wakeup    525us requeue   7403us
+    slice source: own table  99.1%  fallback table   0.9%  none (default slice)   0.0%
+wakeups/s     3817 (idle cpu  0.0%)  requeues/s    3755  preempt kicks/s    2110  steals/s    569  idle kicks/s      0  avg request: wakeup    540us requeue   7162us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     2697 (idle cpu  0.0%)  requeues/s    3137  preempt kicks/s    1353  steals/s    367  idle kicks/s      0  avg request: wakeup    546us requeue   8079us
+    slice source: own table  99.9%  fallback table   0.1%  none (default slice)   0.0%
+wakeups/s     3594 (idle cpu  0.0%)  requeues/s    3649  preempt kicks/s    1982  steals/s    478  idle kicks/s      0  avg request: wakeup    541us requeue   6783us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     3343 (idle cpu 32.5%)  requeues/s    2021  preempt kicks/s    1325  steals/s    305  idle kicks/s      9  avg request: wakeup    445us requeue   6092us
+    slice source: own table  98.8%  fallback table   1.2%  none (default slice)   0.0%
+wakeups/s     1369 (idle cpu 96.3%)  requeues/s      15  preempt kicks/s      19  steals/s     12  idle kicks/s      0  avg request: wakeup    475us requeue   2332us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s     1234 (idle cpu 97.1%)  requeues/s      11  preempt kicks/s      10  steals/s      0  idle kicks/s      1  avg request: wakeup    485us requeue   2529us
+    slice source: own table 100.0%  fallback table   0.0%  none (default slice)   0.0%
+wakeups/s      984 (idle cpu 95.1%)  requeues/s      22  preempt kicks/s      19  steals/s      3  idle kicks/s      2  avg request: wakeup    681us requeue   3123us
+    slice source: own table  91.2%  fallback table   0.0%  none (default slice)   8.8%
+EXIT: unregistered from user space

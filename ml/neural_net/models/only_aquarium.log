@@ -1,0 +1,87 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/mrmojo/ml-linux-scheduler/ml/.venv, got /home/mrmojo/ml-linux-scheduler/ml/neural_net/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/mrmojo/ml-linux-scheduler/ml/.venv, got /home/mrmojo/ml-linux-scheduler/ml/neural_net/../.venv
+train:   300,000 enqueues (120,225 long)  labels: ['aquarium']
+val  :    60,000 enqueues (23,774 long)  labels: ['aquarium']
+test :   176,524 enqueues (69,927 long)  labels: ['aquarium']
+epoch   1  train L1 6.7025  val L1 1.0608
+epoch   2  train L1 0.9534  val L1 0.8677
+epoch   3  train L1 0.8322  val L1 0.7867
+epoch   4  train L1 0.7793  val L1 0.7613
+epoch   5  train L1 0.7516  val L1 0.7498
+epoch   6  train L1 0.7379  val L1 0.7284
+epoch   7  train L1 0.7322  val L1 0.7176
+epoch   8  train L1 0.7224  val L1 0.7233
+epoch   9  train L1 0.7197  val L1 0.7133
+epoch  10  train L1 0.7140  val L1 0.7051
+epoch  11  train L1 0.7087  val L1 0.7005
+epoch  12  train L1 0.7030  val L1 0.6973
+epoch  13  train L1 0.6988  val L1 0.6979
+epoch  14  train L1 0.6988  val L1 0.6923
+epoch  15  train L1 0.6950  val L1 0.6940
+epoch  16  train L1 0.6964  val L1 0.6957
+epoch  17  train L1 0.6942  val L1 0.7037
+epoch  18  train L1 0.6924  val L1 0.7032
+epoch  19  train L1 0.6883  val L1 0.6898
+epoch  20  train L1 0.6899  val L1 0.6984
+epoch  21  train L1 0.6864  val L1 0.7069
+epoch  22  train L1 0.6843  val L1 0.6823
+epoch  23  train L1 0.6815  val L1 0.6817
+epoch  24  train L1 0.6816  val L1 0.6845
+epoch  25  train L1 0.6792  val L1 0.6839
+epoch  26  train L1 0.6823  val L1 0.6870
+epoch  27  train L1 0.6799  val L1 0.6845
+epoch  28  train L1 0.6800  val L1 0.6778
+epoch  29  train L1 0.6766  val L1 0.6829
+epoch  30  train L1 0.6761  val L1 0.6769
+epoch  31  train L1 0.6770  val L1 0.6809
+epoch  32  train L1 0.6733  val L1 0.6783
+epoch  33  train L1 0.6737  val L1 0.6819
+epoch  34  train L1 0.6725  val L1 0.6786
+epoch  35  train L1 0.6727  val L1 0.6759
+epoch  36  train L1 0.6719  val L1 0.6759
+epoch  37  train L1 0.6714  val L1 0.6766
+epoch  38  train L1 0.6729  val L1 0.6769
+epoch  39  train L1 0.6712  val L1 0.6759
+epoch  40  train L1 0.6693  val L1 0.6821
+epoch  41  train L1 0.6675  val L1 0.6811
+epoch  42  train L1 0.6668  val L1 0.6710
+epoch  43  train L1 0.6693  val L1 0.6738
+epoch  44  train L1 0.6668  val L1 0.6911
+epoch  45  train L1 0.6653  val L1 0.6671
+epoch  46  train L1 0.6645  val L1 0.6783
+epoch  47  train L1 0.6650  val L1 0.6652
+epoch  48  train L1 0.6641  val L1 0.6654
+epoch  49  train L1 0.6625  val L1 0.6645
+epoch  50  train L1 0.6631  val L1 0.6704
+epoch  51  train L1 0.6600  val L1 0.6623
+epoch  52  train L1 0.6597  val L1 0.6623
+epoch  53  train L1 0.6616  val L1 0.6592
+epoch  54  train L1 0.6587  val L1 0.6689
+epoch  55  train L1 0.6589  val L1 0.6583
+epoch  56  train L1 0.6606  val L1 0.6637
+epoch  57  train L1 0.6572  val L1 0.6638
+epoch  58  train L1 0.6600  val L1 0.6639
+epoch  59  train L1 0.6579  val L1 0.6618
+epoch  60  train L1 0.6572  val L1 0.6694
+epoch  61  train L1 0.6578  val L1 0.6643
+epoch  62  train L1 0.6542  val L1 0.6698
+epoch  63  train L1 0.6587  val L1 0.6631
+early stop: no validation improvement for 8 epochs
+
+               |       all enqueues       |      remaining >= 1 ms     
+model          | MAE log2 within2x     R2 | MAE log2 within2x too short
+-----------------------------------------------------------------------
+global median  |    4.346    16.1% -0.179 |    7.949     0.0%    100.0%
+prev burst     |    3.084    38.5%  0.235 |    5.862    16.6%     77.9%
+EWMA 1/2       |    2.605    45.5%  0.381 |    4.813    28.8%     65.1%
+EWMA 1/8       |    2.579    46.6%  0.386 |    4.760    30.0%     63.6%
+MLFQ-style     |    0.834    69.2%  0.926 |    0.403    84.3%      9.0%
+linear         |    0.727    73.1%  0.944 |    0.402    83.7%     12.2%
+BurstNet       |    0.664    77.1%  0.949 |    0.361    85.8%      9.5%
+
+MAE log2 per workload
+label                   n global med prev burst   EWMA 1/2   EWMA 1/8 MLFQ-style     linear   BurstNet
+aquarium          176,524     4.346      3.084      2.605      2.579      0.834      0.727      0.664*
+(* = best for that workload)
+
+saved model and metrics to models/only_aquarium/

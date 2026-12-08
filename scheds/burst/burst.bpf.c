@@ -37,6 +37,15 @@
  *            index from exact values at the enqueue: sleep length or elapsed
  *            time, requeue count, runqueue length. Tasks without a table use
  *            the agent's global fallback table; with no agent, slice_ns.
+ *   table_dl - the same prediction, but it only sets the ORDER: the deadline
+ *            is vruntime + prediction, while every task runs for the fixed
+ *            slice_ns. A wrong prediction then only moves a task in the queue;
+ *            it can never hand a task a long, unpreemptible stretch of CPU.
+ *            (The idea of scx_rustland's AI branch, which adds a predicted
+ *            run time to the deadline and keeps short fixed slices.)
+ *
+ * The REQUEST (what the policy asks for) sets the deadline; the SLICE is what
+ * the task may then run for. They are the same except in table_dl.
  *
  * Burst bookkeeping (same definitions as the training data): a burst is the
  * CPU time from a wakeup until the task blocks again; a requeue is an enqueue
@@ -59,7 +68,9 @@ enum slice_policy {
 	POLICY_FIXED	= 0,
 	POLICY_MLFQ	= 1,
 	POLICY_TABLE	= 2,
+	POLICY_TABLE_DL	= 3,	/* BurstNet sets the deadline only; the slice stays fixed */
 };
+#define TABLE_POLICY	(policy == POLICY_TABLE || policy == POLICY_TABLE_DL)
 
 #define TASK_UNINTERRUPTIBLE	0x0002
 #define TASK_NOLOAD		0x0400
@@ -278,8 +289,8 @@ static u64 table_lookup(struct task_struct *p, struct task_ctx *tctx, bool wakeu
 	return pred;
 }
 
-/* The slice policy: how much CPU this enqueue asks for. */
-static u64 choose_slice(struct task_struct *p, struct task_ctx *tctx, bool wakeup, s32 cpu)
+/* The slice policy: how much CPU this enqueue asks for (the request). */
+static u64 choose_request(struct task_struct *p, struct task_ctx *tctx, bool wakeup, s32 cpu)
 {
 	u64 pred;
 
@@ -289,6 +300,7 @@ static u64 choose_slice(struct task_struct *p, struct task_ctx *tctx, bool wakeu
 			return clamp_slice(tctx->elapsed);
 		return tctx->st.hist_n ? clamp_slice(tctx->st.ewma_slow) : slice_ns;
 	case POLICY_TABLE:
+	case POLICY_TABLE_DL:
 		pred = table_lookup(p, tctx, wakeup, cpu);
 		return pred ? clamp_slice(pred) : slice_ns;
 	default:
@@ -296,23 +308,25 @@ static u64 choose_slice(struct task_struct *p, struct task_ctx *tctx, bool wakeu
 	}
 }
 
-/* Pick the slice and set the virtual deadline for an enqueue. */
+/* Set the virtual deadline for an enqueue from its request; return the slice. */
 static u64 prepare_enqueue(struct task_struct *p, struct task_ctx *tctx, bool wakeup, s32 cpu)
 {
-	u64 slice = choose_slice(p, tctx, wakeup, cpu);
+	u64 req = choose_request(p, tctx, wakeup, cpu);
+	u64 slice = policy == POLICY_TABLE_DL ? slice_ns : req;
 
 	/* limit the credit a task can bank by sleeping */
 	if (wakeup && vtime_now > lag_max_ns &&
 	    time_before(tctx->vruntime, vtime_now - lag_max_ns))
 		tctx->vruntime = vtime_now - lag_max_ns;
 
-	tctx->deadline = tctx->vruntime + to_virtual(slice, p);
+	tctx->deadline = tctx->vruntime + to_virtual(req, p);
+	/* statistics: the request (equal to the slice except in table_dl) */
 	if (wakeup) {
 		stat_add(&nr_wakeups, 1);
-		stat_add(&sum_slice_wakeup, slice);
+		stat_add(&sum_slice_wakeup, req);
 	} else {
 		stat_add(&nr_requeues, 1);
-		stat_add(&sum_slice_requeue, slice);
+		stat_add(&sum_slice_requeue, req);
 	}
 	return slice;
 }
@@ -453,7 +467,7 @@ static void export_state(struct task_struct *p, struct task_ctx *tctx)
 {
 	u32 pid = p->pid;
 
-	if (policy != POLICY_TABLE)
+	if (!TABLE_POLICY)
 		return;
 	tctx->st.seq++;
 	tctx->st.start_time = p->start_time;

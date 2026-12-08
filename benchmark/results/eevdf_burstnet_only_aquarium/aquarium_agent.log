@@ -1,0 +1,32 @@
+agent running (EEVDF requests): model only_aquarium, refresh every 16 ms, request 250..12000 us (Ctrl-C to stop)
+tasks   430  refreshes/s    63  tables written/s   1031 ( 16.5/refresh)  refresh time avg  3.03 ms max  9.36 ms  overruns 0  agent CPU  9.9%  slices set/s    141  requests set <0.5/<2/<6/>=6 ms: 50%/24%/6%/19%
+tasks   441  refreshes/s    62  tables written/s   1041 ( 16.7/refresh)  refresh time avg  5.83 ms max 12.94 ms  overruns 0  agent CPU 16.5%  slices set/s     98  requests set <0.5/<2/<6/>=6 ms: 41%/35%/15%/9%
+tasks   450  refreshes/s    63  tables written/s   1061 ( 17.0/refresh)  refresh time avg  6.41 ms max 15.93 ms  overruns 1  agent CPU 17.3%  slices set/s    104  requests set <0.5/<2/<6/>=6 ms: 35%/36%/18%/11%
+tasks   457  refreshes/s    63  tables written/s   1041 ( 16.7/refresh)  refresh time avg  5.39 ms max 14.99 ms  overruns 0  agent CPU 16.9%  slices set/s     98  requests set <0.5/<2/<6/>=6 ms: 26%/45%/19%/10%
+tasks   479  refreshes/s    62  tables written/s   1040 ( 16.7/refresh)  refresh time avg  6.48 ms max 14.87 ms  overruns 1  agent CPU 16.9%  slices set/s    101  requests set <0.5/<2/<6/>=6 ms: 28%/43%/21%/9%
+tasks   487  refreshes/s    63  tables written/s   1054 ( 16.9/refresh)  refresh time avg  6.52 ms max 13.63 ms  overruns 0  agent CPU 18.3%  slices set/s    102  requests set <0.5/<2/<6/>=6 ms: 34%/39%/17%/10%
+tasks   495  refreshes/s    63  tables written/s   1063 ( 17.0/refresh)  refresh time avg  6.13 ms max 14.05 ms  overruns 0  agent CPU 17.7%  slices set/s    100  requests set <0.5/<2/<6/>=6 ms: 28%/39%/21%/11%
+tasks   502  refreshes/s    63  tables written/s   1041 ( 16.7/refresh)  refresh time avg  5.99 ms max 12.54 ms  overruns 0  agent CPU 17.6%  slices set/s    105  requests set <0.5/<2/<6/>=6 ms: 34%/38%/21%/7%
+tasks   512  refreshes/s    63  tables written/s   1025 ( 16.4/refresh)  refresh time avg  6.17 ms max 14.14 ms  overruns 0  agent CPU 17.8%  slices set/s     95  requests set <0.5/<2/<6/>=6 ms: 27%/46%/15%/12%
+tasks   531  refreshes/s    62  tables written/s    790 ( 12.6/refresh)  refresh time avg  4.79 ms max 16.15 ms  overruns 1  agent CPU 18.0%  slices set/s     57  requests set <0.5/<2/<6/>=6 ms: 39%/36%/17%/8%
+tasks   848  refreshes/s    62  tables written/s    975 ( 15.6/refresh)  refresh time avg  4.37 ms max 13.31 ms  overruns 0  agent CPU 14.8%  slices set/s    112  requests set <0.5/<2/<6/>=6 ms: 50%/24%/6%/21%
+tasks   861  refreshes/s    62  tables written/s   1036 ( 16.6/refresh)  refresh time avg  7.30 ms max 17.17 ms  overruns 4  agent CPU 20.9%  slices set/s     83  requests set <0.5/<2/<6/>=6 ms: 35%/36%/18%/11%
+tasks   868  refreshes/s    63  tables written/s   1054 ( 16.9/refresh)  refresh time avg  7.75 ms max 13.84 ms  overruns 0  agent CPU 22.0%  slices set/s     94  requests set <0.5/<2/<6/>=6 ms: 32%/42%/17%/9%
+tasks   874  refreshes/s    62  tables written/s   1040 ( 16.6/refresh)  refresh time avg  7.52 ms max 13.96 ms  overruns 0  agent CPU 22.5%  slices set/s    100  requests set <0.5/<2/<6/>=6 ms: 31%/41%/19%/8%
+tasks   879  refreshes/s    62  tables written/s   1020 ( 16.3/refresh)  refresh time avg  7.62 ms max 15.04 ms  overruns 0  agent CPU 21.7%  slices set/s    104  requests set <0.5/<2/<6/>=6 ms: 31%/45%/14%/9%
+tasks   886  refreshes/s    62  tables written/s   1017 ( 16.3/refresh)  refresh time avg  8.73 ms max 17.21 ms  overruns 1  agent CPU 22.2%  slices set/s     90  requests set <0.5/<2/<6/>=6 ms: 30%/44%/17%/10%
+tasks   900  refreshes/s    62  tables written/s   1052 ( 16.8/refresh)  refresh time avg  8.36 ms max 17.78 ms  overruns 5  agent CPU 22.7%  slices set/s     95  requests set <0.5/<2/<6/>=6 ms: 30%/42%/21%/7%
+tasks   907  refreshes/s    62  tables written/s   1046 ( 16.7/refresh)  refresh time avg  7.80 ms max 16.28 ms  overruns 2  agent CPU 22.6%  slices set/s    100  requests set <0.5/<2/<6/>=6 ms: 30%/40%/20%/10%
+tasks   914  refreshes/s    63  tables written/s   1037 ( 16.6/refresh)  refresh time avg  7.67 ms max 15.02 ms  overruns 2  agent CPU 22.6%  slices set/s     95  requests set <0.5/<2/<6/>=6 ms: 31%/42%/16%/10%
+tasks   924  refreshes/s    62  tables written/s    822 ( 13.2/refresh)  refresh time avg  5.89 ms max 16.98 ms  overruns 1  agent CPU 22.1%  slices set/s     60  requests set <0.5/<2/<6/>=6 ms: 34%/45%/12%/9%
+tasks  1200  refreshes/s    62  tables written/s    878 ( 14.0/refresh)  refresh time avg  4.63 ms max 12.39 ms  overruns 0  agent CPU 16.9%  slices set/s    103  requests set <0.5/<2/<6/>=6 ms: 50%/23%/7%/21%
+tasks  1238  refreshes/s    62  tables written/s   1037 ( 16.7/refresh)  refresh time avg  8.43 ms max 20.49 ms  overruns 7  agent CPU 25.5%  slices set/s     81  requests set <0.5/<2/<6/>=6 ms: 42%/33%/14%/11%
+tasks  1268  refreshes/s    62  tables written/s   1073 ( 17.2/refresh)  refresh time avg  9.49 ms max 18.93 ms  overruns 9  agent CPU 27.5%  slices set/s    110  requests set <0.5/<2/<6/>=6 ms: 35%/35%/19%/11%
+tasks  1276  refreshes/s    62  tables written/s   1055 ( 17.0/refresh)  refresh time avg  9.48 ms max 23.09 ms  overruns 15  agent CPU 27.5%  slices set/s    108  requests set <0.5/<2/<6/>=6 ms: 30%/40%/20%/10%
+tasks  1283  refreshes/s    62  tables written/s   1033 ( 16.6/refresh)  refresh time avg 10.29 ms max 19.07 ms  overruns 15  agent CPU 27.2%  slices set/s    106  requests set <0.5/<2/<6/>=6 ms: 32%/41%/18%/9%
+tasks  1288  refreshes/s    62  tables written/s   1014 ( 16.2/refresh)  refresh time avg  9.13 ms max 19.14 ms  overruns 4  agent CPU 26.5%  slices set/s     94  requests set <0.5/<2/<6/>=6 ms: 27%/43%/19%/10%
+tasks  1295  refreshes/s    62  tables written/s   1035 ( 16.6/refresh)  refresh time avg  8.92 ms max 17.34 ms  overruns 4  agent CPU 26.7%  slices set/s     96  requests set <0.5/<2/<6/>=6 ms: 31%/41%/16%/12%
+tasks  1302  refreshes/s    62  tables written/s   1009 ( 16.2/refresh)  refresh time avg  9.12 ms max 19.89 ms  overruns 5  agent CPU 27.1%  slices set/s     91  requests set <0.5/<2/<6/>=6 ms: 28%/45%/16%/11%
+tasks  1316  refreshes/s    62  tables written/s   1036 ( 16.6/refresh)  refresh time avg  9.64 ms max 19.41 ms  overruns 10  agent CPU 27.8%  slices set/s    105  requests set <0.5/<2/<6/>=6 ms: 30%/43%/17%/11%
+tasks  1329  refreshes/s    62  tables written/s    936 ( 15.0/refresh)  refresh time avg  7.92 ms max 19.69 ms  overruns 5  agent CPU 25.7%  slices set/s     89  requests set <0.5/<2/<6/>=6 ms: 33%/43%/16%/8%
+agent stopped; 155 tasks set back to the default request

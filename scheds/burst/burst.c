@@ -22,9 +22,10 @@
 static const char help[] =
 "Usage: %s [options]\n"
 "\n"
-"  -p POLICY   slice policy: fixed (default), mlfq, or table (BurstNet\n"
+"  -p POLICY   slice policy: fixed (default), mlfq, table (BurstNet\n"
 "              predictions written by the userspace agent; maps pinned in\n"
-"              " PIN_DIR ")\n"
+"              " PIN_DIR "), or table_dl (the same predictions set only the\n"
+"              deadline; every slice stays -s)\n"
 "  -s US       fixed slice, and mlfq slice before any history (default 3000)\n"
 "  -m US       mlfq/table minimum slice (default 250)\n"
 "  -M US       mlfq/table maximum slice (default 12000)\n"
@@ -110,6 +111,8 @@ int main(int argc, char **argv)
 				skel->rodata->policy = 1;
 			else if (!strcmp(optarg, "table"))
 				skel->rodata->policy = 2;
+			else if (!strcmp(optarg, "table_dl"))
+				skel->rodata->policy = 3;
 			else {
 				fprintf(stderr, "unknown policy: %s\n", optarg);
 				return 1;
@@ -151,7 +154,7 @@ int main(int argc, char **argv)
 
 	SCX_OPS_LOAD(skel, burst_ops, burst_bpf, uei);
 	link = SCX_OPS_ATTACH(skel, burst_ops, burst_bpf);
-	if (skel->rodata->policy == 2 && pin_maps(skel)) {
+	if (skel->rodata->policy >= 2 && pin_maps(skel)) {
 		bpf_link__destroy(link);
 		burst_bpf__destroy(skel);
 		return 1;
@@ -185,14 +188,14 @@ int main(int argc, char **argv)
 
 		printf("wakeups/s %8.0f (idle cpu %4.1f%%)  requeues/s %7.0f  "
 		       "preempt kicks/s %7.0f  steals/s %6.0f  idle kicks/s %6.0f  "
-		       "avg slice: wakeup %6.0fus requeue %6.0fus\n",
+		       "avg request: wakeup %6.0fus requeue %6.0fus\n",
 		       (double)dw / interval, dw ? 100.0 * (d - pd) / dw : 0.0,
 		       (double)dr / interval, (double)(k - pk) / interval,
 		       (double)(st - ps) / interval, (double)(ik - pi) / interval,
 		       dw ? (double)(sw - psw) / dw / 1000 : 0.0,
 		       dr ? (double)(sr - psr) / dr / 1000 : 0.0);
 		fflush(stdout);
-		if (skel->rodata->policy == 2) {
+		if (skel->rodata->policy >= 2) {
 			unsigned long long tt = skel->bss->nr_tbl_task;
 			unsigned long long tf = skel->bss->nr_tbl_fallback;
 			unsigned long long tn = skel->bss->nr_tbl_none;
@@ -210,7 +213,7 @@ int main(int argc, char **argv)
 	}
 
 	bpf_link__destroy(link);
-	if (skel->rodata->policy == 2)
+	if (skel->rodata->policy >= 2)
 		unpin_maps(skel);
 	int code = UEI_REPORT(skel, uei);
 	burst_bpf__destroy(skel);

@@ -6,6 +6,9 @@
 #   -o DIR      parent directory for captures (default ./traces)
 #   workloads   subset to run (default: all). Available:
 #               idle cpu-oversub cpu-saturated matrix schbench messaging pipe mixed
+#               aquarium (not in the default set: WebGL Aquarium in Chromium with
+#               N busy CPU workers, as benchmark/aquarium/run_aquarium.py runs it;
+#               needs the desktop session and benchmark/aquarium/fetch.sh)
 #
 # procwatch runs as root; the workloads run as the user who invoked sudo.
 # For realistic interactive data, also record yourself using the desktop:
@@ -18,7 +21,7 @@ while getopts "d:o:h" opt; do
 	case $opt in
 	d) DUR=$OPTARG ;;
 	o) OUT=$OPTARG ;;
-	*) sed -n '2,13p' "$0"; exit 1 ;;
+	*) sed -n '2,16p' "$0"; exit 1 ;;
 	esac
 done
 shift $((OPTIND - 1))
@@ -58,6 +61,8 @@ run_workload() {
 		stress-ng --cpu "$((N / 2))" --cpu-load 90 --io "$((N / 2))" --timeout "${DUR}s" -q &
 		schbench -m 1 -t "$((N / 2))" -r "$DUR" >/dev/null 2>&1
 		wait ;;
+	# interactive graphics under CPU load (same setup as the FPS benchmark)
+	aquarium)      python3 "$AQ" --hold "$DUR" ;;
 	*) echo "unknown workload: $1" >&2; return 1 ;;
 	esac
 }
@@ -74,7 +79,7 @@ for w in "${WORKLOADS[@]}"; do
 	./bin/procwatch -o "$dir" -l "$w" &
 	pw=$!
 	sleep 1   # let procwatch attach before the workload starts
-	"${AS_USER[@]}" env DUR="$DUR" N="$N" bash -c "$(declare -f run_workload); run_workload $w"
+	"${AS_USER[@]}" env DUR="$DUR" N="$N" AQ="$PWD/../benchmark/aquarium/run_aquarium.py" bash -c "$(declare -f run_workload); run_workload $w"
 	kill -INT "$pw"
 	wait "$pw"
 	pw=

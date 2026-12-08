@@ -1,0 +1,32 @@
+agent running (dry run): model run1, refresh every 16 ms (Ctrl-C to stop)
+tasks   318  refreshes/s    51  tables written/s   1009 ( 19.7/refresh)  refresh time avg 10.90 ms max 119.84 ms  overruns 55  agent CPU 28.5%
+tasks   331  refreshes/s    47  tables written/s   1037 ( 21.9/refresh)  refresh time avg 16.18 ms max 132.65 ms  overruns 95  agent CPU 33.8%
+tasks   352  refreshes/s    56  tables written/s   1182 ( 21.1/refresh)  refresh time avg 12.73 ms max 41.98 ms  overruns 84  agent CPU 42.7%
+tasks   349  refreshes/s    53  tables written/s   1121 ( 21.0/refresh)  refresh time avg 13.88 ms max 59.76 ms  overruns 98  agent CPU 41.1%
+tasks   350  refreshes/s    49  tables written/s   1040 ( 21.4/refresh)  refresh time avg 15.19 ms max 112.46 ms  overruns 93  agent CPU 35.3%
+tasks   358  refreshes/s    54  tables written/s   1134 ( 20.8/refresh)  refresh time avg 13.67 ms max 39.73 ms  overruns 95  agent CPU 42.0%
+tasks   326  refreshes/s    45  tables written/s    905 ( 20.2/refresh)  refresh time avg 17.93 ms max 171.87 ms  overruns 86  agent CPU 33.2%
+tasks   313  refreshes/s    52  tables written/s    969 ( 18.6/refresh)  refresh time avg 13.90 ms max 98.30 ms  overruns 91  agent CPU 35.6%
+tasks   314  refreshes/s    49  tables written/s    910 ( 18.7/refresh)  refresh time avg 15.75 ms max 117.65 ms  overruns 82  agent CPU 33.8%
+tasks   189  refreshes/s    53  tables written/s    699 ( 13.3/refresh)  refresh time avg 10.20 ms max 160.27 ms  overruns 47  agent CPU 29.1%
+tasks   362  refreshes/s    57  tables written/s    928 ( 16.3/refresh)  refresh time avg  8.09 ms max 56.05 ms  overruns 40  agent CPU 30.9%
+tasks   375  refreshes/s    52  tables written/s   1152 ( 22.0/refresh)  refresh time avg 14.35 ms max 62.58 ms  overruns 100  agent CPU 41.2%
+tasks   373  refreshes/s    50  tables written/s   1068 ( 21.2/refresh)  refresh time avg 15.35 ms max 52.38 ms  overruns 112  agent CPU 37.9%
+tasks   365  refreshes/s    54  tables written/s   1120 ( 20.7/refresh)  refresh time avg 13.58 ms max 50.27 ms  overruns 93  agent CPU 39.8%
+tasks   369  refreshes/s    48  tables written/s    905 ( 19.0/refresh)  refresh time avg 15.99 ms max 175.42 ms  overruns 93  agent CPU 33.9%
+tasks   369  refreshes/s    51  tables written/s    941 ( 18.6/refresh)  refresh time avg 14.91 ms max 90.18 ms  overruns 95  agent CPU 36.2%
+tasks   334  refreshes/s    49  tables written/s    928 ( 19.0/refresh)  refresh time avg 15.18 ms max 66.01 ms  overruns 93  agent CPU 34.1%
+tasks   338  refreshes/s    48  tables written/s    901 ( 18.8/refresh)  refresh time avg 15.89 ms max 164.73 ms  overruns 84  agent CPU 34.1%
+tasks   340  refreshes/s    46  tables written/s    877 ( 18.9/refresh)  refresh time avg 17.10 ms max 117.64 ms  overruns 92  agent CPU 31.9%
+tasks   207  refreshes/s    50  tables written/s    701 ( 14.0/refresh)  refresh time avg 11.29 ms max 225.15 ms  overruns 49  agent CPU 28.1%
+tasks   378  refreshes/s    59  tables written/s    911 ( 15.6/refresh)  refresh time avg  7.35 ms max 73.86 ms  overruns 24  agent CPU 30.9%
+tasks   378  refreshes/s    53  tables written/s   1093 ( 20.7/refresh)  refresh time avg 14.18 ms max 96.94 ms  overruns 93  agent CPU 38.8%
+tasks   378  refreshes/s    48  tables written/s    920 ( 19.0/refresh)  refresh time avg 15.92 ms max 128.27 ms  overruns 89  agent CPU 35.0%
+tasks   384  refreshes/s    50  tables written/s    975 ( 19.7/refresh)  refresh time avg 15.53 ms max 77.73 ms  overruns 90  agent CPU 35.9%
+tasks   381  refreshes/s    51  tables written/s   1066 ( 20.8/refresh)  refresh time avg 15.05 ms max 118.68 ms  overruns 96  agent CPU 39.9%
+tasks   376  refreshes/s    52  tables written/s   1119 ( 21.4/refresh)  refresh time avg 14.25 ms max 68.74 ms  overruns 94  agent CPU 39.6%
+tasks   342  refreshes/s    50  tables written/s   1071 ( 21.2/refresh)  refresh time avg 15.12 ms max 60.05 ms  overruns 101  agent CPU 38.4%
+tasks   337  refreshes/s    43  tables written/s    831 ( 19.3/refresh)  refresh time avg 18.32 ms max 204.55 ms  overruns 78  agent CPU 31.2%
+tasks   336  refreshes/s    43  tables written/s    828 ( 19.1/refresh)  refresh time avg 17.81 ms max 105.72 ms  overruns 87  agent CPU 30.1%
+tasks   222  refreshes/s    55  tables written/s    756 ( 13.8/refresh)  refresh time avg  9.89 ms max 95.18 ms  overruns 42  agent CPU 31.4%
+agent stopped; tables cleared

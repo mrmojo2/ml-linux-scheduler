@@ -1,0 +1,63 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/mrmojo/ml-linux-scheduler/ml/.venv, got /home/mrmojo/ml-linux-scheduler/ml/neural_net/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/mrmojo/ml-linux-scheduler/ml/.venv, got /home/mrmojo/ml-linux-scheduler/ml/neural_net/../.venv
+train:   178,002 enqueues (162,878 long)  labels: ['cpu-oversub']
+val  :    31,413 enqueues (27,959 long)  labels: ['cpu-oversub']
+test : 3,831,168 enqueues (669,977 long)  labels: ['cpu-saturated', 'idle', 'matrix', 'messaging', 'mixed', 'pipe', 'schbench']
+epoch   1  train L1 16.2000  val L1 3.5031
+epoch   2  train L1 2.9154  val L1 1.6517
+epoch   3  train L1 0.6044  val L1 0.6366
+epoch   4  train L1 0.3011  val L1 0.4906
+epoch   5  train L1 0.2492  val L1 0.4211
+epoch   6  train L1 0.2270  val L1 0.4142
+epoch   7  train L1 0.2090  val L1 0.3878
+epoch   8  train L1 0.2059  val L1 0.3678
+epoch   9  train L1 0.1933  val L1 0.3561
+epoch  10  train L1 0.1860  val L1 0.3527
+epoch  11  train L1 0.1783  val L1 0.3494
+epoch  12  train L1 0.1780  val L1 0.3524
+epoch  13  train L1 0.1733  val L1 0.3400
+epoch  14  train L1 0.1661  val L1 0.3253
+epoch  15  train L1 0.1593  val L1 0.3494
+epoch  16  train L1 0.1581  val L1 0.3211
+epoch  17  train L1 0.1498  val L1 0.3273
+epoch  18  train L1 0.1535  val L1 0.3161
+epoch  19  train L1 0.1474  val L1 0.3127
+epoch  20  train L1 0.1475  val L1 0.3194
+epoch  21  train L1 0.1421  val L1 0.3188
+epoch  22  train L1 0.1377  val L1 0.3021
+epoch  23  train L1 0.1449  val L1 0.2962
+epoch  24  train L1 0.1383  val L1 0.3112
+epoch  25  train L1 0.1391  val L1 0.2935
+epoch  26  train L1 0.1403  val L1 0.2987
+epoch  27  train L1 0.1421  val L1 0.3059
+epoch  28  train L1 0.1404  val L1 0.2981
+epoch  29  train L1 0.1393  val L1 0.3021
+epoch  30  train L1 0.1308  val L1 0.2984
+epoch  31  train L1 0.1388  val L1 0.2943
+epoch  32  train L1 0.1372  val L1 0.3031
+epoch  33  train L1 0.1334  val L1 0.3059
+early stop: no validation improvement for 8 epochs
+
+               |       all enqueues       |      remaining >= 1 ms     
+model          | MAE log2 within2x     R2 | MAE log2 within2x too short
+-----------------------------------------------------------------------
+global median  |   10.977     3.8% -7.444 |    3.423    21.5%      0.0%
+prev burst     |    1.868    62.3%  0.287 |    4.718    28.0%     56.3%
+EWMA 1/2       |    1.680    58.9%  0.469 |    3.118    35.4%     50.1%
+EWMA 1/8       |    1.829    51.9%  0.460 |    2.982    35.2%     50.6%
+MLFQ-style     |    1.567    55.1%  0.591 |    1.234    54.2%     28.1%
+linear         |    2.192    20.6%  0.489 |    2.771    34.0%     42.4%
+BurstNet       |    3.972    21.4% -0.624 |    3.587    12.8%     66.7%
+
+MAE log2 per workload
+label                   n global med prev burst   EWMA 1/2   EWMA 1/8 MLFQ-style     linear   BurstNet
+cpu-saturated     130,722     2.459      7.227      7.183      7.177      0.318*     0.333      2.387 
+idle               19,323    10.702      1.189      1.129*     1.165      1.158      1.379      1.360 
+matrix             40,126     6.770      4.143      4.208      4.407      0.828*     0.859      1.668 
+messaging       1,903,000    10.980      1.910*     1.938      2.204      2.166      2.309      2.541 
+mixed             372,466    10.417      2.726      1.615      1.546*     1.725      2.081      3.476 
+pipe            1,000,581    13.969      0.193*     0.236      0.331      0.330      1.942      7.537 
+schbench          364,950     6.861      3.236      2.141      2.103*     2.230      3.234      3.124 
+(* = best for that workload)
+
+saved model and metrics to models/only_cpu-oversub/

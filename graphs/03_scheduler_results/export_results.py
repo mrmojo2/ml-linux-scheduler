@@ -31,7 +31,8 @@ ROOT = HERE.parents[1]
 # id, internal name, plain label (no commas: Octave reads it as plain CSV), family
 # families: 1 Linux, 2 ours fixed, 3 "ran long" rule, 4 BurstNet, 5 agent only, 6 first version
 CONFIGS = [
-    (1, "eevdf", "Linux EEVDF", 1),
+    # results/eevdf was re-measured on 2026-12-08; figures 9-17 use the 6 Dec run
+    (1, "eevdf_2026-12-06", "Linux EEVDF", 1),
     (2, "burst_fixed", "fixed 3 ms", 2),
     (3, "burst_mlfq", "'ran long' rule", 3),
     (4, "burst_mlfq_cap3", "'ran long' rule (capped)", 3),
@@ -40,6 +41,14 @@ CONFIGS = [
     (7, "burst_table_dry", "agent only (dry run)", 5),
     (8, "v1_global_queue_burst_fixed", "v1: one shared queue", 6),
     (9, "v1_global_queue_burst_mlfq", "v1: one shared queue (rule)", 6),
+    # BurstNet trained on one workload only (2026-12-08 sitting)
+    (10, "burst_table_only_cpu-saturated", "BurstNet (cpu-saturated only)", 4),
+    (11, "burst_table_only_schbench", "BurstNet (schbench only)", 4),
+    # 2026-12-08 evening sitting (compare only with each other)
+    (12, "eevdf", "Linux EEVDF (8 Dec)", 1),
+    (13, "eevdf_burstnet_dry", "EEVDF + agent only (dry run)", 5),
+    (14, "eevdf_burstnet", "EEVDF + BurstNet requests", 4),
+    (15, "burst_table_dl", "BurstNet deadline only", 4),
 ]
 BENCH = {"cpu": 1, "matrix": 2, "schbench": 3, "mixed": 4}
 RUN_S = 30  # each benchmark run lasts 30 s (benchmark.py)
