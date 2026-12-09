@@ -45,10 +45,18 @@ CONFIGS = [
     (10, "burst_table_only_cpu-saturated", "BurstNet (cpu-saturated only)", 4),
     (11, "burst_table_only_schbench", "BurstNet (schbench only)", 4),
     # 2026-12-08 evening sitting (compare only with each other)
-    (12, "eevdf", "Linux EEVDF (8 Dec)", 1),
+    (12, "eevdf_2026-12-08", "Linux EEVDF (8 Dec)", 1),
     (13, "eevdf_burstnet_dry", "EEVDF + agent only (dry run)", 5),
     (14, "eevdf_burstnet", "EEVDF + BurstNet requests", 4),
     (15, "burst_table_dl", "BurstNet deadline only", 4),
+    # 2026-12-09 sitting: BurstNet inside the kernel (scheds/burstnet_kmod)
+    (16, "eevdf_2026-12-09a", "Linux EEVDF (9 Dec)", 1),
+    (17, "eevdf_kmod_dry_2026-12-09a", "EEVDF + kernel module (dry run)", 5),
+    (18, "eevdf_kmod", "EEVDF + in-kernel BurstNet", 4),
+    # 2026-12-09 second sitting: requests capped at 2.8 ms
+    (19, "eevdf", "Linux EEVDF (9 Dec, 2nd)", 1),
+    (20, "eevdf_kmod_dry", "EEVDF + kernel module (dry run, 2nd)", 5),
+    (21, "eevdf_kmod_cap", "EEVDF + in-kernel BurstNet (capped)", 4),
 ]
 BENCH = {"cpu": 1, "matrix": 2, "schbench": 3, "mixed": 4}
 RUN_S = 30  # each benchmark run lasts 30 s (benchmark.py)

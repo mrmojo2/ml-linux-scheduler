@@ -1,0 +1,7 @@
+[eevdf_kmod] aquarium run 1/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 91.53  frametime_p50_ms 10.60  frametime_p99_ms 21.85  low1_fps 45.76  stutter_pct 0.07  frames 2745.00
+[eevdf_kmod] aquarium run 2/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 94.27  frametime_p50_ms 10.30  frametime_p99_ms 21.88  low1_fps 45.71  stutter_pct 0.04  frames 2827.00
+[eevdf_kmod] aquarium run 3/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 95.42  frametime_p50_ms 10.20  frametime_p99_ms 20.20  low1_fps 49.50  stutter_pct 0.03  frames 2862.00
+[eevdf_kmod] mean fps 93.7, 1 % low 47.0, stutter 0.05 % -> /home/mrmojo/ml-linux-scheduler/benchmark/results/eevdf_kmod/aquarium.csv

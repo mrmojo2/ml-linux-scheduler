@@ -1,0 +1,6 @@
+Sitting I (2026-12-09 17:37-18:04) results of 'eevdf'.
+The standard-benchmark CSVs were overwritten by the 18:12-18:30 re-run before
+being committed; they were rebuilt from graphs/03_scheduler_results/data
+(config 16, exported right after sitting I): every measured value is the
+original; only the timestamps and the unused cache_misses/cache_references
+columns are lost. The aquarium files are the originals.

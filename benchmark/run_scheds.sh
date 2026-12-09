@@ -20,6 +20,9 @@
 #            eevdf_burstnet, eevdf_burstnet_dry, eevdf_burstnet_only_<label>
 #            (no sched_ext scheduler: Linux's EEVDF schedules, and the agent sets
 #            each task's EEVDF request from BurstNet; needs scheds/burst_eevdf built)
+#            eevdf_kmod, eevdf_kmod_dry, eevdf_kmod_cap (the same, but BurstNet runs
+#            inside the kernel: scheds/burstnet_kmod; no agent, no tracer; _cap:
+#            requests at most the default 2.8 ms)
 #            (default: eevdf burst_fixed burst_mlfq)
 #
 # Results go to results/<config>/ (CSV per benchmark + summary.txt). The
@@ -34,6 +37,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 BURST="$HERE/../scheds/burst/bin/burst"
 TRACE="$HERE/../scheds/burst_eevdf/bin/burst_trace"
+KMOD="$HERE/../scheds/burstnet_kmod/burstnet.sh"
 AGENT="$HERE/../ml/neural_net/agent.py"
 AGENT_PY=${AGENT_PYTHON:-$HERE/../ml/.venv/bin/python}   # numpy with OpenBLAS
 STATE=/sys/kernel/sched_ext/state
@@ -61,7 +65,11 @@ CONFIGS=("$@")
 cd "$HERE"
 sched_pid=
 agent_pid=
+kmod_loaded=0
 cleanup() {
+	if ((kmod_loaded)); then
+		rmmod burstnet 2>/dev/null || true
+	fi
 	if [[ -n $agent_pid ]]; then
 		kill -INT "$agent_pid" 2>/dev/null || true
 		wait "$agent_pid" 2>/dev/null || true
@@ -124,6 +132,16 @@ start_trace() {   # start_trace LOGFILE: burst_trace, for the eevdf_burstnet con
 	exit 1
 }
 
+start_kmod() {   # start_kmod LOGFILE [MODULE PARAMS...]: burstnet.ko + counter log
+	local log=$1
+	shift
+	[[ -f ${KMOD%/*}/burstnet.ko ]] || { echo "build the module first: make -C scheds/burstnet_kmod" >&2; exit 1; }
+	"$KMOD" load "$@" >"$log" 2>&1 || { cat "$log" >&2; exit 1; }
+	kmod_loaded=1
+	"$KMOD" log 5 >>"$log" 2>&1 &
+	sched_pid=$!
+}
+
 stop_agent() {
 	[[ -n $agent_pid ]] || return 0
 	kill -INT "$agent_pid"
@@ -167,6 +185,10 @@ for cfg in "${CONFIGS[@]}"; do
 	# (sched_setattr). burst_trace records the task states, it schedules nothing.
 	eevdf_burstnet) start_trace "$log"; start_agent "$alog" --eevdf ;;
 	eevdf_burstnet_dry) start_trace "$log"; start_agent "$alog" --eevdf --dry-run ;;
+	eevdf_kmod) start_kmod "$log" ;;
+	eevdf_kmod_dry) start_kmod "$log" dry_run=1 ;;
+	# requests can only get shorter than EEVDF's default 2.8 ms, never longer
+	eevdf_kmod_cap) start_kmod "$log" max_us=2800 ;;
 	eevdf_burstnet_only_*)
 		model="$HERE/../ml/neural_net/models/only_${cfg#eevdf_burstnet_only_}"
 		[[ -f $model/table_spec.json ]] || { echo "no model at $model" >&2; exit 1; }
@@ -198,6 +220,14 @@ for cfg in "${CONFIGS[@]}"; do
 			cat "$log" >&2
 		fi
 		stop_burst
+		if ((kmod_loaded)); then
+			if [[ ! -d /sys/module/burstnet ]]; then
+				echo "INVALID: the burstnet module was gone after the run" | tee -a "$summary" >&2
+			fi
+			"$KMOD" stats >>"$log" 2>&1 || true
+			"$KMOD" unload >>"$log" 2>&1
+			kmod_loaded=0
+		fi
 	fi
 done
 echo "done: results in $HERE/results/"

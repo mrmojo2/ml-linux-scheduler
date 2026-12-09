@@ -1,0 +1,187 @@
+Scheduler benchmark summary: eevdf_kmod
+Generated: 2026-12-09T17:55:24
+Detected scheduler (best-effort): default in-tree scheduler (or undetectable)
+
+==================================================
+CPU Oversubscription Benchmark
+==================================================
+
+Context switches
+  Mean    : 172,466.67
+  Std Dev : 63,776.36
+  Min     : 126,244.00
+  Max     : 245,227.00
+
+CPU migrations
+  Mean    : 89.33
+  Std Dev : 98.57
+  Min     : 19.00
+  Max     : 202.00
+
+Cache misses
+  Mean    : 193,933,097.67
+  Std Dev : 8,118,877.06
+  Min     : 187,676,955.00
+  Max     : 203,107,794.00
+
+Cache references
+  Mean    : 13,409,378,072.00
+  Std Dev : 1,217,174,165.21
+  Min     : 12,368,598,755.00
+  Max     : 14,747,751,079.00
+
+Throughput (stress-ng bogo ops/s)
+  Mean    : 6,119.75
+  Std Dev : 13.83
+  Min     : 6,106.82
+  Max     : 6,134.33
+
+==================================================
+Matrix Benchmark
+==================================================
+
+Context switches
+  Mean    : 6,181.67
+  Std Dev : 2,528.85
+  Min     : 3,927.00
+  Max     : 8,916.00
+
+CPU migrations
+  Mean    : 7.00
+  Std Dev : 2.65
+  Min     : 5.00
+  Max     : 10.00
+
+Cache misses
+  Mean    : 7,261,668.33
+  Std Dev : 5,466,785.15
+  Min     : 2,817,998.00
+  Max     : 13,366,297.00
+
+Cache references
+  Mean    : 12,521,550,422.67
+  Std Dev : 4,019,160,253.48
+  Min     : 9,277,410,343.00
+  Max     : 17,017,696,923.00
+
+Throughput (stress-ng bogo ops/s)
+  Mean    : 12,708.87
+  Std Dev : 152.28
+  Min     : 12,535.45
+  Max     : 12,820.75
+
+==================================================
+schbench Benchmark
+==================================================
+
+Wakeup latency p50 (usec)
+  Mean    : 11.00
+  Std Dev : 0.00
+  Min     : 11.00
+  Max     : 11.00
+
+Wakeup latency p90 (usec)
+  Mean    : 7,048.00
+  Std Dev : 130.97
+  Min     : 6,904.00
+  Max     : 7,160.00
+
+Wakeup latency p99 (usec)
+  Mean    : 13,125.33
+  Std Dev : 275.89
+  Min     : 12,880.00
+  Max     : 13,424.00
+
+Wakeup latency p99.9 (usec)
+  Mean    : 17,568.00
+  Std Dev : 576.00
+  Min     : 16,992.00
+  Max     : 18,144.00
+
+Request latency p50 (usec)
+  Mean    : 24,160.00
+  Std Dev : 448.00
+  Min     : 23,840.00
+  Max     : 24,672.00
+
+Request latency p90 (usec)
+  Mean    : 39,530.67
+  Std Dev : 73.90
+  Min     : 39,488.00
+  Max     : 39,616.00
+
+Request latency p99 (usec)
+  Mean    : 66,773.33
+  Std Dev : 899.04
+  Min     : 65,920.00
+  Max     : 67,712.00
+
+Request latency p99.9 (usec)
+  Mean    : 102,528.00
+  Std Dev : 3,788.45
+  Min     : 99,968.00
+  Max     : 106,880.00
+
+Average RPS
+  Mean    : 596.12
+  Std Dev : 4.78
+  Min     : 590.60
+  Max     : 599.00
+
+==================================================
+Mixed Workload Benchmark
+==================================================
+
+Wakeup latency p50 (usec)
+  Mean    : 11.00
+  Std Dev : 0.00
+  Min     : 11.00
+  Max     : 11.00
+
+Wakeup latency p90 (usec)
+  Mean    : 17.00
+  Std Dev : 0.00
+  Min     : 17.00
+  Max     : 17.00
+
+Wakeup latency p99 (usec)
+  Mean    : 686.33
+  Std Dev : 45.00
+  Min     : 635.00
+  Max     : 719.00
+
+Wakeup latency p99.9 (usec)
+  Mean    : 2,046.67
+  Std Dev : 303.33
+  Min     : 1,850.00
+  Max     : 2,396.00
+
+Request latency p50 (usec)
+  Mean    : 9,626.67
+  Std Dev : 18.48
+  Min     : 9,616.00
+  Max     : 9,648.00
+
+Request latency p90 (usec)
+  Mean    : 10,106.67
+  Std Dev : 18.48
+  Min     : 10,096.00
+  Max     : 10,128.00
+
+Request latency p99 (usec)
+  Mean    : 14,426.67
+  Std Dev : 695.46
+  Min     : 13,904.00
+  Max     : 15,216.00
+
+Request latency p99.9 (usec)
+  Mean    : 17,450.67
+  Std Dev : 2,207.79
+  Min     : 16,176.00
+  Max     : 20,000.00
+
+Average RPS
+  Mean    : 432.07
+  Std Dev : 2.02
+  Min     : 429.77
+  Max     : 433.57

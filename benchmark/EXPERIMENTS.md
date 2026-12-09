@@ -20,7 +20,16 @@ configurations measured in the same sitting.** Each section says which sitting.
 | E | 8 Dec ~18:00–18:16 | aquarium: eevdf, burst_fixed, burst_table_dry, burst_table, burst_table_only_aquarium |
 | F | 8 Dec ~19:30–19:35 | aquarium: burst_table_dl, burst_table_dl_only_aquarium |
 | G | 8 Dec ~19:50–20:00 | aquarium: eevdf, eevdf_burstnet_dry, eevdf_burstnet, eevdf_burstnet_only_aquarium |
-| H | 8 Dec ~20:03–20:46 | standard: eevdf, eevdf_burstnet, burst_table_dl (~20:20), eevdf_burstnet_dry (~20:40) |
+| H | 8 Dec ~20:03–20:46 | standard: eevdf (now `eevdf_2026-12-08`), eevdf_burstnet, burst_table_dl (~20:20), eevdf_burstnet_dry (~20:40) |
+| I | 9 Dec 17:37–18:04 | standard + aquarium: eevdf (now `eevdf_2026-12-09a`), eevdf_kmod_dry (now `eevdf_kmod_dry_2026-12-09a`), eevdf_kmod |
+| J | 9 Dec 18:12–18:30 | standard: eevdf, eevdf_kmod_dry, eevdf_kmod_cap |
+
+`results/eevdf` and `results/eevdf_kmod_dry` hold the latest standard runs
+(sitting J; their aquarium files are still from sitting I). Earlier EEVDF runs:
+`eevdf_2026-12-06` (A), `eevdf_2026-12-08` (G, H), `eevdf_2026-12-09a` (I).
+The `*_2026-12-09a` standard CSVs were overwritten by sitting J before being
+committed and were rebuilt from the exported figure data (all measured values
+original; timestamps and cache counters lost; see RECOVERED.txt there).
 
 Benchmarks (`benchmark.py`, 30 s each): **cpu** (stress-ng, 16 workers at 60 %),
 **matrix** (stress-ng --matrix 8), **schbench** (-m 2 -t 8), **mixed**
@@ -154,6 +163,84 @@ reduce throughput (−2 to −5 %, more preemptions). Overall still worse than p
 EEVDF. The dry run ran ~35 min after the others. Why an agent using ~10 % of
 one CPU costs this much is not established.
 
+## 6. BurstNet inside the kernel (9 Dec, sitting I)
+
+`scheds/burstnet_kmod`: a kernel module. Tracepoint probes keep each task's
+burst history; at every wakeup BurstNet (model `run1`, fixed-point integers,
+`ml/neural_net/export_kernel_model.py`) predicts the burst and writes it as the
+task's EEVDF request (`se.slice`, 250 µs–12 ms). No userspace agent, no BPF
+tracer. Integer vs float network: MAE 0.809 vs 0.811 on 150k wakeup rows; the
+C code equals the Python mirror exactly (`test_nn.py`). Dry run: predicts,
+changes nothing.
+
+`sudo ./run_scheds.sh 3 eevdf eevdf_kmod_dry eevdf_kmod` and
+`sudo ./run_scheds.sh --aquarium 3 eevdf eevdf_kmod_dry eevdf_kmod`
+(one sitting, 17:37–18:04; mean, [min–max] of 3 runs)
+
+| | EEVDF | EEVDF + module, dry run | EEVDF + module |
+|---|---|---|---|
+| schbench request p50 | 24.5 ms | 23.2 | 24.2 |
+| schbench request p99 | 32.6 ms [32.4–33.1] | 35.6 [31.3–40.3] | **66.8** [65.9–67.7] |
+| schbench request p99.9 | 41.8 ms | 59.9 | 102.5 |
+| schbench wakeup p99 | 2,820 µs | 3,143 | **13,125** |
+| schbench wakeup p99.9 | 3,324 µs | 5,025 | 17,568 |
+| schbench requests/s | 619 | 648 | 596 |
+| mixed wakeup p99 | 311 µs [213–432] | 269 [208–329] | 686 [635–719] |
+| mixed request p99 | 12.1 ms | 11.3 | 14.4 |
+| mixed requests/s | 426 | 429 | 432 |
+| cpu throughput | 6,087 ops/s | 6,078 | 6,120 |
+| cpu context switches | 93k | 90k | 172k |
+| matrix throughput | 12,649 ops/s | 12,604 | 12,709 |
+| aquarium fps | 96.6 [95.5–97.4] | 96.3 [95.2–98.1] | 93.7 [91.5–95.4] |
+| aquarium 1 % low fps | 46.3 | 46.8 | 47.0 |
+
+Module counters (standard benchmarks, ~6 min): 412k predictions in 1.37 s of
+CPU (3.3 µs each, ~0.4 % of one CPU); real run: 377k requests set at wakeup,
+39k at switch-in; requests set: 74 % under 0.5 ms, 23 % at 6 ms or more.
+(schbench wakeup p50 is bimodal between sittings and runs, 7 µs or ~1.8 ms;
+not used.)
+
+**Meaning:** in the kernel the cost is gone: the dry run is within noise of
+EEVDF on every benchmark (the Python agent cost +65 % schbench p99 and −6 %
+fps). With the cost gone, the predictions themselves hurt latency: schbench
+wakeup p99 rises to 13.1 ms, just above the largest request allowed (12 ms).
+Tasks predicted to run long get long requests, run that long before EEVDF picks
+again, and woken tasks wait behind them. Throughput is unchanged or +0.7 %
+(cpu). Mapping "predicted burst" directly to "EEVDF request" is the wrong
+policy for latency; the default 2.8 ms for everyone is better.
+
+## 7. In-kernel BurstNet with requests capped at 2.8 ms (9 Dec, sitting J)
+
+Same module, `max_us=2800`: a prediction can make a task's request shorter
+than EEVDF's default 2.8 ms, never longer.
+`sudo ./run_scheds.sh 3 eevdf eevdf_kmod_dry eevdf_kmod_cap` (18:12–18:30).
+Last column: the uncapped module of sitting I, for reference.
+
+| | EEVDF | module, dry run | module, capped | (uncapped, sitting I) |
+|---|---|---|---|---|
+| schbench request p99 | 32.8 ms [32–33] | 38.9 [35–42] | 34.0 [33–36] | 66.8 |
+| schbench request p99.9 | 45.2 ms | 65.1 | 51.5 | 102.5 |
+| schbench wakeup p99 | 2,820 µs | 3,276 | 2,831 | 13,125 |
+| schbench wakeup p99.9 | 3,383 µs | 5,395 | 3,607 | 17,568 |
+| schbench requests/s | 619 | 622 | 613 | 596 |
+| mixed wakeup p99 | 297 µs [240–357] | 672 [203–1003] | 420 [402–429] | 686 |
+| mixed request p99 | 10.9 ms | 15.0 | 15.3 | 14.4 |
+| mixed requests/s | 429 | 413 | 420 | 432 |
+| cpu throughput | 6,126 ops/s | 5,992 | 5,921 | 6,120 |
+| cpu context switches | 92k | 91k | 174k | 172k |
+| matrix throughput | 12,727 ops/s | 12,584 | 12,475 | 12,709 |
+
+Requests set by the capped module: 73 % under 0.5 ms, 25 % at the 2.8 ms cap.
+
+**Meaning:** the cap removes the damage (schbench wakeup p99 13.1 ms → 2.8 ms,
+request p99 66.8 → 34.0 ms). Against its own dry run the capped predictions
+improve every latency measure (schbench p99 −13 %, wakeup p99.9 −33 %, mixed
+wakeup p99 −37 %) at a throughput cost (cpu −1.2 %, matrix −0.9 %, twice the
+context switches). Against plain EEVDF it is level on schbench and worse on
+mixed and throughput. In this sitting the dry run itself cost more than in
+sitting I (schbench p99 +19 %, mixed wakeup p99 doubled with a wide spread,
+cpu −2.2 %), so the module's cost is small but not always zero.
+
 ## Overall
 
 BurstNet's predictions are accurate offline, but in four online designs
@@ -161,5 +248,9 @@ BurstNet's predictions are accurate offline, but in four online designs
 matching configuration without predictions. Setting slices from predictions
 is dangerous (starvation); ordering-only is safe but not better; on EEVDF the
 predictions do shift latency the right way, but the userspace agent costs more
-than they gain. Next: run the network inside the kernel (BPF), removing the
-agent's cost.
+than they gain. Inside the kernel (section 6) the cost disappears, and the
+predictions alone still hurt tail latency: long predicted bursts become long
+EEVDF requests, and woken tasks wait behind them. Capping requests at the
+default (section 7) makes the predictions help latency relative to the dry
+run, roughly matching plain EEVDF on schbench, but no configuration beats
+plain EEVDF overall.

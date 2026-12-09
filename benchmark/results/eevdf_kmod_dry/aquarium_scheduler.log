@@ -1,0 +1,34 @@
+burstnet loaded (model run1 dry_run 1)
+burstnet attached: logging counters every 5s
+model run1 dry_run 1 predictions 11143 set_at_waking 0 set_at_switch 0 bursts 11366 pool_full 0 inference_ns_total 40882148 requests <0.5/<2/<6/>=6ms 9234 1153 381 375
+model run1 dry_run 1 predictions 25866 set_at_waking 0 set_at_switch 0 bursts 26329 pool_full 0 inference_ns_total 116683090 requests <0.5/<2/<6/>=6ms 20958 2812 1023 1073
+model run1 dry_run 1 predictions 40421 set_at_waking 0 set_at_switch 0 bursts 41089 pool_full 0 inference_ns_total 189579483 requests <0.5/<2/<6/>=6ms 32750 4353 1514 1804
+model run1 dry_run 1 predictions 54992 set_at_waking 0 set_at_switch 0 bursts 55864 pool_full 0 inference_ns_total 265019829 requests <0.5/<2/<6/>=6ms 44506 5924 2099 2463
+model run1 dry_run 1 predictions 69340 set_at_waking 0 set_at_switch 0 bursts 70411 pool_full 0 inference_ns_total 339679356 requests <0.5/<2/<6/>=6ms 56041 7489 2684 3126
+model run1 dry_run 1 predictions 84614 set_at_waking 0 set_at_switch 0 bursts 85903 pool_full 0 inference_ns_total 418639311 requests <0.5/<2/<6/>=6ms 68362 9131 3253 3868
+model run1 dry_run 1 predictions 99320 set_at_waking 0 set_at_switch 0 bursts 100789 pool_full 0 inference_ns_total 495381077 requests <0.5/<2/<6/>=6ms 80105 10862 3761 4592
+model run1 dry_run 1 predictions 114544 set_at_waking 0 set_at_switch 0 bursts 116221 pool_full 0 inference_ns_total 573596883 requests <0.5/<2/<6/>=6ms 92480 12440 4226 5398
+model run1 dry_run 1 predictions 129864 set_at_waking 0 set_at_switch 0 bursts 131751 pool_full 0 inference_ns_total 653780068 requests <0.5/<2/<6/>=6ms 104875 14087 4793 6109
+model run1 dry_run 1 predictions 138262 set_at_waking 0 set_at_switch 0 bursts 140161 pool_full 0 inference_ns_total 695015902 requests <0.5/<2/<6/>=6ms 111641 14991 5140 6490
+model run1 dry_run 1 predictions 148407 set_at_waking 0 set_at_switch 0 bursts 150495 pool_full 0 inference_ns_total 732470420 requests <0.5/<2/<6/>=6ms 119928 16118 5504 6857
+model run1 dry_run 1 predictions 162247 set_at_waking 0 set_at_switch 0 bursts 164553 pool_full 0 inference_ns_total 802402908 requests <0.5/<2/<6/>=6ms 130835 17861 6041 7510
+model run1 dry_run 1 predictions 177198 set_at_waking 0 set_at_switch 0 bursts 179725 pool_full 0 inference_ns_total 879822901 requests <0.5/<2/<6/>=6ms 142860 19601 6501 8236
+model run1 dry_run 1 predictions 192218 set_at_waking 0 set_at_switch 0 bursts 194926 pool_full 0 inference_ns_total 956553493 requests <0.5/<2/<6/>=6ms 155095 21257 6873 8993
+model run1 dry_run 1 predictions 207177 set_at_waking 0 set_at_switch 0 bursts 210128 pool_full 0 inference_ns_total 1034162329 requests <0.5/<2/<6/>=6ms 167227 22905 7350 9695
+model run1 dry_run 1 predictions 222311 set_at_waking 0 set_at_switch 0 bursts 225454 pool_full 0 inference_ns_total 1110865028 requests <0.5/<2/<6/>=6ms 179568 24527 7772 10444
+model run1 dry_run 1 predictions 237425 set_at_waking 0 set_at_switch 0 bursts 240791 pool_full 0 inference_ns_total 1187796782 requests <0.5/<2/<6/>=6ms 191925 26049 8267 11184
+model run1 dry_run 1 predictions 252563 set_at_waking 0 set_at_switch 0 bursts 256137 pool_full 0 inference_ns_total 1264674190 requests <0.5/<2/<6/>=6ms 204312 27551 8798 11902
+model run1 dry_run 1 predictions 267337 set_at_waking 0 set_at_switch 0 bursts 271093 pool_full 0 inference_ns_total 1339748985 requests <0.5/<2/<6/>=6ms 216352 28969 9337 12679
+model run1 dry_run 1 predictions 277030 set_at_waking 0 set_at_switch 0 bursts 280828 pool_full 0 inference_ns_total 1388074454 requests <0.5/<2/<6/>=6ms 224212 29948 9702 13168
+model run1 dry_run 1 predictions 287486 set_at_waking 0 set_at_switch 0 bursts 291432 pool_full 0 inference_ns_total 1426618583 requests <0.5/<2/<6/>=6ms 232739 31153 10074 13520
+model run1 dry_run 1 predictions 301183 set_at_waking 0 set_at_switch 0 bursts 305321 pool_full 0 inference_ns_total 1494256517 requests <0.5/<2/<6/>=6ms 243773 32696 10561 14153
+model run1 dry_run 1 predictions 316454 set_at_waking 0 set_at_switch 0 bursts 320810 pool_full 0 inference_ns_total 1571729044 requests <0.5/<2/<6/>=6ms 256125 34413 11012 14904
+model run1 dry_run 1 predictions 331375 set_at_waking 0 set_at_switch 0 bursts 335875 pool_full 0 inference_ns_total 1647596678 requests <0.5/<2/<6/>=6ms 268159 36065 11464 15687
+model run1 dry_run 1 predictions 345951 set_at_waking 0 set_at_switch 0 bursts 350601 pool_full 0 inference_ns_total 1720139883 requests <0.5/<2/<6/>=6ms 280068 37712 11808 16363
+model run1 dry_run 1 predictions 361499 set_at_waking 0 set_at_switch 0 bursts 366355 pool_full 0 inference_ns_total 1798517336 requests <0.5/<2/<6/>=6ms 292787 39253 12298 17161
+model run1 dry_run 1 predictions 376200 set_at_waking 0 set_at_switch 0 bursts 381286 pool_full 0 inference_ns_total 1872671606 requests <0.5/<2/<6/>=6ms 304694 40676 12919 17911
+model run1 dry_run 1 predictions 390997 set_at_waking 0 set_at_switch 0 bursts 396297 pool_full 0 inference_ns_total 1947692656 requests <0.5/<2/<6/>=6ms 316808 42068 13514 18607
+model run1 dry_run 1 predictions 405677 set_at_waking 0 set_at_switch 0 bursts 411156 pool_full 0 inference_ns_total 2023194601 requests <0.5/<2/<6/>=6ms 328584 43740 14001 19352
+model run1 dry_run 1 predictions 418616 set_at_waking 0 set_at_switch 0 bursts 424114 pool_full 0 inference_ns_total 2090391749 requests <0.5/<2/<6/>=6ms 338773 45595 14437 19811
+model run1 dry_run 1 predictions 418736 set_at_waking 0 set_at_switch 0 bursts 424227 pool_full 0 inference_ns_total 2091066283 requests <0.5/<2/<6/>=6ms 338832 45645 14447 19812
+[ 1694.217102] burstnet: unloaded, 0 tasks set back to the default request
