@@ -2,6 +2,8 @@
 # Load / unload the burstnet module, and log its counters.
 #
 #   sudo ./burstnet.sh load [dry_run=1] [min_us=250] [max_us=12000]
+#        (BURSTNET_MODEL=only_schbench loads build/only_schbench/burstnet.ko,
+#         built with: make MODEL=only_schbench)
 #   sudo ./burstnet.sh unload
 #   ./burstnet.sh stats            # one line of counters
 #   ./burstnet.sh log SECONDS      # a counters line every SECONDS (until killed)
@@ -15,7 +17,9 @@ P=/sys/module/burstnet/parameters
 case ${1:-} in
 load)
 	shift
-	[[ -f $HERE/burstnet.ko ]] || { echo "build first: make -C $HERE" >&2; exit 1; }
+	ko=$HERE/burstnet.ko
+	[[ -n ${BURSTNET_MODEL:-} ]] && ko=$HERE/build/$BURSTNET_MODEL/burstnet.ko
+	[[ -f $ko ]] || { echo "build first: make -C $HERE ${BURSTNET_MODEL:+MODEL=$BURSTNET_MODEL}" >&2; exit 1; }
 	addr=$(awk '$3 == "runqueues" {print $1}' /proc/kallsyms)
 	[[ -n $addr && $addr != 0000000000000000 ]] || { echo "cannot read runqueues from /proc/kallsyms (root?)" >&2; exit 1; }
 	# offset of nr_running in struct rq, from the kernel's BTF
@@ -24,7 +28,7 @@ load)
 	off=$(bpftool btf dump file /sys/kernel/btf/vmlinux format raw 2>/dev/null |
 		awk "/STRUCT 'rq' size/ {f=1; next} f && !done && /'nr_running'/ {sub(/.*bits_offset=/, \"\"); print \$0/8; done=1}") || true
 	[[ -n $off ]] || { echo "cannot find struct rq nr_running in BTF; using offset 0" >&2; off=0; }
-	insmod "$HERE/burstnet.ko" runqueues=0x$addr nr_running_off=$off "$@"
+	insmod "$ko" runqueues=0x$addr nr_running_off=$off "$@"
 	echo "burstnet loaded ($(cat $P/stats | cut -d' ' -f1-4))"
 	;;
 unload)

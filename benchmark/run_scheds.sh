@@ -23,6 +23,8 @@
 #            eevdf_kmod, eevdf_kmod_dry, eevdf_kmod_cap (the same, but BurstNet runs
 #            inside the kernel: scheds/burstnet_kmod; no agent, no tracer; _cap:
 #            requests at most the default 2.8 ms)
+#            eevdf_kmod_cap_only_<label> (capped, model trained on one workload only:
+#            make -C scheds/burstnet_kmod MODEL=only_<label> first)
 #            (default: eevdf burst_fixed burst_mlfq)
 #
 # Results go to results/<config>/ (CSV per benchmark + summary.txt). The
@@ -135,7 +137,6 @@ start_trace() {   # start_trace LOGFILE: burst_trace, for the eevdf_burstnet con
 start_kmod() {   # start_kmod LOGFILE [MODULE PARAMS...]: burstnet.ko + counter log
 	local log=$1
 	shift
-	[[ -f ${KMOD%/*}/burstnet.ko ]] || { echo "build the module first: make -C scheds/burstnet_kmod" >&2; exit 1; }
 	"$KMOD" load "$@" >"$log" 2>&1 || { cat "$log" >&2; exit 1; }
 	kmod_loaded=1
 	"$KMOD" log 5 >>"$log" 2>&1 &
@@ -189,6 +190,10 @@ for cfg in "${CONFIGS[@]}"; do
 	eevdf_kmod_dry) start_kmod "$log" dry_run=1 ;;
 	# requests can only get shorter than EEVDF's default 2.8 ms, never longer
 	eevdf_kmod_cap) start_kmod "$log" max_us=2800 ;;
+	# the same, with a model trained on ONE workload (build/<model>/burstnet.ko,
+	# make -C scheds/burstnet_kmod MODEL=only_<label>)
+	eevdf_kmod_cap_only_*)
+		BURSTNET_MODEL=only_${cfg#eevdf_kmod_cap_only_} start_kmod "$log" max_us=2800 ;;
 	eevdf_burstnet_only_*)
 		model="$HERE/../ml/neural_net/models/only_${cfg#eevdf_burstnet_only_}"
 		[[ -f $model/table_spec.json ]] || { echo "no model at $model" >&2; exit 1; }

@@ -1,0 +1,34 @@
+burstnet loaded (model only_aquarium dry_run 0)
+burstnet attached: logging counters every 5s
+model only_aquarium dry_run 0 predictions 13310 set_at_waking 10876 set_at_switch 2434 bursts 13565 pool_full 0 inference_ns_total 49576253 requests <0.5/<2/<6/>=6ms 10581 2063 666 0
+model only_aquarium dry_run 0 predictions 32550 set_at_waking 26683 set_at_switch 5867 bursts 33012 pool_full 0 inference_ns_total 148191799 requests <0.5/<2/<6/>=6ms 18571 11995 1984 0
+model only_aquarium dry_run 0 predictions 52480 set_at_waking 42909 set_at_switch 9571 bursts 53130 pool_full 0 inference_ns_total 247417302 requests <0.5/<2/<6/>=6ms 26708 22548 3224 0
+model only_aquarium dry_run 0 predictions 70791 set_at_waking 58392 set_at_switch 12399 bursts 71680 pool_full 0 inference_ns_total 341523868 requests <0.5/<2/<6/>=6ms 33602 32302 4887 0
+model only_aquarium dry_run 0 predictions 89661 set_at_waking 74167 set_at_switch 15494 bursts 90787 pool_full 0 inference_ns_total 436671724 requests <0.5/<2/<6/>=6ms 40598 42941 6122 0
+model only_aquarium dry_run 0 predictions 108470 set_at_waking 89646 set_at_switch 18824 bursts 109842 pool_full 0 inference_ns_total 531041287 requests <0.5/<2/<6/>=6ms 47369 53607 7494 0
+model only_aquarium dry_run 0 predictions 126934 set_at_waking 105262 set_at_switch 21672 bursts 128573 pool_full 0 inference_ns_total 625514840 requests <0.5/<2/<6/>=6ms 54077 63550 9307 0
+model only_aquarium dry_run 0 predictions 146264 set_at_waking 121181 set_at_switch 25083 bursts 148118 pool_full 0 inference_ns_total 722276624 requests <0.5/<2/<6/>=6ms 61077 74577 10610 0
+model only_aquarium dry_run 0 predictions 164632 set_at_waking 136607 set_at_switch 28024 bursts 166698 pool_full 0 inference_ns_total 814649259 requests <0.5/<2/<6/>=6ms 67611 84882 12139 0
+model only_aquarium dry_run 0 predictions 173998 set_at_waking 144718 set_at_switch 29280 bursts 176121 pool_full 0 inference_ns_total 861310750 requests <0.5/<2/<6/>=6ms 71071 89887 13040 0
+model only_aquarium dry_run 0 predictions 186976 set_at_waking 155420 set_at_switch 31556 bursts 189282 pool_full 0 inference_ns_total 909896389 requests <0.5/<2/<6/>=6ms 81371 91927 13678 0
+model only_aquarium dry_run 0 predictions 204134 set_at_waking 169647 set_at_switch 34487 bursts 206696 pool_full 0 inference_ns_total 997402530 requests <0.5/<2/<6/>=6ms 88540 100573 15021 0
+model only_aquarium dry_run 0 predictions 223121 set_at_waking 185405 set_at_switch 37716 bursts 225929 pool_full 0 inference_ns_total 1092808718 requests <0.5/<2/<6/>=6ms 95851 110844 16426 0
+model only_aquarium dry_run 0 predictions 242448 set_at_waking 201478 set_at_switch 40970 bursts 245499 pool_full 0 inference_ns_total 1188158224 requests <0.5/<2/<6/>=6ms 103100 121641 17707 0
+model only_aquarium dry_run 0 predictions 261445 set_at_waking 217230 set_at_switch 44215 bursts 264708 pool_full 0 inference_ns_total 1281358581 requests <0.5/<2/<6/>=6ms 110252 132335 18858 0
+model only_aquarium dry_run 0 predictions 279979 set_at_waking 232574 set_at_switch 47405 bursts 283435 pool_full 0 inference_ns_total 1373962967 requests <0.5/<2/<6/>=6ms 117126 142637 20216 0
+model only_aquarium dry_run 0 predictions 298776 set_at_waking 248015 set_at_switch 50761 bursts 302380 pool_full 0 inference_ns_total 1466680564 requests <0.5/<2/<6/>=6ms 124027 153308 21441 0
+model only_aquarium dry_run 0 predictions 317335 set_at_waking 263442 set_at_switch 53893 bursts 321125 pool_full 0 inference_ns_total 1561946557 requests <0.5/<2/<6/>=6ms 130473 164137 22725 0
+model only_aquarium dry_run 0 predictions 337187 set_at_waking 279693 set_at_switch 57494 bursts 341199 pool_full 0 inference_ns_total 1662945681 requests <0.5/<2/<6/>=6ms 137611 175544 24032 0
+model only_aquarium dry_run 0 predictions 348030 set_at_waking 288971 set_at_switch 59059 bursts 352127 pool_full 0 inference_ns_total 1717354467 requests <0.5/<2/<6/>=6ms 141756 181294 24980 0
+model only_aquarium dry_run 0 predictions 360982 set_at_waking 299425 set_at_switch 61557 bursts 365258 pool_full 0 inference_ns_total 1765896225 requests <0.5/<2/<6/>=6ms 152189 183253 25540 0
+model only_aquarium dry_run 0 predictions 377751 set_at_waking 313446 set_at_switch 64305 bursts 382252 pool_full 0 inference_ns_total 1847583314 requests <0.5/<2/<6/>=6ms 159752 191397 26602 0
+model only_aquarium dry_run 0 predictions 397216 set_at_waking 329235 set_at_switch 67981 bursts 401935 pool_full 0 inference_ns_total 1942747400 requests <0.5/<2/<6/>=6ms 167540 201796 27880 0
+model only_aquarium dry_run 0 predictions 416686 set_at_waking 345291 set_at_switch 71395 bursts 421635 pool_full 0 inference_ns_total 2041639418 requests <0.5/<2/<6/>=6ms 175134 212330 29222 0
+model only_aquarium dry_run 0 predictions 435851 set_at_waking 361030 set_at_switch 74821 bursts 441027 pool_full 0 inference_ns_total 2139473666 requests <0.5/<2/<6/>=6ms 182059 223154 30638 0
+model only_aquarium dry_run 0 predictions 454128 set_at_waking 376377 set_at_switch 77751 bursts 459542 pool_full 0 inference_ns_total 2232854333 requests <0.5/<2/<6/>=6ms 188380 233787 31961 0
+model only_aquarium dry_run 0 predictions 473214 set_at_waking 392251 set_at_switch 80963 bursts 478874 pool_full 0 inference_ns_total 2330047461 requests <0.5/<2/<6/>=6ms 195078 244753 33383 0
+model only_aquarium dry_run 0 predictions 492085 set_at_waking 407919 set_at_switch 84166 bursts 497994 pool_full 0 inference_ns_total 2425931757 requests <0.5/<2/<6/>=6ms 202032 255279 34774 0
+model only_aquarium dry_run 0 predictions 512042 set_at_waking 424022 set_at_switch 88019 bursts 518127 pool_full 0 inference_ns_total 2526142362 requests <0.5/<2/<6/>=6ms 209372 266621 36049 0
+model only_aquarium dry_run 0 predictions 524995 set_at_waking 434764 set_at_switch 90231 bursts 531162 pool_full 0 inference_ns_total 2590523905 requests <0.5/<2/<6/>=6ms 214374 273608 37013 0
+model only_aquarium dry_run 0 predictions 525112 set_at_waking 434876 set_at_switch 90236 bursts 531272 pool_full 0 inference_ns_total 2591175305 requests <0.5/<2/<6/>=6ms 214464 273629 37019 0
+[ 7267.870710] burstnet: unloaded, 162 tasks set back to the default request

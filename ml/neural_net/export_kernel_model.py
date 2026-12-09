@@ -95,7 +95,7 @@ def int_forward(Xq: np.ndarray, q) -> np.ndarray:
     return h[:, 0]
 
 
-def write_header(feats, q, cap_q8, model: Path) -> None:
+def write_header(feats, q, cap_q8, model: Path, out: Path = OUT) -> None:
     H1, F = q[0][0].shape
     lines = [
         "/* SPDX-License-Identifier: GPL-2.0 */",
@@ -123,8 +123,8 @@ def write_header(feats, q, cap_q8, model: Path) -> None:
     arr("bn_log2_weight_q8", "s32",
         np.round(np.log2(np.asarray(SCHED_PRIO_TO_WEIGHT, np.float64)) * 256))
     lines += ["", "#endif", ""]
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(lines))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines))
 
 
 def check(dataset: Path, feats, q, layers, mean, std, cap_q8) -> None:
@@ -171,10 +171,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--model", type=Path, default=HERE / "models/run1")
     ap.add_argument("--check", type=Path, help="dataset CSV: compare integer vs float")
+    ap.add_argument("--out", type=Path, default=OUT, help=f"header to write (default {OUT})")
     args = ap.parse_args()
     feats, q, cap_q8, layers, mean, std = quantize(args.model)
-    write_header(feats, q, cap_q8, args.model)
-    print(f"wrote {OUT} ({args.model.name}: "
+    write_header(feats, q, cap_q8, args.model, args.out)
+    print(f"wrote {args.out} ({args.model.name}: "
           + " -> ".join(str(W.shape[1]) for W, _ in q) + f" -> {q[-1][0].shape[0]})")
     if args.check:
         check(args.check, feats, q, layers, mean, std, cap_q8)

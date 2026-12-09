@@ -54,9 +54,16 @@ CONFIGS = [
     (17, "eevdf_kmod_dry_2026-12-09a", "EEVDF + kernel module (dry run)", 5),
     (18, "eevdf_kmod", "EEVDF + in-kernel BurstNet", 4),
     # 2026-12-09 second sitting: requests capped at 2.8 ms
-    (19, "eevdf", "Linux EEVDF (9 Dec, 2nd)", 1),
+    (19, "eevdf_2026-12-09b", "Linux EEVDF (9 Dec, 2nd)", 1),
     (20, "eevdf_kmod_dry", "EEVDF + kernel module (dry run, 2nd)", 5),
-    (21, "eevdf_kmod_cap", "EEVDF + in-kernel BurstNet (capped)", 4),
+    (21, "eevdf_kmod_cap_2026-12-09b", "EEVDF + in-kernel BurstNet (capped)", 4),
+    # 2026-12-09 third sitting: single-workload models in the kernel (capped)
+    (22, "eevdf", "Linux EEVDF (9 Dec, 3rd)", 1),
+    (23, "eevdf_kmod_cap", "in-kernel BurstNet capped, general model", 4),
+    (24, "eevdf_kmod_cap_only_cpu-oversub", "in-kernel capped, only cpu-oversub", 5),
+    (25, "eevdf_kmod_cap_only_matrix", "in-kernel capped, only matrix", 5),
+    (26, "eevdf_kmod_cap_only_schbench", "in-kernel capped, only schbench", 5),
+    (27, "eevdf_kmod_cap_only_mixed", "in-kernel capped, only mixed", 5),
 ]
 BENCH = {"cpu": 1, "matrix": 2, "schbench": 3, "mixed": 4}
 RUN_S = 30  # each benchmark run lasts 30 s (benchmark.py)

@@ -22,10 +22,12 @@ configurations measured in the same sitting.** Each section says which sitting.
 | G | 8 Dec ~19:50–20:00 | aquarium: eevdf, eevdf_burstnet_dry, eevdf_burstnet, eevdf_burstnet_only_aquarium |
 | H | 8 Dec ~20:03–20:46 | standard: eevdf (now `eevdf_2026-12-08`), eevdf_burstnet, burst_table_dl (~20:20), eevdf_burstnet_dry (~20:40) |
 | I | 9 Dec 17:37–18:04 | standard + aquarium: eevdf (now `eevdf_2026-12-09a`), eevdf_kmod_dry (now `eevdf_kmod_dry_2026-12-09a`), eevdf_kmod |
-| J | 9 Dec 18:12–18:30 | standard: eevdf, eevdf_kmod_dry, eevdf_kmod_cap |
+| J | 9 Dec 18:12–18:30 | standard: eevdf (now `eevdf_2026-12-09b`), eevdf_kmod_dry, eevdf_kmod_cap (now `eevdf_kmod_cap_2026-12-09b`) |
+| K | 9 Dec 18:45–19:23 | standard: eevdf, eevdf_kmod_cap, eevdf_kmod_cap_only_{cpu-oversub, matrix, schbench, mixed} |
+| L | 9 Dec 19:27–19:37 | aquarium: eevdf, eevdf_kmod_cap, eevdf_kmod_cap_only_{aquarium, schbench} |
 
-`results/eevdf` and `results/eevdf_kmod_dry` hold the latest standard runs
-(sitting J; their aquarium files are still from sitting I). Earlier EEVDF runs:
+`results/eevdf` and `results/eevdf_kmod_cap` hold sittings K and L;
+`results/eevdf_kmod_dry` holds sitting J (its aquarium files: sitting I). Earlier EEVDF runs:
 `eevdf_2026-12-06` (A), `eevdf_2026-12-08` (G, H), `eevdf_2026-12-09a` (I).
 The `*_2026-12-09a` standard CSVs were overwritten by sitting J before being
 committed and were rebuilt from the exported figure data (all measured values
@@ -241,6 +243,54 @@ mixed and throughput. In this sitting the dry run itself cost more than in
 sitting I (schbench p99 +19 %, mixed wakeup p99 doubled with a wide spread,
 cpu −2.2 %), so the module's cost is small but not always zero.
 
+## 8. In-kernel specialists: trained on one workload, tested on all (9 Dec, sittings K, L)
+
+The capped module (requests ≤ 2.8 ms) with the single-workload models of
+section 2 (`models/only_<label>`, trained 8 Dec on the 6 Dec recordings, same
+kernel 7.3.5), each built as its own module (`make MODEL=only_<label>`).
+`sudo ./run_scheds.sh 3 eevdf eevdf_kmod_cap eevdf_kmod_cap_only_cpu-oversub
+eevdf_kmod_cap_only_matrix eevdf_kmod_cap_only_schbench eevdf_kmod_cap_only_mixed`
+and `sudo ./run_scheds.sh --aquarium 3 eevdf eevdf_kmod_cap
+eevdf_kmod_cap_only_aquarium eevdf_kmod_cap_only_schbench`.
+Bold: the specialist on its own workload ("cpu" = cpu-oversub workload).
+
+| | EEVDF | general (run1) | only cpu-oversub | only matrix | only schbench | only mixed |
+|---|---|---|---|---|---|---|
+| schbench request p99 (ms) | 32.4 | 35.2 | 54.9 | 39.9 | **35.6** | 40.0 |
+| schbench wakeup p99 (µs) | 2,820 | 2,841 | 1,303 | 2,820 | **2,895** | 2,815 |
+| schbench requests/s | 621 | 618 | 553 | 584 | **601** | 553 |
+| mixed wakeup p99 (µs) | 292 [181–454] | 570 | 111 | 64 [62–66] | 546 | **524** |
+| mixed wakeup p99.9 (µs) | 1,628 | 2,221 | 419 | 262 | 2,188 | **2,060** |
+| mixed request p99 (ms) | 11.8 | 15.6 | 12.5 | 11.2 | 14.6 | **14.6** |
+| mixed requests/s | 429 | 418 | 418 | 418 | 413 | **416** |
+| cpu ops/s | 6,144 | 6,021 | **5,872** | 5,845 | 5,781 | 5,835 |
+| cpu context switches | 91k | 228k | **266k** | 223k | 348k | 184k |
+| matrix ops/s | 12,608 | 12,679 | 12,345 | **12,069** | 12,335 | 12,172 |
+| requests set < 0.5 ms | – | 71 % | 98 % | 86 % | 69 % | 80 % |
+
+| aquarium (sitting L) | EEVDF | general (run1) | only aquarium | only schbench |
+|---|---|---|---|---|
+| fps | 97.0 [96.5–97.8] | 94.7 [94.0–95.5] | **93.5** [92.4–94.1] | 92.4 [91.6–93.3] |
+| 1 % low fps | 47.0 [46.1–47.8] | 51.6 [50.7–52.3] | **50.4** [48.9–51.3] | 50.3 [46.0–53.8] |
+| frame time p99 | 21.3 ms | 19.4 | **19.8** | 20.0 |
+
+**Meaning:**
+- No specialist beats the general model on its own workload, and none beats
+  EEVDF there: cpu-oversub on cpu −4.4 %, matrix on matrix −4.3 %, schbench on
+  schbench level (p99 35.6 vs 35.2 ms general, 32.4 EEVDF), mixed on mixed
+  slightly better than general, still worse than EEVDF; aquarium on aquarium
+  slightly below general. Training on the target workload does not help.
+- The largest latency gains come from the *wrong* models: the cpu-oversub and
+  matrix specialists cut mixed wakeup p99 from 292 µs (EEVDF) to 111 and 64 µs
+  (p99.9 1,628 → 262 µs), and cpu-oversub halves schbench wakeup p99. These
+  models predict short bursts for almost everything (98 % / 86 % of requests
+  < 0.5 ms): the gain comes from short requests in general, paid for with
+  throughput (schbench −11 %, cpu −5 %, matrix −2 to −4 %), not from accurate
+  predictions. Untested control: every task at a fixed 0.5 ms request, no network.
+- Aquarium: every capped module lowers average fps (−2.4 to −4.7 %) but
+  improves the worst frames (1 % low +7 to +10 %, non-overlapping ranges for
+  the general and aquarium models; p99 frame time −6 to −9 %).
+
 ## Overall
 
 BurstNet's predictions are accurate offline, but in four online designs
@@ -253,4 +303,7 @@ predictions alone still hurt tail latency: long predicted bursts become long
 EEVDF requests, and woken tasks wait behind them. Capping requests at the
 default (section 7) makes the predictions help latency relative to the dry
 run, roughly matching plain EEVDF on schbench, but no configuration beats
-plain EEVDF overall.
+plain EEVDF overall. Specialist models (section 8) do no better on their own
+workload; the biggest latency gains came from models that simply predict
+short bursts everywhere, a latency-for-throughput trade rather than a
+benefit of prediction accuracy.

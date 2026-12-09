@@ -1,0 +1,7 @@
+[eevdf_kmod_cap_only_schbench] aquarium run 1/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 92.36  frametime_p50_ms 10.50  frametime_p99_ms 21.75  low1_fps 45.98  stutter_pct 0.11  frames 2770.00
+[eevdf_kmod_cap_only_schbench] aquarium run 2/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 91.61  frametime_p50_ms 10.70  frametime_p99_ms 19.60  low1_fps 51.02  stutter_pct 0.04  frames 2748.00
+[eevdf_kmod_cap_only_schbench] aquarium run 3/3 (1000 fish, 8 CPU workers at 100 %)
+   fps_avg 93.26  frametime_p50_ms 10.50  frametime_p99_ms 18.60  low1_fps 53.75  stutter_pct 0.04  frames 2797.00
+[eevdf_kmod_cap_only_schbench] mean fps 92.4, 1 % low 50.3, stutter 0.06 % -> /home/mrmojo/ml-linux-scheduler/benchmark/results/eevdf_kmod_cap_only_schbench/aquarium.csv
