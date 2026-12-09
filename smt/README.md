@@ -48,3 +48,30 @@ ops/s differed 27-58 % between rounds while their IPC differed 1-12 %).
   counter explains: no cache misses, yet it loses ~50 % next to anything.
 - Caveat: these are oracle numbers from measured pairs; EEVDF's actual
   placement is not yet measured (it may be better or worse than random).
+
+## Step 2b: EEVDF baseline (9 Dec 2026, 21:43-22:12, machine idle)
+
+`measure_mixes.py` -> `data/mixes.csv`, `data/mixes.json` (mixes and
+pairings), `data/analysis_mixes.txt`. 6 mixes of 8 single-threaded jobs on
+the 8 hyperthreads, 20 s per run, 5 placements x 2 reps in random order.
+Score = sum over jobs of instructions/s relative to running alone.
+
+| placement vs unpinned EEVDF | mean | per mix |
+|---|---|---|
+| best pairing (from measured pairs) | +2.3 % | +1.9, +4.3, -0.4, +4.1, +1.8, +2.0 |
+| hand rule (most + least L1 misses/instr) | +1.8 % | +0.2, +5.2, -1.7, +4.8, -0.1, +2.2 |
+| random pairing | -0.3 % | -2.4, -2.7, -1.2, +0.8, -0.3, +4.0 |
+| worst pairing | -6.5 % | -11.8, -12.8, -4.3, -3.9, -2.4, -3.8 |
+
+- EEVDF places these jobs about as well as a random pinning (it does not
+  know about SMT interference), so the headroom estimate of step 2 holds.
+- But the real gain of the best pairing over EEVDF is small: +2.3 % on
+  average (max +4.3 %), and the hand rule gets +1.8 % of it. A learned
+  model can add at most ~0.5 points over the rule here: within noise.
+- Mix 5: the predicted-best pairing lost to a random one (+2.0 vs +4.0 %):
+  pair measurements at single-core turbo do not fully predict 8-thread runs.
+- Clock frequency was the same across placements (2.25-2.46 GHz), so the
+  differences are not thermal.
+- With more jobs than threads (time-shared pairs, estimated from the pair
+  table) the best-vs-random headroom grows only to +6.1 % (16 jobs) and
+  +6.7 % (32 jobs).

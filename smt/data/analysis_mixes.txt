@@ -1,0 +1,50 @@
+total speed (sum of 8 jobs, each relative to running alone), mean of reps;
+in brackets: change vs EEVDF.  pred = predicted from pairs.csv (IPC)
+
+mix 0: stream vm memcpy cache matrix l1cache zlib hash
+  eevdf    4.147 [4.132-4.162]   +0.0%  2.35 GHz
+  best     4.225 [4.222-4.228]   +1.9%  2.32 GHz  pred 6.015
+  rule     4.155 [4.092-4.219]   +0.2%  2.27 GHz  pred 5.699
+  random   4.049 [4.041-4.057]   -2.4%  2.34 GHz  pred 5.639
+  worst    3.658 [3.618-3.698]  -11.8%  2.31 GHz  pred 4.894
+
+mix 1: stream stream vm vm matrix matrix l1cache l1cache
+  eevdf    3.732 [3.706-3.758]   +0.0%  2.37 GHz
+  best     3.891 [3.891-3.892]   +4.3%  2.29 GHz  pred 5.794
+  rule     3.926 [3.910-3.942]   +5.2%  2.33 GHz  pred 5.794
+  random   3.630 [3.551-3.710]   -2.7%  2.30 GHz  pred 5.254
+  worst    3.255 [3.250-3.261]  -12.8%  2.43 GHz  pred 4.177
+
+mix 2: cache cache cpu hash memcpy memcpy memcpy stream
+  eevdf    3.348 [3.343-3.354]   +0.0%  2.41 GHz
+  best     3.336 [3.334-3.338]   -0.4%  2.37 GHz  pred 5.376
+  rule     3.292 [3.288-3.297]   -1.7%  2.37 GHz  pred 5.349
+  random   3.309 [3.307-3.311]   -1.2%  2.37 GHz  pred 5.298
+  worst    3.205 [3.195-3.216]   -4.3%  2.42 GHz  pred 4.579
+
+mix 3: branch cache fp matrix matrix matrix memcpy vm
+  eevdf    3.963 [3.939-3.987]   +0.0%  2.28 GHz
+  best     4.127 [4.064-4.190]   +4.1%  2.25 GHz  pred 5.881
+  rule     4.152 [4.140-4.164]   +4.8%  2.25 GHz  pred 5.829
+  random   3.995 [3.961-4.029]   +0.8%  2.27 GHz  pred 5.638
+  worst    3.811 [3.797-3.824]   -3.9%  2.35 GHz  pred 4.925
+
+mix 4: branch fp hash memcpy stream stream zlib zlib
+  eevdf    4.276 [4.241-4.312]   +0.0%  2.41 GHz
+  best     4.353 [4.335-4.371]   +1.8%  2.40 GHz  pred 5.971
+  rule     4.273 [4.245-4.300]   -0.1%  2.41 GHz  pred 5.874
+  random   4.263 [4.235-4.292]   -0.3%  2.41 GHz  pred 5.874
+  worst    4.172 [4.154-4.190]   -2.4%  2.46 GHz  pred 5.232
+
+mix 5: branch branch branch branch cache l1cache qsort vm
+  eevdf    4.081 [4.061-4.100]   +0.0%  2.40 GHz
+  best     4.164 [4.149-4.179]   +2.0%  2.36 GHz  pred 5.589
+  rule     4.171 [4.094-4.248]   +2.2%  2.37 GHz  pred 5.569
+  random   4.243 [4.225-4.261]   +4.0%  2.39 GHz  pred 5.569
+  worst    3.925 [3.828-4.023]   -3.8%  2.42 GHz  pred 5.103
+
+mean change vs EEVDF over all mixes:
+  best     +2.3%  (per mix: +1.9, +4.3, -0.4, +4.1, +1.8, +2.0)
+  rule     +1.8%  (per mix: +0.2, +5.2, -1.7, +4.8, -0.1, +2.2)
+  random   -0.3%  (per mix: -2.4, -2.7, -1.2, +0.8, -0.3, +4.0)
+  worst    -6.5%  (per mix: -11.8, -12.8, -4.3, -3.9, -2.4, -3.8)
