@@ -1,0 +1,181 @@
+cores 3+7 (siblings), 12 stressors, 180 runs, ~22 min -> /home/mrmojo/ml-linux-scheduler/smt/data/pairs.csv
+[1/180] solo zlib
+[2/180] solo qsort
+[3/180] pair matrix + branch
+[4/180] pair stream + memcpy
+[5/180] pair cpu + qsort
+[6/180] solo memcpy
+[7/180] pair matrix + cache
+[8/180] pair qsort + qsort
+[9/180] pair stream + zlib
+[10/180] pair l1cache + qsort
+[11/180] pair cache + branch
+[12/180] pair branch + qsort
+[13/180] pair cache + zlib
+[14/180] pair hash + hash
+[15/180] solo matrix
+[16/180] pair matrix + memcpy
+[17/180] pair cpu + fp
+[18/180] solo branch
+[19/180] pair stream + l1cache
+[20/180] pair stream + fp
+[21/180] pair cpu + memcpy
+[22/180] pair cache + vm
+[23/180] pair matrix + matrix
+[24/180] pair qsort + memcpy
+[25/180] pair branch + hash
+[26/180] pair zlib + memcpy
+[27/180] pair fp + memcpy
+[28/180] pair cache + fp
+[29/180] solo fp
+[30/180] pair l1cache + vm
+[31/180] solo stream
+[32/180] pair l1cache + l1cache
+[33/180] pair vm + fp
+[34/180] pair zlib + fp
+[35/180] pair cpu + stream
+[36/180] pair qsort + hash
+[37/180] solo l1cache
+[38/180] pair zlib + hash
+[39/180] pair cpu + cache
+[40/180] pair cpu + hash
+[41/180] pair matrix + zlib
+[42/180] pair hash + fp
+[43/180] pair memcpy + memcpy
+[44/180] pair l1cache + hash
+[45/180] pair vm + hash
+[46/180] pair vm + branch
+[47/180] pair matrix + stream
+[48/180] pair cache + l1cache
+[49/180] pair fp + fp
+[50/180] solo cpu
+[51/180] pair l1cache + branch
+[52/180] solo cache
+[53/180] pair cpu + l1cache
+[54/180] pair hash + memcpy
+[55/180] pair matrix + vm
+[56/180] pair matrix + qsort
+[57/180] pair stream + stream
+[58/180] pair cpu + matrix
+[59/180] pair l1cache + zlib
+[60/180] pair stream + qsort
+[61/180] pair branch + branch
+[62/180] pair cpu + zlib
+[63/180] pair qsort + fp
+[64/180] pair zlib + zlib
+[65/180] pair branch + zlib
+[66/180] pair l1cache + fp
+[67/180] pair stream + hash
+[68/180] solo hash
+[69/180] pair branch + fp
+[70/180] pair stream + branch
+[71/180] pair cpu + branch
+[72/180] pair vm + memcpy
+[73/180] pair matrix + hash
+[74/180] pair cpu + cpu
+[75/180] pair qsort + zlib
+[76/180] pair stream + cache
+[77/180] pair cpu + vm
+[78/180] pair vm + qsort
+[79/180] pair matrix + l1cache
+[80/180] pair branch + memcpy
+[81/180] pair cache + cache
+[82/180] pair l1cache + memcpy
+[83/180] pair stream + vm
+[84/180] pair cache + hash
+[85/180] pair vm + vm
+[86/180] pair vm + zlib
+[87/180] pair matrix + fp
+[88/180] solo vm
+[89/180] pair cache + memcpy
+[90/180] pair cache + qsort
+[91/180] pair fp + memcpy
+[92/180] pair stream + memcpy
+[93/180] solo l1cache
+[94/180] solo hash
+[95/180] pair branch + memcpy
+[96/180] pair l1cache + branch
+[97/180] pair vm + hash
+[98/180] pair matrix + matrix
+[99/180] pair stream + hash
+[100/180] pair cpu + zlib
+[101/180] pair cache + hash
+[102/180] pair cpu + memcpy
+[103/180] pair fp + fp
+[104/180] solo fp
+[105/180] pair stream + l1cache
+[106/180] pair vm + fp
+[107/180] pair memcpy + memcpy
+[108/180] pair branch + branch
+[109/180] solo vm
+[110/180] pair branch + qsort
+[111/180] pair matrix + stream
+[112/180] pair stream + vm
+[113/180] pair cache + vm
+[114/180] pair cache + cache
+[115/180] pair matrix + qsort
+[116/180] pair l1cache + zlib
+[117/180] pair cpu + l1cache
+[118/180] pair qsort + zlib
+[119/180] pair hash + fp
+[120/180] pair qsort + qsort
+[121/180] pair l1cache + l1cache
+[122/180] pair stream + branch
+[123/180] pair cpu + qsort
+[124/180] pair qsort + memcpy
+[125/180] pair stream + cache
+[126/180] pair l1cache + memcpy
+[127/180] pair hash + memcpy
+[128/180] pair cpu + hash
+[129/180] solo qsort
+[130/180] pair zlib + fp
+[131/180] solo memcpy
+[132/180] solo branch
+[133/180] pair stream + zlib
+[134/180] pair cache + memcpy
+[135/180] pair zlib + zlib
+[136/180] pair l1cache + hash
+[137/180] pair cpu + branch
+[138/180] pair branch + zlib
+[139/180] pair cache + zlib
+[140/180] pair stream + fp
+[141/180] pair cache + fp
+[142/180] pair cpu + fp
+[143/180] pair branch + fp
+[144/180] pair stream + stream
+[145/180] pair matrix + zlib
+[146/180] pair matrix + vm
+[147/180] pair vm + qsort
+[148/180] pair cpu + stream
+[149/180] pair matrix + fp
+[150/180] pair vm + zlib
+[151/180] pair cache + l1cache
+[152/180] pair hash + hash
+[153/180] pair qsort + fp
+[154/180] pair matrix + l1cache
+[155/180] pair zlib + hash
+[156/180] solo matrix
+[157/180] pair vm + memcpy
+[158/180] solo stream
+[159/180] pair qsort + hash
+[160/180] pair stream + qsort
+[161/180] pair cpu + matrix
+[162/180] pair matrix + branch
+[163/180] pair matrix + memcpy
+[164/180] pair zlib + memcpy
+[165/180] solo cpu
+[166/180] pair l1cache + vm
+[167/180] pair cache + qsort
+[168/180] solo cache
+[169/180] pair vm + vm
+[170/180] pair cpu + cpu
+[171/180] pair matrix + cache
+[172/180] pair cache + branch
+[173/180] pair l1cache + fp
+[174/180] pair l1cache + qsort
+[175/180] pair vm + branch
+[176/180] pair cpu + cache
+[177/180] pair matrix + hash
+[178/180] solo zlib
+[179/180] pair branch + hash
+[180/180] pair cpu + vm

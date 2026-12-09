@@ -1,0 +1,56 @@
+metric: ops
+
+1. speed next to partner, % of solo (row = measured stressor)
+           branch   cache     cpu      fp    hash l1cache  matrix  memcpy   qsort  stream      vm    zlib
+branch         66      72      70      68      68      77      69      71      69      74      65      70
+cache          64      46      73      74      69      59      71      71      70      43      62      68
+cpu            70      72      71      71      70      75      73      71      70      72      67      71
+fp             63      68      67      62      64      75      76      62      64      70      56      65
+hash           73      80      76      77      73      82      80      77      76      78      73      74
+l1cache        91      75      87      88      86      48      63      87      87      75      80      82
+matrix         83      71      84      85      84      63      61      85      84      74      75      84
+memcpy         50      56      54      52      53      53      58      46      51      53      51      50
+qsort          68      74      71      68      70      79      79      68      64      79      61      70
+stream        101      68      97      99      99      92      99     102      97      53      83     100
+vm             43      53      62      42      52      55      67      37      53      22      31      50
+zlib          109      81      90     102     125     102      91     110      99     104      75      91
+   range 22% .. 125%, median 71%
+
+2. repeatability (two rounds)
+   solo branch   spread   0.3%
+   solo cache    spread   1.4%
+   solo cpu      spread   0.1%
+   solo fp       spread   4.2%
+   solo hash     spread   0.0%
+   solo l1cache  spread   1.8%
+   solo matrix   spread   0.1%
+   solo memcpy   spread   0.2%
+   solo qsort    spread  26.8%
+   solo stream   spread   0.5%
+   solo vm       spread  57.8%
+   solo zlib     spread  50.7%
+   pairs: median round-to-round difference 0.7%, 90th pct 23.4%
+
+3. headroom: 8 jobs on 4 cores (sum of per-job speeds, 8.0 = no slowdown)
+   best pairing vs random pairing: median +6.7%, 90th pct +10.2%, max +19.4%
+   best pairing vs worst pairing:  median +20.0%, max +56.0%
+
+4. vs random pairing, mean over the same mixes
+   best (oracle)                 +6.7%
+   rule: highest+lowest LLC misses/instr  +1.6%
+   rule: highest+lowest L1 misses/instr  +2.9%
+   rule: highest+lowest IPC      -0.3%
+
+   solo profile:  LLC-miss/kI  L1-miss/kI   IPC
+   memcpy              0.00         0.0   4.07
+   hash                0.00         0.0   2.14
+   fp                  0.00         0.0   1.89
+   l1cache             0.01       213.3   1.06
+   branch              0.01         0.0   0.40
+   matrix              0.01       244.7   1.26
+   cpu                 0.02        16.2   1.74
+   zlib                0.26        19.2   0.65
+   qsort               0.51         4.8   1.73
+   vm                  7.19         5.9   2.47
+   cache              12.34        33.0   2.01
+   stream             50.36        48.5   1.01
