@@ -107,3 +107,14 @@ and the spare time absorbs the delays. With 1000 fish and 8 hogs this
 scenario has no user-visible problem for a scheduler to solve; a heavier
 scene (more fish, so the browser can barely reach 60 fps) is needed before
 the critical-thread boost can show anything a user would see.
+
+## Step 2e: load calibration at 60 Hz (10 Dec 2026)
+
+`bench.py --runs 1 --vsync --fish N --warmup 5 --duration 20 none` with 8 hogs
+(`results_cal/`). Frames longer than 1.5 x 16.7 ms (a missed refresh):
+3000 fish 13.3 % (median frame 16.7 ms, 53 fps); 6000 fish 71 % (median
+33 ms, 35 fps); 10000 fish 97 % (median 50 ms, 23 fps). The missed_pct
+printed for 6000 and 10000 fish was wrong (it measured against the median
+frame); bench.py now always uses the display refresh (--refresh-hz, 60).
+3000 fish is the useful load: the browser just reaches 60 fps and misses
+13 % of refreshes under EEVDF.

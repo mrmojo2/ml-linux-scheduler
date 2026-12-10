@@ -145,6 +145,7 @@ def main():
     ap.add_argument("--port", type=int, default=8123)
     ap.add_argument("--out", type=Path, default=HERE / "results")
     ap.add_argument("--vsync", action="store_true", help="render synced to the display")
+    ap.add_argument("--refresh-hz", type=float, default=60, help="display refresh rate")
     a = ap.parse_args()
     if a.vsync:
         uncapped = aq.browser_cmd
@@ -174,7 +175,7 @@ def main():
             if b:
                 b.stop()
         m, ft = aq.analyse(frames, a.warmup, a.duration)
-        refresh = 1000 / 60 if not a.vsync else sorted(ft)[len(ft) // 2]   # ms per refresh
+        refresh = 1000 / a.refresh_hz                                       # ms per refresh
         m["refresh_ms"] = round(refresh, 3)
         m["missed_pct"] = 100 * sum(x > 1.5 * refresh for x in ft) / len(ft)
         m["vsync"] = int(a.vsync)

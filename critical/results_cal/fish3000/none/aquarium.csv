@@ -1,0 +1,2 @@
+run,timestamp,request_us,fps_avg,frametime_p50_ms,frametime_p99_ms,low1_fps,stutter_pct,frames,refresh_ms,missed_pct,vsync
+1,2026-12-10T16:13:24,500,52.993454632798894,16.69999999999891,33.4,29.940119760479043,2.1718602455146363,1059,16.7,13.314447592067989,1
