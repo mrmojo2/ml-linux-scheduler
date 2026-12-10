@@ -1,0 +1,6 @@
+# raw scheduler traces (~80 MB per capture) stay local, like procwatch/traces
+captures/*/switch.csv
+captures/*/waking.csv
+captures/*/wakeup.csv
+captures/*/exit.csv
+__pycache__/

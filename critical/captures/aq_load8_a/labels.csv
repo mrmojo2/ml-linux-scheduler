@@ -1,0 +1,52 @@
+pid,key,active,mean_wait_ms,rho,excess_ms
+1719,chromium-renderer/chromium (main),0.998,5.129,0.863,4.748
+1664,chromium-gpu/chromium (main),0.997,5.04,0.813,3.906
+1731,chromium-renderer/Chrome_ChildIOT,1.0,2.946,0.621,2.458
+620,kwin_wayland/kwin_wayland (main),0.744,0.017,0.517,0.02
+1697,chromium-gpu/VizCompositorTh,0.972,3.501,0.488,2.533
+1740,chromium-renderer/Compositor,1.0,2.087,0.478,1.724
+1696,chromium-gpu/Chrome_ChildIOT,1.0,0.675,0.424,0.841
+1609,chromium-browser/chromium (main),0.803,0.788,0.416,0.926
+1683,chromium-gpu/chromium:gdrv0,0.958,2.368,0.415,1.725
+106,kworker/4:2/kworker/4:2 (main),0.883,0.587,0.415,0.633
+657,kwin_wayland/eDP-1,0.597,0.007,0.398,0.007
+1643,chromium-browser/Chrome_IOThread,0.487,0.358,0.397,0.488
+1617,stress-ng/stress-ng-cpu (main),0.889,2.929,0.353,2.311
+1612,stress-ng/stress-ng-cpu (main),0.789,2.843,0.321,2.352
+1614,stress-ng/stress-ng-cpu (main),0.868,2.636,0.314,2.261
+1611,stress-ng/stress-ng-cpu (main),0.877,2.604,0.308,1.858
+1613,stress-ng/stress-ng-cpu (main),0.787,2.856,0.283,2.008
+1615,stress-ng/stress-ng-cpu (main),0.799,2.515,0.272,1.898
+112,kworker/u33:0/kworker/u33:0 (main),0.456,0.088,0.268,0.102
+1616,stress-ng/stress-ng-cpu (main),0.811,1.988,0.259,1.628
+1618,stress-ng/stress-ng-cpu (main),0.839,2.292,0.254,1.689
+291,kworker/4:1H/kworker/4:1H (main),0.281,0.001,0.22,0.001
+1722,chromium-renderer/ThreadPoolForeg,0.999,0.429,0.218,0.497
+45,ksoftirqd/4/ksoftirqd/4 (main),0.513,0.007,0.212,0.004
+1178,claude/claude (main),0.238,0.056,0.178,0.1
+915,baloo_file/baloo_file (main),0.289,0.543,0.17,0.775
+1449,kworker/u32:5/kworker/u32:5 (main),0.172,0.014,0.161,0.006
+1208,claude/fs.watch,0.199,0.369,0.156,0.535
+107,kworker/7:1/kworker/7:1 (main),0.235,0.014,0.147,0.011
+1003,blueman-tray/blueman-tray (main),0.107,0.021,0.14,0.019
+1593,procwatch/procwatch (main),0.169,0.692,0.136,1.001
+1180,claude/mi-scavenger,0.111,0.02,0.129,0.026
+829,org_kde_powerde/display_recheck,0.105,0.01,0.124,-0.0
+16,rcu_preempt/rcu_preempt (main),0.174,0.002,0.124,0.003
+73,kworker/u32:2/kworker/u32:2 (main),0.136,0.007,0.124,0.003
+188,kworker/6:1H/kworker/6:1H (main),0.119,0.001,0.106,0.0
+34,kworker/2:0/kworker/2:0 (main),0.208,0.007,0.092,0.011
+385,kworker/3:3/kworker/3:3 (main),0.129,0.009,0.092,0.016
+1675,chromium/Chrome_ChildIOT,0.022,0.051,0.085,0.137
+52,kworker/5:0/kworker/5:0 (main),0.139,0.007,0.081,0.012
+378,irq/145-iwlwifi/irq/145-iwlwifi (main),0.157,0.002,0.079,0.002
+138,kworker/0:2/kworker/0:2 (main),0.057,0.005,0.074,0.005
+1601,python3/python3 (main),0.027,0.014,0.072,0.03
+75,kcompactd0/kcompactd0 (main),0.021,0.001,0.071,0.005
+95,kworker/6:1/kworker/6:1 (main),0.152,0.008,0.063,0.011
+1941,baloo_file_extr/baloo_file_extr (main),0.13,1.053,0.061,1.406
+178,kworker/1:2/kworker/1:2 (main),0.152,0.012,0.054,0.009
+808,org_kde_powerde/sleep_watch_thr,0.021,0.004,0.054,0.004
+1732,chromium-renderer/ThreadPoolForeg,0.027,0.014,0.035,0.015
+1906,baloo_file_extr/baloo_file_extr (main),0.105,0.817,0.03,1.361
+77,khugepaged/khugepaged (main),0.026,0.248,-0.006,-0.048

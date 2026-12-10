@@ -1,0 +1,84 @@
+== aq_load8_a: 3918 frames, median 10.3 ms, p99 22.3 ms, slow (> 1.5x median) 10.1 %
+ pid                                key  active  mean_wait_ms   rho  excess_ms
+1719  chromium-renderer/chromium (main)   0.998         5.129 0.863      4.748
+1664       chromium-gpu/chromium (main)   0.997         5.040 0.813      3.906
+1731  chromium-renderer/Chrome_ChildIOT   1.000         2.946 0.621      2.458
+ 620   kwin_wayland/kwin_wayland (main)   0.744         0.017 0.517      0.020
+1697       chromium-gpu/VizCompositorTh   0.972         3.501 0.488      2.533
+1740       chromium-renderer/Compositor   1.000         2.087 0.478      1.724
+1696       chromium-gpu/Chrome_ChildIOT   1.000         0.675 0.424      0.841
+1609   chromium-browser/chromium (main)   0.803         0.788 0.416      0.926
+1683        chromium-gpu/chromium:gdrv0   0.958         2.368 0.415      1.725
+ 106     kworker/4:2/kworker/4:2 (main)   0.883         0.587 0.415      0.633
+ 657                 kwin_wayland/eDP-1   0.597         0.007 0.398      0.007
+1643   chromium-browser/Chrome_IOThread   0.487         0.358 0.397      0.488
+1617     stress-ng/stress-ng-cpu (main)   0.889         2.929 0.353      2.311
+1612     stress-ng/stress-ng-cpu (main)   0.789         2.843 0.321      2.352
+1614     stress-ng/stress-ng-cpu (main)   0.868         2.636 0.314      2.261
+1611     stress-ng/stress-ng-cpu (main)   0.877         2.604 0.308      1.858
+1613     stress-ng/stress-ng-cpu (main)   0.787         2.856 0.283      2.008
+1615     stress-ng/stress-ng-cpu (main)   0.799         2.515 0.272      1.898
+ 112 kworker/u33:0/kworker/u33:0 (main)   0.456         0.088 0.268      0.102
+1616     stress-ng/stress-ng-cpu (main)   0.811         1.988 0.259      1.628
+1618     stress-ng/stress-ng-cpu (main)   0.839         2.292 0.254      1.689
+ 291   kworker/4:1H/kworker/4:1H (main)   0.281         0.001 0.220      0.001
+1722  chromium-renderer/ThreadPoolForeg   0.999         0.429 0.218      0.497
+  45     ksoftirqd/4/ksoftirqd/4 (main)   0.513         0.007 0.212      0.004
+1178               claude/claude (main)   0.238         0.056 0.178      0.100
+
+== aq_load8_b: 3504 frames, median 10.4 ms, p99 21.8 ms, slow (> 1.5x median) 9.9 %
+ pid                                key  active  mean_wait_ms   rho  excess_ms
+2148  chromium-renderer/chromium (main)   0.999         5.186 0.854      4.640
+2090       chromium-gpu/chromium (main)   0.999         5.154 0.817      3.968
+2160  chromium-renderer/Chrome_ChildIOT   1.000         2.970 0.574      2.633
+ 620   kwin_wayland/kwin_wayland (main)   0.750         0.017 0.510      0.019
+2123       chromium-gpu/VizCompositorTh   0.979         3.599 0.465      2.907
+2167       chromium-renderer/Compositor   1.000         2.105 0.432      1.639
+ 106     kworker/4:2/kworker/4:2 (main)   0.893         0.586 0.411      0.688
+2035   chromium-browser/chromium (main)   0.808         0.765 0.407      1.035
+2104        chromium-gpu/chromium:gdrv0   0.955         2.339 0.407      1.584
+ 657                 kwin_wayland/eDP-1   0.608         0.006 0.396      0.007
+2036     stress-ng/stress-ng-cpu (main)   0.880         3.385 0.388      1.985
+2122       chromium-gpu/Chrome_ChildIOT   1.000         0.668 0.385      0.695
+2068   chromium-browser/Chrome_IOThread   0.488         0.342 0.371      0.428
+2040     stress-ng/stress-ng-cpu (main)   0.855         2.950 0.329      2.421
+2039     stress-ng/stress-ng-cpu (main)   0.896         3.044 0.321      2.464
+2037     stress-ng/stress-ng-cpu (main)   0.885         2.025 0.302      1.943
+2043     stress-ng/stress-ng-cpu (main)   0.812         2.905 0.301      2.222
+ 112 kworker/u33:0/kworker/u33:0 (main)   0.455         0.084 0.263      0.084
+2041     stress-ng/stress-ng-cpu (main)   0.810         2.410 0.251      2.119
+ 291   kworker/4:1H/kworker/4:1H (main)   0.282         0.002 0.223      0.001
+2038     stress-ng/stress-ng-cpu (main)   0.772         2.016 0.221      1.715
+2042     stress-ng/stress-ng-cpu (main)   0.829         2.011 0.208      1.187
+  45     ksoftirqd/4/ksoftirqd/4 (main)   0.508         0.004 0.198      0.008
+1178               claude/claude (main)   0.245         0.065 0.179      0.108
+2157  chromium-renderer/ThreadPoolForeg   0.999         0.386 0.169      0.519
+
+agreement of rho across captures (40 thread keys in both): Spearman 0.96
+                                    aq_load8_a  aq_load8_b   mean
+key                                                              
+chromium-renderer/chromium (main)        0.863       0.854  0.858
+chromium-gpu/chromium (main)             0.813       0.817  0.815
+chromium-renderer/Chrome_ChildIOT        0.621       0.574  0.597
+kwin_wayland/kwin_wayland (main)         0.517       0.510  0.514
+chromium-gpu/VizCompositorTh             0.488       0.465  0.477
+chromium-renderer/Compositor             0.478       0.432  0.455
+kworker/4:2/kworker/4:2 (main)           0.415       0.411  0.413
+chromium-browser/chromium (main)         0.416       0.407  0.412
+chromium-gpu/chromium:gdrv0              0.415       0.407  0.411
+chromium-gpu/Chrome_ChildIOT             0.424       0.385  0.404
+kwin_wayland/eDP-1                       0.398       0.396  0.397
+chromium-browser/Chrome_IOThread         0.397       0.371  0.384
+stress-ng/stress-ng-cpu (main)           0.296       0.290  0.293
+kworker/u33:0/kworker/u33:0 (main)       0.268       0.263  0.266
+kworker/4:1H/kworker/4:1H (main)         0.220       0.223  0.222
+ksoftirqd/4/ksoftirqd/4 (main)           0.212       0.198  0.205
+claude/claude (main)                     0.178       0.179  0.178
+baloo_file/baloo_file (main)             0.170       0.164  0.167
+claude/fs.watch                          0.156       0.148  0.152
+kworker/u32:5/kworker/u32:5 (main)       0.161       0.139  0.150
+procwatch/procwatch (main)               0.136       0.136  0.136
+rcu_preempt/rcu_preempt (main)           0.124       0.142  0.133
+blueman-tray/blueman-tray (main)         0.140       0.124  0.132
+claude/mi-scavenger                      0.129       0.125  0.127
+org_kde_powerde/display_recheck          0.124       0.130  0.127

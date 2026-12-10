@@ -1,0 +1,8 @@
+{
+ "started": "2026-12-10T15:19:04",
+ "hold_s": 60.0,
+ "fish": 1000,
+ "load_cpus": 8,
+ "load_pct": 100,
+ "url": "http://127.0.0.1:8124/aquarium/aquarium.html?numFish=1000"
+}
