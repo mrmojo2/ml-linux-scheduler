@@ -25,3 +25,32 @@ Plan:
 ```
 sudo python3 capture.py --name aq_load8_a --hold 60
 ```
+
+## Step 2b: intervention test (10 Dec 2026, 15:25-15:37)
+
+`sudo python3 bench.py --runs 3 none all chromium top2 critical` -> `results/`.
+Aquarium, 1000 fish, 8 CPU hogs; the chosen threads get a 0.5 ms EEVDF
+request; 3 runs per set, sets shuffled within each round. Mean [min-max].
+
+| set | threads set | fps | 1 % low fps | p99 frame time |
+|---|---|---|---|---|
+| none (EEVDF) | 0 | **98.4** [97.0-100.1] | 49.6 [49.0-50.8] | 20.2 ms |
+| all | ~690 | 92.8 [92.5-93.2] | 50.3 [49.0-52.4] | 19.9 ms |
+| chromium (by name) | ~150 | 93.4 [92.8-93.8] | 51.4 [50.1-52.6] | 19.5 ms |
+| top2 (renderer + GPU main) | 5 | 93.0 [92.0-94.0] | 47.5 [46.5-48.5] | 21.1 ms |
+| critical (labelled set) | 15 | 95.5 [94.5-96.4] | **52.4** [52.1-52.7] | **19.1 ms** |
+
+(kwin_wayland was in the critical set but is not changed: it already runs
+SCHED_RR, which is also why it waits only 0.02 ms per frame.)
+
+- The labelled critical set is the best boosted set on every measure: worst
+  frames +5.6 % (1 % low, range not overlapping plain EEVDF's), p99 frame time
+  -5.3 %, and the smallest average-fps cost (-2.9 %, vs -5 to -6 % for boosting
+  everything or all of Chromium).
+- Boosting only the two strongest threads (top2) makes the worst frames
+  *worse* (-4.2 %): the main threads then wait for their helper threads (IO,
+  compositor, GPU driver thread), which were not boosted. The critical set is
+  a pipeline, and the correlation ranking alone does not show where it ends.
+- Every boosted set lowers average fps. Possible cause: a 0.5 ms request also
+  makes the boosted threads give up the CPU sooner (more switches); to test
+  with longer requests (1-2 ms).
