@@ -18,6 +18,11 @@ Sets (a booster re-applies them every 0.5 s, so new threads are caught):
 
   sudo python3 bench.py --runs 3 none all chromium top2 critical
   -> results/<set>/aquarium.csv, frames/, booster log
+
+--vsync: Chromium synced to the display (as a user sees it; the default, like
+benchmark/aquarium, renders as fast as possible). Then the useful measure is
+missed_pct: frames that took longer than 1.5 refresh intervals, i.e. at least
+one refresh was missed (a visible stutter).
 """
 import argparse
 import csv
@@ -139,7 +144,12 @@ def main():
     ap.add_argument("--load-pct", type=int, default=100)
     ap.add_argument("--port", type=int, default=8123)
     ap.add_argument("--out", type=Path, default=HERE / "results")
+    ap.add_argument("--vsync", action="store_true", help="render synced to the display")
     a = ap.parse_args()
+    if a.vsync:
+        uncapped = aq.browser_cmd
+        aq.browser_cmd = lambda url, profile: [x for x in uncapped(url, profile)
+                                               if x not in ("--disable-gpu-vsync", "--disable-frame-rate-limit")]
     if os.geteuid() != 0:
         sys.exit("run with sudo (setting other users' threads needs root)")
     # runs interleaved: set order shuffled within each round
@@ -164,6 +174,10 @@ def main():
             if b:
                 b.stop()
         m, ft = aq.analyse(frames, a.warmup, a.duration)
+        refresh = 1000 / 60 if not a.vsync else sorted(ft)[len(ft) // 2]   # ms per refresh
+        m["refresh_ms"] = round(refresh, 3)
+        m["missed_pct"] = 100 * sum(x > 1.5 * refresh for x in ft) / len(ft)
+        m["vsync"] = int(a.vsync)
         frames.unlink()
         (out / "frames" / f"run{r}.txt").write_text("".join(f"{x:.3f}\n" for x in ft))
         new = not (out / "aquarium.csv").exists()
@@ -172,7 +186,8 @@ def main():
             if new:
                 w.writerow(["run", "timestamp", "request_us", *m])
             w.writerow([r, datetime.now().isoformat(timespec="seconds"), a.request_us, *m.values()])
-        print(f"run {r} {kind:9} fps {m['fps_avg']:.1f}  1% low {m['low1_fps']:.1f}", flush=True)
+        print(f"run {r} {kind:9} fps {m['fps_avg']:.1f}  1% low {m['low1_fps']:.1f}  "
+              f"missed {m['missed_pct']:.2f}%", flush=True)
         if os.environ.get("SUDO_USER"):
             for p in [a.out, out, out / "frames", *out.rglob("*")]:
                 os.system(f"chown {os.environ['SUDO_USER']}: '{p}'")
