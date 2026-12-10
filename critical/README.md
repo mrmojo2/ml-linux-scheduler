@@ -54,3 +54,17 @@ SCHED_RR, which is also why it waits only 0.02 ms per frame.)
 - Every boosted set lowers average fps. Possible cause: a 0.5 ms request also
   makes the boosted threads give up the CPU sooner (more switches); to test
   with longer requests (1-2 ms).
+
+## Step 2c: request length (10 Dec 2026, 15:45-15:49)
+
+`sudo python3 bench.py --runs 3 --request-us 1500 --out results_req1500 none critical`
+
+| critical set, request | vs EEVDF in the same sitting: fps | 1 % low fps | p99 frame time |
+|---|---|---|---|
+| 0.5 ms (`results/`) | 95.5 vs 98.4: -2.9 % | 52.4 vs 49.6: **+5.6 %** (no overlap) | -5.3 % |
+| 1.5 ms (`results_req1500/`) | 96.4 vs 97.8: -1.4 % | 49.8 vs 48.3: +3.1 % (ranges overlap) | -3.0 % |
+
+A longer request halves the average-fps cost but also roughly halves the
+tail gain, and the 1.5 ms tail gain is within run-to-run spread. The request
+length is a trade-off dial, not a free win: boosting the critical threads
+moves frame rate from the average to the worst frames.
