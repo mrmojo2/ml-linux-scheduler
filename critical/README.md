@@ -68,3 +68,21 @@ A longer request halves the average-fps cost but also roughly halves the
 tail gain, and the 1.5 ms tail gain is within run-to-run spread. The request
 length is a trade-off dial, not a free win: boosting the critical threads
 moves frame rate from the average to the worst frames.
+
+Frames slower than one 60 Hz refresh (16.7 ms) and than 25 ms, from the same
+runs (`results*/<set>/frames/`):
+
+| set | > 16.7 ms | > 25 ms |
+|---|---|---|
+| none, 0.5 ms sitting | 4.92 % [4.27-5.78] | 0.17 % |
+| all | 3.56 % | 0.58 % |
+| chromium | 3.58 % | 0.27 % |
+| top2 | 5.09 % | 0.53 % |
+| critical 0.5 ms | **3.02 %** [2.59-3.24] | 0.32 % |
+| none, 1.5 ms sitting | 5.72 % | 0.21 % |
+| critical 1.5 ms | 3.53 % | 0.35 % |
+
+Boosting the critical set cuts frames that would miss a 60 Hz refresh by
+~39 % (both request lengths), more than any other set, but the rare very slow
+frames (> 25 ms) roughly double (every boosted set shows this). Caveat: the
+benchmark renders without vsync; a 60 Hz run must confirm what a user sees.
