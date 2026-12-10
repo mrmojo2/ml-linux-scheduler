@@ -86,3 +86,24 @@ Boosting the critical set cuts frames that would miss a 60 Hz refresh by
 ~39 % (both request lengths), more than any other set, but the rare very slow
 frames (> 25 ms) roughly double (every boosted set shows this). Caveat: the
 benchmark renders without vsync; a 60 Hz run must confirm what a user sees.
+
+## Step 2d: 60 Hz check (10 Dec 2026, 16:00-16:09)
+
+`sudo python3 bench.py --runs 3 --vsync --out results_vsync none all chromium critical`
+(Chromium synced to the 60 Hz display; otherwise as before.)
+
+| set | fps | 1 % low fps | missed a refresh |
+|---|---|---|---|
+| none (EEVDF) | 59.9 | 59.5 | 0.02 % [0.00-0.06] |
+| all | 60.0 | 59.5 | 0.04 % |
+| chromium | 59.9 | 59.5 | 0.06 % |
+| critical | 60.0 | 59.5 | 0.07 % [0.00-0.17] |
+
+At 60 Hz plain EEVDF already misses only ~1 frame in 5,000: nothing to
+improve, and the sets do not differ. The "-39 % frames > 16.7 ms" of step 2c
+does not carry over: uncapped, the browser renders ~96 fps and every
+scheduling delay lengthens a frame; synced, it needs only 60 frames a second
+and the spare time absorbs the delays. With 1000 fish and 8 hogs this
+scenario has no user-visible problem for a scheduler to solve; a heavier
+scene (more fish, so the browser can barely reach 60 fps) is needed before
+the critical-thread boost can show anything a user would see.
